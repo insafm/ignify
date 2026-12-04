@@ -8,61 +8,58 @@
 
 | Rank | Q-ID | Question / Topic | Type | Frequency | Priority |
 | :---: | :---: | :--- | :---: | :---: | :---: |
-| **1** | [**Q077**](/bca_new/bcs040/topics/07-time-series-forecasting?id=q077) | Time Series & its 4 Components | Short Note / Essay | **10x** (100m) | 🔴 Very High |
-| **2** | [**Q002**](/bca_new/bcs040/topics/01-sampling-distributions?id=q002) | Stratified Random Sampling | Short Note | **8x** (40m) | 🔴 Very High |
-| **3** | [**Q035**](/bca_new/bcs040/topics/03-chi-square-tests?id=q035) | Chi-Square ($\chi^2$) Test for Goodness of Fit | Short Note | **6x** (60m) | 🔴 Very High |
-| **4** | [**Q004**](/bca_new/bcs040/topics/01-sampling-distributions?id=q004) | Random vs. Non-Random Sampling & SRS Selection | Differentiate + Note | **6x** (30m) | 🔴 Very High |
-| **5** | [**Q005**](/bca_new/bcs040/topics/01-sampling-distributions?id=q005) | Systematic Sampling (and vs. SRS) | Short Note / Diff | **6x** (30m) | 🔴 Very High |
-| **6** | [**Q037**](/bca_new/bcs040/topics/03-chi-square-tests?id=q037) | Chi-Square ($\chi^2$) Test for Independence of Attributes | Short Note | **6x** (30m) | 🔴 Very High |
-| **7** | [**Q079**](/bca_new/bcs040/topics/07-time-series-forecasting?id=q079) | Forecasting, Planning vs. Prediction & Models | Short Note / Diff | **5x** (50m) | 🔴 Very High |
-| **8** | [**Q006**](/bca_new/bcs040/topics/01-sampling-distributions?id=q006) | Simple Random Sampling (SRS): Limitations & SRSWR vs. SRSWOR | Differentiate + Note | **5x** (25m) | 🔴 Very High |
-| **9** | [**Q046**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q046) | Student's $t$-test for Mean | Short Note | **5x** (25m) | 🔴 Very High |
-| **10** | [**Q007**](/bca_new/bcs040/topics/01-sampling-distributions?id=q007) | Linear vs. Circular Systematic Sampling (+ Pros/Cons) | Differentiate + Note | **4x** (40m) | 🟠 High |
-| **11** | [**Q014**](/bca_new/bcs040/topics/02-probability-distributions?id=q014) | Probability Distribution & Binomial vs. Poisson | Differentiate + Note | **4x** (20m) | 🟠 High |
-| **12** | [**Q047**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q047) | Paired $t$-test (Dependent Samples) | Short Note | **4x** (20m) | 🟠 High |
-| **13** | [**Q068**](/bca_new/bcs040/topics/06-descriptive-statistics?id=q068) | Median: Formula, Merits & Demerits | Short Note | **4x** (20m) | 🟠 High |
-| **14** | [**Q089**](/bca_new/bcs040/topics/09-estimation-confidence-intervals?id=q089) | Criteria / Properties of a Good Estimator | Short Note | **4x** (20m) | 🟠 High |
-| **15** | [**Q094**](/bca_new/bcs040/topics/10-statistical-quality-control?id=q094) | Control Charts: Variables vs. Attributes | Differentiate + Note | **4x** (20m) | 🟠 High |
-| **16** | [**Q085**](/bca_new/bcs040/topics/08-anova?id=q085) | Model One-Way ANOVA Table | Short Note / Structure | **3x** (30m) | 🟠 High |
-| **17** | [**Q009**](/bca_new/bcs040/topics/01-sampling-distributions?id=q009) | Sampling Approach vs. Census Approach | Differentiate | **3x** (15m) | 🟠 High |
-| **18** | [**Q010**](/bca_new/bcs040/topics/01-sampling-distributions?id=q010) | Cluster Sampling | Short Note | **3x** (15m) | 🟠 High |
-| **19** | [**Q018**](/bca_new/bcs040/topics/02-probability-distributions?id=q018) | Binomial Distribution (PMF, Mean, Variance) | Short Note | **3x** (15m) | 🟠 High |
-| **20** | [**Q020**](/bca_new/bcs040/topics/02-probability-distributions?id=q020) | Addition Theorem / Additive Law of Probability | Short Note / Proof | **3x** (15m) | 🟠 High |
-| **21** | [**Q048**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q048) | Parametric vs. Non-Parametric Tests | Differentiate | **3x** (15m) | 🟠 High |
-| **22** | [**Q049**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q049) | Snedecor's $F$-test for Equality of Two Variances | Short Note | **3x** (15m) | 🟠 High |
-| **23** | [**Q062**](/bca_new/bcs040/topics/05-correlation-regression?id=q062) | Correlation vs. Regression | Differentiate | **3x** (15m) | 🟠 High |
-| **24** | [**Q063**](/bca_new/bcs040/topics/05-correlation-regression?id=q063) | Correlation, Rank Correlation & Regression | Short Notes | **3x** (15m) | 🟠 High |
-| **25** | [**Q023**](/bca_new/bcs040/topics/02-probability-distributions?id=q023) | Random Experiment & Random Variable (Discrete vs. Continuous) | Differentiate + Note | **2x** (10m) | 🟡 Medium |
-| **26** | [**Q051**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q051) | $Z$-test vs. $t$-test | Differentiate | **2x** (10m) | 🟡 Medium |
-| **27** | [**Q081**](/bca_new/bcs040/topics/07-time-series-forecasting?id=q081) | Exponential Smoothing | Short Note | **2x** (10m) | 🟡 Medium |
-| **28** | [**Q096**](/bca_new/bcs040/topics/10-statistical-quality-control?id=q096) | $\bar{X}$ and $R$ Control Charts ($R$-chart vs. $S$-chart) | Short Note + Diff | **2x** (10m) | 🟡 Medium |
-| **29** | [**Q087**](/bca_new/bcs040/topics/08-anova?id=q087) | Expand ANOVA & Discuss its Utility | Short Note | **1x** (10m) | ⚪ Low |
-| **30** | [**Q013**](/bca_new/bcs040/topics/01-sampling-distributions?id=q013) | Neyman Allocation vs. Optimum Allocation | Differentiate | **1x** (5m) | ⚪ Low |
-| **31** | [**Q029**](/bca_new/bcs040/topics/02-probability-distributions?id=q029) | Poisson Distribution | Short Note | **1x** (5m) | ⚪ Low |
-| **32** | [**Q054**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q054) | One-Sample Test vs. Two-Sample Test | Differentiate | **1x** (5m) | ⚪ Low |
-| **33** | [**Q055**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q055) | $Z$-test for Mean | Short Note | **1x** (5m) | ⚪ Low |
-| **34** | [**Q075**](/bca_new/bcs040/topics/06-descriptive-statistics?id=q075) | Arithmetic Mean: Merits & Demerits | Short Note | **1x** (5m) | ⚪ Low |
-| **35** | [**Q076**](/bca_new/bcs040/topics/06-descriptive-statistics?id=q076) | Median and Standard Deviation | Short Note | **1x** (5m) | ⚪ Low |
-| **36** | [**Q092**](/bca_new/bcs040/topics/09-estimation-confidence-intervals?id=q092) | Estimator vs. Estimate | Differentiate | **1x** (5m) | ⚪ Low |
-| **37** | [**Q099**](/bca_new/bcs040/topics/10-statistical-quality-control?id=q099) | Assignable vs. Chance Causes; Producer's vs. Consumer's Risk | Differentiate | **1x** (5m) | ⚪ Low |
+| **1** | [**Q077**](/bca_new/bcs040/short-notes?id=q077) | Time Series & its 4 Components | Short Note / Essay | **10x** (100m) | 🔴 Very High |
+| **2** | [**Q002**](/bca_new/bcs040/short-notes?id=q002) | Stratified Random Sampling | Short Note | **8x** (40m) | 🔴 Very High |
+| **3** | [**Q035**](/bca_new/bcs040/short-notes?id=q035) | Chi-Square ($\chi^2$) Test for Goodness of Fit | Short Note | **6x** (60m) | 🔴 Very High |
+| **4** | [**Q004**](/bca_new/bcs040/short-notes?id=q004) | Random vs. Non-Random Sampling & SRS Selection | Differentiate + Note | **6x** (30m) | 🔴 Very High |
+| **5** | [**Q005**](/bca_new/bcs040/short-notes?id=q005) | Systematic Sampling (and vs. SRS) | Short Note / Diff | **6x** (30m) | 🔴 Very High |
+| **6** | [**Q037**](/bca_new/bcs040/short-notes?id=q037) | Chi-Square ($\chi^2$) Test for Independence of Attributes | Short Note | **6x** (30m) | 🔴 Very High |
+| **7** | [**Q079**](/bca_new/bcs040/short-notes?id=q079) | Forecasting, Planning vs. Prediction & Models | Short Note / Diff | **5x** (50m) | 🔴 Very High |
+| **8** | [**Q006**](/bca_new/bcs040/short-notes?id=q006) | Simple Random Sampling (SRS): Limitations & SRSWR vs. SRSWOR | Differentiate + Note | **5x** (25m) | 🔴 Very High |
+| **9** | [**Q046**](/bca_new/bcs040/short-notes?id=q046) | Student's $t$-test for Mean | Short Note | **5x** (25m) | 🔴 Very High |
+| **10** | [**Q007**](/bca_new/bcs040/short-notes?id=q007) | Linear vs. Circular Systematic Sampling (+ Pros/Cons) | Differentiate + Note | **4x** (40m) | 🟠 High |
+| **11** | [**Q014**](/bca_new/bcs040/short-notes?id=q014) | Probability Distribution & Binomial vs. Poisson | Differentiate + Note | **4x** (20m) | 🟠 High |
+| **12** | [**Q047**](/bca_new/bcs040/short-notes?id=q047) | Paired $t$-test (Dependent Samples) | Short Note | **4x** (20m) | 🟠 High |
+| **13** | [**Q068**](/bca_new/bcs040/short-notes?id=q068) | Median: Formula, Merits & Demerits | Short Note | **4x** (20m) | 🟠 High |
+| **14** | [**Q089**](/bca_new/bcs040/short-notes?id=q089) | Criteria / Properties of a Good Estimator | Short Note | **4x** (20m) | 🟠 High |
+| **15** | [**Q094**](/bca_new/bcs040/short-notes?id=q094) | Control Charts: Variables vs. Attributes | Differentiate + Note | **4x** (20m) | 🟠 High |
+| **16** | [**Q085**](/bca_new/bcs040/short-notes?id=q085) | Model One-Way ANOVA Table | Short Note / Structure | **3x** (30m) | 🟠 High |
+| **17** | [**Q009**](/bca_new/bcs040/short-notes?id=q009) | Sampling Approach vs. Census Approach | Differentiate | **3x** (15m) | 🟠 High |
+| **18** | [**Q010**](/bca_new/bcs040/short-notes?id=q010) | Cluster Sampling | Short Note | **3x** (15m) | 🟠 High |
+| **19** | [**Q018**](/bca_new/bcs040/short-notes?id=q018) | Binomial Distribution (PMF, Mean, Variance) | Short Note | **3x** (15m) | 🟠 High |
+| **20** | [**Q020**](/bca_new/bcs040/short-notes?id=q020) | Addition Theorem / Additive Law of Probability | Short Note / Proof | **3x** (15m) | 🟠 High |
+| **21** | [**Q048**](/bca_new/bcs040/short-notes?id=q048) | Parametric vs. Non-Parametric Tests | Differentiate | **3x** (15m) | 🟠 High |
+| **22** | [**Q049**](/bca_new/bcs040/short-notes?id=q049) | Snedecor's $F$-test for Equality of Two Variances | Short Note | **3x** (15m) | 🟠 High |
+| **23** | [**Q062**](/bca_new/bcs040/short-notes?id=q062) | Correlation vs. Regression | Differentiate | **3x** (15m) | 🟠 High |
+| **24** | [**Q063**](/bca_new/bcs040/short-notes?id=q063) | Correlation, Rank Correlation & Regression | Short Notes | **3x** (15m) | 🟠 High |
+| **25** | [**Q023**](/bca_new/bcs040/short-notes?id=q023) | Random Experiment & Random Variable (Discrete vs. Continuous) | Differentiate + Note | **2x** (10m) | 🟡 Medium |
+| **26** | [**Q051**](/bca_new/bcs040/short-notes?id=q051) | $Z$-test vs. $t$-test | Differentiate | **2x** (10m) | 🟡 Medium |
+| **27** | [**Q081**](/bca_new/bcs040/short-notes?id=q081) | Exponential Smoothing | Short Note | **2x** (10m) | 🟡 Medium |
+| **28** | [**Q096**](/bca_new/bcs040/short-notes?id=q096) | $\bar{X}$ and $R$ Control Charts ($R$-chart vs. $S$-chart) | Short Note + Diff | **2x** (10m) | 🟡 Medium |
+| **29** | [**Q087**](/bca_new/bcs040/short-notes?id=q087) | Expand ANOVA & Discuss its Utility | Short Note | **1x** (10m) | ⚪ Low |
+| **30** | [**Q013**](/bca_new/bcs040/short-notes?id=q013) | Neyman Allocation vs. Optimum Allocation | Differentiate | **1x** (5m) | ⚪ Low |
+| **31** | [**Q029**](/bca_new/bcs040/short-notes?id=q029) | Poisson Distribution | Short Note | **1x** (5m) | ⚪ Low |
+| **32** | [**Q054**](/bca_new/bcs040/short-notes?id=q054) | One-Sample Test vs. Two-Sample Test | Differentiate | **1x** (5m) | ⚪ Low |
+| **33** | [**Q055**](/bca_new/bcs040/short-notes?id=q055) | $Z$-test for Mean | Short Note | **1x** (5m) | ⚪ Low |
+| **34** | [**Q075**](/bca_new/bcs040/short-notes?id=q075) | Arithmetic Mean: Merits & Demerits | Short Note | **1x** (5m) | ⚪ Low |
+| **35** | [**Q076**](/bca_new/bcs040/short-notes?id=q076) | Median and Standard Deviation | Short Note | **1x** (5m) | ⚪ Low |
+| **36** | [**Q092**](/bca_new/bcs040/short-notes?id=q092) | Estimator vs. Estimate | Differentiate | **1x** (5m) | ⚪ Low |
+| **37** | [**Q099**](/bca_new/bcs040/short-notes?id=q099) | Assignable vs. Chance Causes; Producer's vs. Consumer's Risk | Differentiate | **1x** (5m) | ⚪ Low |
 
 ---
 
 ## 🔴 Tier 1: Very High Frequency (Asked 5–10 Times)
 
-### 1. Time Series & its Four Components
-[**Q077**](/bca_new/bcs040/topics/07-time-series-forecasting?id=q077) • **Asked 10 times (100 marks)** • *Most repeated theory question in BCS-040*
+### Q077: #1 — Time Series & its Four Components :id=q077
+
+🔴 **Very High Priority** • **10 (100 marks)** • *Theory, Long Answer*
+
+**💡 Key Answer Points:**
+A **Time Series** is simply data recorded in time order (daily temperature, monthly sales, yearly population). Imagine tracking your monthly electricity bill over 5 years: 1. **Trend ($T$):** The overall long-term direction (e.g., bills slowly rising over 5 years because you bought more appliances). 2. **Seasonal ($S$):** Predictable ups and downs within a year (e.g., bills spike every summer due to AC usage). 3. **Cyclical ($C$):** Longer multi-year waves tied to the economy (e.g., 3–7 year business booms and recessions). 4. **Irregular ($I$):** Sudden, unpredictable shocks (e.g., a lockdown or broken meter).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-A **Time Series** is simply data recorded in time order (daily temperature, monthly sales, yearly population). Imagine tracking your monthly electricity bill over 5 years:
-1. **Trend ($T$):** The overall long-term direction (e.g., bills slowly rising over 5 years because you bought more appliances).
-2. **Seasonal ($S$):** Predictable ups and downs within a year (e.g., bills spike every summer due to AC usage).
-3. **Cyclical ($C$):** Longer multi-year waves tied to the economy (e.g., 3–7 year business booms and recessions).
-4. **Irregular ($I$):** Sudden, unpredictable shocks (e.g., a lockdown or broken meter).
-
-**📝 Exam-Ready Answer:**
 * **Definition:** A time series is a sequence of observations $Y_t$ recorded at successive, usually equally spaced intervals of time $t$ (hourly, monthly, quarterly, or annually).
 * **Four Components:**
   1. **Secular Trend ($T$):** Smooth, long-term upward or downward movement over many years (e.g., population growth, steady rise in smartphone adoption).
@@ -75,17 +72,21 @@ A **Time Series** is simply data recorded in time order (daily temperature, mont
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q8)](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Dec 2014 (Q6)](/bca_new/bcs040/pqp/BCS-040_Dec_2014.pdf ':ignore'), [Dec 2016 (Q5)](/bca_new/bcs040/pqp/BCS-040_Dec_2016.pdf ':ignore'), [Jun 2017 (Q7(a))](/bca_new/bcs040/pqp/BCS-040_June_2017.pdf ':ignore'), [June 2020 (Q9)](/bca_new/bcs040/pqp/BCS-040_June_2020.pdf ':ignore'), [Jun 2022 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_June_2022.pdf ':ignore'), [Dec 2022 (Q8(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2022.pdf ':ignore'), [Jun 2024 (Q5)](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore'), [Jun 2025 (Q9)](/bca_new/bcs040/pqp/BCS-040_June_2025.pdf ':ignore'), [Jun 2026 (Q10(i))](/bca_new/bcs040/pqp/BCS-040_June_2026.pdf ':ignore')
+
+
 ---
 
-### 2. Stratified Random Sampling
-[**Q002**](/bca_new/bcs040/topics/01-sampling-distributions?id=q002) • **Asked 8 times (40 marks)**
+### Q002: #2 — Stratified Random Sampling :id=q002
+
+🔴 **Very High Priority** • **8 (40 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Suppose you want to survey college students' opinions on canteen food, and the college has 60% undergraduates, 30% postgraduates, and 10% PhD students. If you pick students completely at random, you might accidentally miss PhD students altogether. Instead, you **split the population into groups (strata)** first, and then pick a random sample from **every group** so every group is fairly represented.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Suppose you want to survey college students' opinions on canteen food, and the college has 60% undergraduates, 30% postgraduates, and 10% PhD students. If you pick students completely at random, you might accidentally miss PhD students altogether. Instead, you **split the population into groups (strata)** first, and then pick a random sample from **every group** so every group is fairly represented.
-
-**📝 Exam-Ready Answer:**
 * **Definition:** A probability sampling method in which a heterogeneous population of size $N$ is divided into $k$ non-overlapping, **internally homogeneous** sub-populations called **strata** ($N_1, N_2, \dots, N_k$), and an independent Simple Random Sample ($n_i$) is drawn from **each stratum**.
 * **Key Principle:** Homogeneous **within** each stratum; heterogeneous **between** strata.
 * **Allocation Methods:**
@@ -96,17 +97,21 @@ Suppose you want to survey college students' opinions on canteen food, and the c
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q9(b))](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Jun 2018 (Q10(b))](/bca_new/bcs040/pqp/BCS-040_June_2018.pdf ':ignore'), [Dec 2018 (Q4(c))](/bca_new/bcs040/pqp/BCS-040_Dec_2018.pdf ':ignore'), [2019-I (Q9(a))](/bca_new/bcs040/pqp/BCS-040_June_2019.pdf ':ignore'), [Dec June 2019 (Q6(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2019.pdf ':ignore'), [Jun 2023 (Q10(b))](/bca_new/bcs040/pqp/BCS-040_June_2023.pdf ':ignore'), [Jun 2024 (Q6(i))](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore'), [Dec 2024 (Q10(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore')
+
+
 ---
 
-### 3. Chi-Square ($\chi^2$) Test for Goodness of Fit
-[**Q035**](/bca_new/bcs040/topics/03-chi-square-tests?id=q035) • **Asked 6 times (60 marks)**
+### Q035: #3 — Chi-Square ($\chi^2$) Test for Goodness of Fit :id=q035
+
+🔴 **Very High Priority** • **6 (60 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear $1/6$ of the time). You roll it 120 times—the expected count is 20 per face, but you observe slightly different counts (say 18, 22, 15, ...). **Goodness of Fit** measures how far your **Observed ($O$)** counts are from your **Expected ($E$)** counts to decide if the difference is just normal luck or if the die is actually rigged.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear $1/6$ of the time). You roll it 120 times—the expected count is 20 per face, but you observe slightly different counts (say 18, 22, 15, ...). **Goodness of Fit** measures how far your **Observed ($O$)** counts are from your **Expected ($E$)** counts to decide if the difference is just normal luck or if the die is actually rigged.
-
-**📝 Exam-Ready Answer:**
 * **Purpose:** A non-parametric test used to determine whether an observed frequency distribution matches a theoretical/expected probability distribution (Uniform, Binomial, Poisson, or Normal).
 * **Hypotheses:**
   * $H_0$: The data follows the specified theoretical distribution (good fit).
@@ -120,17 +125,20 @@ Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear 
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q7(a))](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Dec 2014 (Q5(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2014.pdf ':ignore'), [Dec 2016 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2016.pdf ':ignore'), [Jun 2018 (Q10(d))](/bca_new/bcs040/pqp/BCS-040_June_2018.pdf ':ignore'), [June 2020 (Q6(i))](/bca_new/bcs040/pqp/BCS-040_June_2020.pdf ':ignore'), [Jun 2024 (Q10(ii))](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore')
+
+
 ---
 
-### 4. Random vs. Non-Random Sampling & SRS Selection Methods
-[**Q004**](/bca_new/bcs040/topics/01-sampling-distributions?id=q004) • **Asked 6 times (30 marks)**
+### Q004: #4 — Random vs. Non-Random Sampling & SRS Selection Methods :id=q004
+
+🔴 **Very High Priority** • **6 (30 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+**Random (Probability) sampling** is like drawing names from a hat—everyone has a fair, known chance of being picked, so the sample isn't biased. **Non-random sampling** is picking whoever is easiest to reach (like asking your friends outside class)—fast and cheap, but biased.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-**Random (Probability) sampling** is like drawing names from a hat—everyone has a fair, known chance of being picked, so the sample isn't biased. **Non-random sampling** is picking whoever is easiest to reach (like asking your friends outside class)—fast and cheap, but biased.
-
-**📝 Exam-Ready Answer:**
 
 | Parameter | Random (Probability) Sampling | Non-Random (Non-Probability) Sampling |
 | :--- | :--- | :--- |
@@ -145,17 +153,21 @@ Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear 
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q9(a))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Jun 2016 (Q7(b))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [Dec 2016 (Q7(c))](/bca_new/bcs040/pqp/BCS-040_Dec_2016.pdf ':ignore'), [Jun 2017 (Q5(a))](/bca_new/bcs040/pqp/BCS-040_June_2017.pdf ':ignore'), [Dec 2017 (Q10(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2017.pdf ':ignore'), [Jun 2025 (Q6)](/bca_new/bcs040/pqp/BCS-040_June_2025.pdf ':ignore')
+
+
 ---
 
-### 5. Systematic Sampling (and vs. SRS)
-[**Q005**](/bca_new/bcs040/topics/01-sampling-distributions?id=q005) • **Asked 6 times (30 marks)**
+### Q005: #5 — Systematic Sampling (and vs. SRS) :id=q005
+
+🔴 **Very High Priority** • **6 (30 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Instead of picking random numbers for every single item, **Systematic Sampling** picks **one random starting point** and then selects **every $k$-th item** down the list (e.g., check every 10th bottle on a factory belt: #4, #14, #24, #34...). It's much faster and easier than SRS, as long as the list doesn't have a hidden repeating pattern!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Instead of picking random numbers for every single item, **Systematic Sampling** picks **one random starting point** and then selects **every $k$-th item** down the list (e.g., check every 10th bottle on a factory belt: #4, #14, #24, #34...). It's much faster and easier than SRS, as long as the list doesn't have a hidden repeating pattern!
-
-**📝 Exam-Ready Answer:**
 * **Definition:** A probability sampling technique where the first unit $r$ ($1 \le r \le k$) is chosen at random, and every $k$-th unit thereafter is selected automatically: $r,\; r+k,\; r+2k,\; \dots,\; r+(n-1)k$, where sampling interval $k = N/n$.
 * **Differentiate SRS vs. Systematic Sampling:**
 
@@ -167,17 +179,21 @@ Instead of picking random numbers for every single item, **Systematic Sampling**
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q9(c))](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Dec 2018 (Q4(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2018.pdf ':ignore'), [Dec June 2019 (Q6(c))](/bca_new/bcs040/pqp/BCS-040_Dec_2019.pdf ':ignore'), [Jun 2022 (Q4)](/bca_new/bcs040/pqp/BCS-040_June_2022.pdf ':ignore'), [Dec 2024 (Q6(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore'), [Jun 2026 (Q10(ii))](/bca_new/bcs040/pqp/BCS-040_June_2026.pdf ':ignore')
+
+
 ---
 
-### 6. Chi-Square ($\chi^2$) Test for Independence of Attributes
-[**Q037**](/bca_new/bcs040/topics/03-chi-square-tests?id=q037) • **Asked 6 times (30 marks)**
+### Q037: #6 — Chi-Square ($\chi^2$) Test for Independence of Attributes :id=q037
+
+🔴 **Very High Priority** • **6 (30 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (Hot/Iced) are related or completely independent. You organize the survey counts into a table (contingency table), calculate what the counts *would* look like if there were zero relationship, and use $\chi^2$ to see if the actual counts differ significantly.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (Hot/Iced) are related or completely independent. You organize the survey counts into a table (contingency table), calculate what the counts *would* look like if there were zero relationship, and use $\chi^2$ to see if the actual counts differ significantly.
-
-**📝 Exam-Ready Answer:**
 * **Purpose:** Tests whether two categorical variables (attributes) classified in an $r \times c$ contingency table are statistically independent or associated.
 * **Hypotheses:**
   * $H_0$: The two attributes are independent (no association).
@@ -190,19 +206,21 @@ Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q7(b))](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Jun 2014 (Q5(c))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Jun 2016 (Q6(b))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [Jun 2022 (Q6(b))](/bca_new/bcs040/pqp/BCS-040_June_2022.pdf ':ignore'), [Jun 2025 (Q7(b))](/bca_new/bcs040/pqp/BCS-040_June_2025.pdf ':ignore'), [Dec 2025 (Q6(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 7. Forecasting, Planning vs. Prediction & Forecasting Models
-[**Q079**](/bca_new/bcs040/topics/07-time-series-forecasting?id=q079) • **Asked 5 times (50 marks)**
+### Q079: #7 — Forecasting, Planning vs. Prediction & Forecasting Models :id=q079
+
+🔴 **Very High Priority** • **5 (50 marks)** • *Theory, Long Answer*
+
+**💡 Key Answer Points:**
+* **Forecasting** uses past data and math (e.g., last 5 years of sales) to estimate future numbers objectively. * **Prediction** can be a subjective guess or judgment call (e.g., an expert predicting a new product will go viral without historical data). * **Planning** is what management *does* with the forecast (e.g., hiring staff or ordering raw materials based on the sales forecast).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-* **Forecasting** uses past data and math (e.g., last 5 years of sales) to estimate future numbers objectively.
-* **Prediction** can be a subjective guess or judgment call (e.g., an expert predicting a new product will go viral without historical data).
-* **Planning** is what management *does* with the forecast (e.g., hiring staff or ordering raw materials based on the sales forecast).
-
-**📝 Exam-Ready Answer:**
 * **Forecasting:** The scientific process of estimating future values of a variable using historical time-series data and statistical models.
 * **Relation to Planning:** Forecasting is an **input** to planning. Planning sets goals and allocates resources (budgets, inventory, staffing) based on forecasted demand.
 * **Forecasting vs. Prediction:**
@@ -215,17 +233,21 @@ Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q7)](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Dec 2020 (Q9)](/bca_new/bcs040/pqp/BCS-040_Dec_2020.pdf ':ignore'), [Jun 2023 (Q10(c))](/bca_new/bcs040/pqp/BCS-040_June_2023.pdf ':ignore'), [Dec 2024 (Q8)](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore'), [Dec 2025 (Q8)](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 8. Simple Random Sampling (SRS): Limitations & SRSWR vs. SRSWOR
-[**Q006**](/bca_new/bcs040/topics/01-sampling-distributions?id=q006) • **Asked 5 times (25 marks)**
+### Q006: #8 — Simple Random Sampling (SRS): Limitations & SRSWR vs. SRSWOR :id=q006
+
+🔴 **Very High Priority** • **5 (25 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+In **SRSWR (With Replacement)**, after you pick a slip from the hat, you write down the name and **put it back**—so the same person could be picked twice. In **SRSWOR (Without Replacement)**, you **keep the slip out**—so everyone in your sample is unique.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-In **SRSWR (With Replacement)**, after you pick a slip from the hat, you write down the name and **put it back**—so the same person could be picked twice. In **SRSWOR (Without Replacement)**, you **keep the slip out**—so everyone in your sample is unique.
-
-**📝 Exam-Ready Answer:**
 * **Simple Random Sampling (SRS):** A method where every possible sample of size $n$ from a population of size $N$ has an equal probability of selection.
 * **Limitations of SRS:** (1) Requires a complete, up-to-date list (sampling frame) of all $N$ units; (2) Geographically scattered samples increase travel cost/time; (3) May under-represent small minority sub-groups compared to stratified sampling.
 * **SRSWR vs. SRSWOR:**
@@ -239,17 +261,21 @@ In **SRSWR (With Replacement)**, after you pick a slip from the hat, you write d
 
 </details>
 
+> **🗓️ Asked In Papers:** [Dec 2015 (Q4)](/bca_new/bcs040/pqp/BCS-040_Dec_2015.pdf ':ignore'), [Jun 2016 (Q7(a))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [Dec 2018 (Q4(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2018.pdf ':ignore'), [2019-I (Q5(c))](/bca_new/bcs040/pqp/BCS-040_June_2019.pdf ':ignore'), [Dec 2022 (Q8(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2022.pdf ':ignore')
+
+
 ---
 
-### 9. Student's $t$-test for Mean
-[**Q046**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q046) • **Asked 5 times (25 marks)**
+### Q046: #9 — Student's $t$-test for Mean :id=q046
+
+🔴 **Very High Priority** • **5 (25 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+When you have a **small sample** ($n < 30$) and **don't know the population standard deviation ($\sigma$)**, the normal bell curve ($Z$) isn't wide enough to account for the extra uncertainty. So William Gosset ("Student") invented the **$t$-test**, which uses the sample standard deviation ($s$) and has slightly fatter tails.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-When you have a **small sample** ($n < 30$) and **don't know the population standard deviation ($\sigma$)**, the normal bell curve ($Z$) isn't wide enough to account for the extra uncertainty. So William Gosset ("Student") invented the **$t$-test**, which uses the sample standard deviation ($s$) and has slightly fatter tails.
-
-**📝 Exam-Ready Answer:**
 * **Purpose:** Parametric test used to test whether a sample mean $\bar{x}$ differs significantly from a hypothesized population mean $\mu_0$ when sample size is small ($n < 30$) and population $\sigma$ is unknown.
 * **Assumptions:** (1) Population is approximately Normal; (2) Sample is drawn randomly and independently; (3) $\sigma$ is unknown and estimated by sample $s$.
 * **Formula:**
@@ -263,15 +289,18 @@ When you have a **small sample** ($n < 30$) and **don't know the population stan
 
 </details>
 
-### 10. Linear vs. Circular Systematic Sampling (+ Pros/Cons)
-[**Q007**](/bca_new/bcs040/topics/01-sampling-distributions?id=q007) • **Asked 4 times (40 marks)**
+> **🗓️ Asked In Papers:** [Jun 2014 (Q5(a))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [June 2020 (Q6(iii))](/bca_new/bcs040/pqp/BCS-040_June_2020.pdf ':ignore'), [Dec 2022 (Q8(c)(i))](/bca_new/bcs040/pqp/BCS-040_Dec_2022.pdf ':ignore'), [Dec 2024 (Q10(c))](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore'), [Jun 2026 (Q6(i))](/bca_new/bcs040/pqp/BCS-040_June_2026.pdf ':ignore')
+
+
+### Q007: #10 — Linear vs. Circular Systematic Sampling (+ Pros/Cons) :id=q007
+
+🟠 **High Priority** • **4 (40 marks)** • *Theory, Long Answer*
+
+**💡 Key Answer Points:**
+**Linear systematic** works cleanly when $N$ divides evenly by $n$ (like 100 items, pick 10 $\to$ step $k=10$). If $N$ doesn't divide evenly (like 10 items, pick 3), linear stops at the end and might give fewer items. **Circular systematic** treats the list like a **clock/circle**—when you pass the end (#10), you wrap back around to #1!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-**Linear systematic** works cleanly when $N$ divides evenly by $n$ (like 100 items, pick 10 $\to$ step $k=10$). If $N$ doesn't divide evenly (like 10 items, pick 3), linear stops at the end and might give fewer items. **Circular systematic** treats the list like a **clock/circle**—when you pass the end (#10), you wrap back around to #1!
-
-**📝 Exam-Ready Answer:**
 
 | Feature | Linear Systematic Sampling | Circular Systematic Sampling |
 | :--- | :--- | :--- |
@@ -285,19 +314,21 @@ When you have a **small sample** ($n < 30$) and **don't know the population stan
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q8(a))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Dec 2014 (Q7)](/bca_new/bcs040/pqp/BCS-040_Dec_2014.pdf ':ignore'), [June 2020 (Q10)](/bca_new/bcs040/pqp/BCS-040_June_2020.pdf ':ignore'), [Dec 2025 (Q5)](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 11. Probability Distribution & Binomial vs. Poisson Distribution
-[**Q014**](/bca_new/bcs040/topics/02-probability-distributions?id=q014) • **Asked 4 times (20 marks)**
+### Q014: #11 — Probability Distribution & Binomial vs. Poisson Distribution :id=q014
+
+🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+A **Probability Distribution** is just a table or formula showing every possible outcome of a random event and how likely each one is (e.g., tossing 2 coins: 0 heads = 25%, 1 head = 50%, 2 heads = 25%). * **Binomial** counts successes in a **fixed number of tries** (e.g., 5 defectives out of 20 bulbs). * **Poisson** counts **rare events** happening over **time or space** (e.g., 3 phone calls per minute, 2 typos per page).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-A **Probability Distribution** is just a table or formula showing every possible outcome of a random event and how likely each one is (e.g., tossing 2 coins: 0 heads = 25%, 1 head = 50%, 2 heads = 25%).
-* **Binomial** counts successes in a **fixed number of tries** (e.g., 5 defectives out of 20 bulbs).
-* **Poisson** counts **rare events** happening over **time or space** (e.g., 3 phone calls per minute, 2 typos per page).
-
-**📝 Exam-Ready Answer:**
 * **Probability Distribution:** A mathematical function or table that pairs every possible value of a random variable $X$ with its probability $P(X = x)$, satisfying $P(x) \ge 0$ and $\sum P(x) = 1$.
 * **Binomial vs. Poisson Distribution:**
 
@@ -311,17 +342,21 @@ A **Probability Distribution** is just a table or formula showing every possible
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q1)](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Dec 2020 (Q5(ii))](/bca_new/bcs040/pqp/BCS-040_Dec_2020.pdf ':ignore'), [Jun 2025 (Q1)](/bca_new/bcs040/pqp/BCS-040_June_2025.pdf ':ignore'), [Dec 2025 (Q1)](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 12. Paired $t$-test (Dependent Samples)
-[**Q047**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q047) • **Asked 4 times (20 marks)**
+### Q047: #12 — Paired $t$-test (Dependent Samples) :id=q047
+
+🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Used for **"Before vs. After"** measurements on the **same** subjects (e.g., weight of 10 people *before* and *after* a diet, or typing speed *before* and *after* training). Instead of comparing two separate groups, you just take the difference $d_i = \text{Before} - \text{After}$ for each person and run a one-sample $t$-test on those differences!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Used for **"Before vs. After"** measurements on the **same** subjects (e.g., weight of 10 people *before* and *after* a diet, or typing speed *before* and *after* training). Instead of comparing two separate groups, you just take the difference $d_i = \text{Before} - \text{After}$ for each person and run a one-sample $t$-test on those differences!
-
-**📝 Exam-Ready Answer:**
 * **Purpose:** Tests whether the mean difference between two **related/dependent** observations on the same $n$ subjects is zero ($H_0: \mu_d = 0$).
 * **Procedure & Formula:**
   1. Compute paired differences: $d_i = x_i - y_i$ for $i = 1, \dots, n$.
@@ -332,17 +367,21 @@ Used for **"Before vs. After"** measurements on the **same** subjects (e.g., wei
 
 </details>
 
+> **🗓️ Asked In Papers:** [Dec 2014 (Q5(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2014.pdf ':ignore'), [Jun 2016 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [2019-I (Q5(b))](/bca_new/bcs040/pqp/BCS-040_June_2019.pdf ':ignore'), [Jun 2025 (Q7(a))](/bca_new/bcs040/pqp/BCS-040_June_2025.pdf ':ignore')
+
+
 ---
 
-### 13. Median: Formula, Merits & Demerits
-[**Q068**](/bca_new/bcs040/topics/06-descriptive-statistics?id=q068) • **Asked 4 times (20 marks)**
+### Q068: #13 — Median: Formula, Merits & Demerits :id=q068
+
+🟠 **High Priority** • **4 (20 marks)** • *Theory, Numerical, Short Answer*
+
+**💡 Key Answer Points:**
+The **Median** is the exact middle value when data is sorted from smallest to largest. Unlike the Mean, it **doesn't care about extreme outliers**—if 9 people earn ₹20,000 and 1 billionaire walks into the room, the Mean shoots up, but the Median stays realistic!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-The **Median** is the exact middle value when data is sorted from smallest to largest. Unlike the Mean, it **doesn't care about extreme outliers**—if 9 people earn ₹20,000 and 1 billionaire walks into the room, the Mean shoots up, but the Median stays realistic!
-
-**📝 Exam-Ready Answer:**
 * **Grouped Data Formula:**
   $$\text{Median} = L + \left(\frac{\frac{N}{2} - cf}{f}\right) \times h$$
   where $L$ = lower limit of median class, $N = \sum f$, $cf$ = cumulative frequency preceding median class, $f$ = frequency of median class, $h$ = class width.
@@ -355,21 +394,21 @@ The **Median** is the exact middle value when data is sorted from smallest to la
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2015 (Q6)](/bca_new/bcs040/pqp/BCS-040_June_2015.pdf ':ignore'), [Dec 2020 (Q6)](/bca_new/bcs040/pqp/BCS-040_Dec_2020.pdf ':ignore'), [Jun 2023 (Q1)](/bca_new/bcs040/pqp/BCS-040_June_2023.pdf ':ignore'), [Dec 2025 (Q4)](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 14. Criteria / Properties of a Good Estimator
-[**Q089**](/bca_new/bcs040/topics/09-estimation-confidence-intervals?id=q089) • **Asked 4 times (20 marks)**
+### Q089: #14 — Criteria / Properties of a Good Estimator :id=q089
+
+🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+When using a sample statistic (like sample mean $\bar{x}$) to guess a population parameter (like $\mu$), a "good" estimator should: 1. **Unbiased:** Hit the true target *on average* (no systematic over- or under-shooting). 2. **Consistent:** Get closer and closer to the true value as your sample gets bigger. 3. **Efficient:** Have the smallest spread/variance (most reliable/precise). 4. **Sufficient:** Use *all* the useful information in the sample without wasting any.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-When using a sample statistic (like sample mean $\bar{x}$) to guess a population parameter (like $\mu$), a "good" estimator should:
-1. **Unbiased:** Hit the true target *on average* (no systematic over- or under-shooting).
-2. **Consistent:** Get closer and closer to the true value as your sample gets bigger.
-3. **Efficient:** Have the smallest spread/variance (most reliable/precise).
-4. **Sufficient:** Use *all* the useful information in the sample without wasting any.
-
-**📝 Exam-Ready Answer:**
 1. **Unbiasedness:** An estimator $\hat{\theta}$ is unbiased if its expected value equals the true parameter: $E(\hat{\theta}) = \theta$. *(Example: Sample mean $\bar{x}$ is unbiased for $\mu$, and $s^2 = \frac{\sum(x-\bar{x})^2}{n-1}$ is unbiased for $\sigma^2$.)*
 2. **Consistency:** As sample size $n \to \infty$, $\hat{\theta}$ converges in probability to $\theta$: $P(|\hat{\theta}_n - \theta| < \epsilon) \to 1$ (sufficient condition: $\text{Bias} \to 0$ and $\text{Var}(\hat{\theta}) \to 0$ as $n \to \infty$).
 3. **Efficiency:** Among all unbiased estimators, the one with the **smallest variance** is most efficient. *(Example: For a Normal population, sample mean $\bar{x}$ has smaller variance than sample median, so $\bar{x}$ is more efficient.)*
@@ -377,19 +416,21 @@ When using a sample statistic (like sample mean $\bar{x}$) to guess a population
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q7(c))](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Dec June 2019 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2019.pdf ':ignore'), [Dec 2022 (Q8(c)(ii))](/bca_new/bcs040/pqp/BCS-040_Dec_2022.pdf ':ignore'), [Jun 2026 (Q10(iii))](/bca_new/bcs040/pqp/BCS-040_June_2026.pdf ':ignore')
+
+
 ---
 
-### 15. Control Charts: Variables vs. Attributes
-[**Q094**](/bca_new/bcs040/topics/10-statistical-quality-control?id=q094) • **Asked 4 times (20 marks)**
+### Q094: #15 — Control Charts: Variables vs. Attributes :id=q094
+
+🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+A **Control Chart** is a graph with a Center Line (CL), Upper Control Limit (UCL), and Lower Control Limit (LCL) used in factories to spot when a machine starts making bad products. * **Variables charts** measure *continuous numbers* (like weight in grams, length in mm). * **Attributes charts** count *pass/fail defects* (like number of broken bulbs).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-A **Control Chart** is a graph with a Center Line (CL), Upper Control Limit (UCL), and Lower Control Limit (LCL) used in factories to spot when a machine starts making bad products.
-* **Variables charts** measure *continuous numbers* (like weight in grams, length in mm).
-* **Attributes charts** count *pass/fail defects* (like number of broken bulbs).
-
-**📝 Exam-Ready Answer:**
 * **Control Chart:** A graphical SQC tool plotting sample statistics over time against $3\sigma$ control limits ($\text{UCL} = \mu + 3\sigma$, $\text{CL} = \mu$, $\text{LCL} = \mu - 3\sigma$) to distinguish chance causes from assignable causes.
 * **Variables vs. Attributes Control Charts:**
 
@@ -401,17 +442,21 @@ A **Control Chart** is a graph with a Center Line (CL), Upper Control Limit (UCL
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2016 (Q9(a))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [Jun 2018 (Q10(c))](/bca_new/bcs040/pqp/BCS-040_June_2018.pdf ':ignore'), [Jun 2023 (Q10(a))](/bca_new/bcs040/pqp/BCS-040_June_2023.pdf ':ignore'), [Dec 2024 (Q10(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore')
+
+
 ---
 
-### 16. Model One-Way ANOVA Table
-[**Q085**](/bca_new/bcs040/topics/08-anova?id=q085) • **Asked 3 times (30 marks)**
+### Q085: #16 — Model One-Way ANOVA Table :id=q085
+
+🟠 **High Priority** • **3 (30 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+ANOVA checks if 3 or more groups have the same average by splitting total variation into two parts: variation **between** the groups (signal) and variation **within** the groups (noise). The **ANOVA table** is simply the standardized scoreboard where you list both sums of squares, divide by degrees of freedom to get Mean Squares, and take their ratio $F = MSB / MSW$.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-ANOVA checks if 3 or more groups have the same average by splitting total variation into two parts: variation **between** the groups (signal) and variation **within** the groups (noise). The **ANOVA table** is simply the standardized scoreboard where you list both sums of squares, divide by degrees of freedom to get Mean Squares, and take their ratio $F = MSB / MSW$.
-
-**📝 Exam-Ready Answer:**
 For $k$ treatment groups with total $N = \sum n_i$ observations:
 
 | Source of Variation | Sum of Squares ($SS$) | Degrees of Freedom ($df$) | Mean Square ($MS$) | $F$-Ratio |
@@ -424,17 +469,21 @@ For $k$ treatment groups with total $N = \sum n_i$ observations:
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q4)](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [June 2020 (Q5)](/bca_new/bcs040/pqp/BCS-040_June_2020.pdf ':ignore'), [Jun 2025 (Q2)](/bca_new/bcs040/pqp/BCS-040_June_2025.pdf ':ignore')
+
+
 ---
 
-### 17. Sampling Approach vs. Census Approach
-[**Q009**](/bca_new/bcs040/topics/01-sampling-distributions?id=q009) • **Asked 3 times (15 marks)**
+### Q009: #17 — Sampling Approach vs. Census Approach :id=q009
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+A **Census** checks *every single person* in the population (like India's national census every 10 years)—100% complete, but super expensive and slow. **Sampling** checks a *small, well-chosen subset*—much faster, cheaper, and sometimes the *only* option (e.g., you can't crash-test every car in a factory, or drain all your blood for a blood test!).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-A **Census** checks *every single person* in the population (like India's national census every 10 years)—100% complete, but super expensive and slow. **Sampling** checks a *small, well-chosen subset*—much faster, cheaper, and sometimes the *only* option (e.g., you can't crash-test every car in a factory, or drain all your blood for a blood test!).
-
-**📝 Exam-Ready Answer:**
 * **Advantages of Sampling over Census:**
   1. **Lower Cost & Time:** Studying a fraction $n \ll N$ saves money, manpower, and delivers faster results.
   2. **Greater Accuracy:** Smaller scale allows better-trained investigators and fewer non-sampling/recording errors.
@@ -447,17 +496,21 @@ A **Census** checks *every single person* in the population (like India's nation
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q5)](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Jun 2022 (Q5)](/bca_new/bcs040/pqp/BCS-040_June_2022.pdf ':ignore'), [Dec 2024 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore')
+
+
 ---
 
-### 18. Cluster Sampling
-[**Q010**](/bca_new/bcs040/topics/01-sampling-distributions?id=q010) • **Asked 3 times (15 marks)**
+### Q010: #18 — Cluster Sampling :id=q010
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Imagine surveying households across a huge city. Instead of driving to 200 random houses scattered everywhere, you **divide the city into blocks (clusters)**, randomly pick **5 blocks**, and survey **every house inside those 5 blocks**. It saves massive travel time and money!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Imagine surveying households across a huge city. Instead of driving to 200 random houses scattered everywhere, you **divide the city into blocks (clusters)**, randomly pick **5 blocks**, and survey **every house inside those 5 blocks**. It saves massive travel time and money!
-
-**📝 Exam-Ready Answer:**
 * **Definition:** A probability sampling method where the population is divided into naturally occurring, **internally heterogeneous** groups called **clusters** (e.g., city blocks, schools, villages). A random sample of clusters is selected, and **all** (or a sub-sample in two-stage) units within the chosen clusters are surveyed.
 * **Key Principle:** Heterogeneous **within** each cluster; homogeneous **between** clusters (opposite of Stratified Sampling).
 * **Advantages:** (1) Eliminates need for a complete list of every individual unit (only cluster list needed); (2) Drastically cuts travel and administrative costs.
@@ -465,17 +518,21 @@ Imagine surveying households across a huge city. Instead of driving to 200 rando
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q9(a))](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Jun 2018 (Q10(a))](/bca_new/bcs040/pqp/BCS-040_June_2018.pdf ':ignore'), [Jun 2021 (Q10(ii))](/bca_new/bcs040/pqp/BCS-040_June_2021.pdf ':ignore')
+
+
 ---
 
-### 19. Binomial Distribution (PMF, Mean, Variance)
-[**Q018**](/bca_new/bcs040/topics/02-probability-distributions?id=q018) • **Asked 3 times (15 marks)**
+### Q018: #19 — Binomial Distribution (PMF, Mean, Variance) :id=q018
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Numerical, Short Answer*
+
+**💡 Key Answer Points:**
+Used whenever you repeat a **Yes/No (Success/Failure)** experiment a fixed number of times ($n$), each try is independent, and the chance of success ($p$) stays the same—like flipping a coin 10 times and counting how many Heads you get.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Used whenever you repeat a **Yes/No (Success/Failure)** experiment a fixed number of times ($n$), each try is independent, and the chance of success ($p$) stays the same—like flipping a coin 10 times and counting how many Heads you get.
-
-**📝 Exam-Ready Answer:**
 * **Conditions (Bernoulli Trials):** (1) Fixed $n$ trials; (2) Each trial has only 2 outcomes (Success / Failure); (3) Constant success probability $p$ ($q = 1 - p$); (4) Trials are independent.
 * **Probability Mass Function (PMF):**
   $$P(X = x) = \binom{n}{x} p^x q^{n-x}, \qquad x = 0, 1, 2, \dots, n$$
@@ -483,17 +540,21 @@ Used whenever you repeat a **Yes/No (Success/Failure)** experiment a fixed numbe
 
 </details>
 
+> **🗓️ Asked In Papers:** [June 2020 (Q6(ii))](/bca_new/bcs040/pqp/BCS-040_June_2020.pdf ':ignore'), [Dec 2024 (Q3)](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore'), [Jun 2026 (Q6(ii))](/bca_new/bcs040/pqp/BCS-040_June_2026.pdf ':ignore')
+
+
 ---
 
-### 20. Addition Theorem / Additive Law of Probability
-[**Q020**](/bca_new/bcs040/topics/02-probability-distributions?id=q020) • **Asked 3 times (15 marks)**
+### Q020: #20 — Addition Theorem / Additive Law of Probability :id=q020
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Numerical, Short Answer*
+
+**💡 Key Answer Points:**
+To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **subtract the overlap** $P(A \cap B)$ so you don't double-count it! If A and B can never happen together (mutually exclusive), there is no overlap, so you just add $P(A) + P(B)$.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **subtract the overlap** $P(A \cap B)$ so you don't double-count it! If A and B can never happen together (mutually exclusive), there is no overlap, so you just add $P(A) + P(B)$.
-
-**📝 Exam-Ready Answer:**
 * **Statement:** For any two events $A$ and $B$ in sample space $S$:
   $$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
 * **Special Case (Mutually Exclusive Events):** If $A \cap B = \emptyset$, then $P(A \cap B) = 0$, so:
@@ -502,18 +563,20 @@ To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **su
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2016 (Q3(a))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [Jun 2024 (Q3)](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore'), [Dec 2024 (Q2)](/bca_new/bcs040/pqp/BCS-040_Dec_2024.pdf ':ignore')
+
+
 ---
 
-### 21. Parametric vs. Non-Parametric Tests
-[**Q048**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q048) • **Asked 3 times (15 marks)**
+### Q048: #21 — Parametric vs. Non-Parametric Tests :id=q048
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+* **Parametric tests** ($Z, t, F$, ANOVA) are picky: they assume your data is quantitative and follows a nice **Normal bell curve**. * **Non-parametric tests** ($\chi^2$, Mann-Whitney) are flexible ("distribution-free"): they work on categories, ranks, or messy data without assuming a bell curve.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-* **Parametric tests** ($Z, t, F$, ANOVA) are picky: they assume your data is quantitative and follows a nice **Normal bell curve**.
-* **Non-parametric tests** ($\chi^2$, Mann-Whitney) are flexible ("distribution-free"): they work on categories, ranks, or messy data without assuming a bell curve.
-
-**📝 Exam-Ready Answer:**
 
 | Parameter | Parametric Tests | Non-Parametric (Distribution-Free) Tests |
 | :--- | :--- | :--- |
@@ -525,17 +588,21 @@ To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **su
 
 </details>
 
+> **🗓️ Asked In Papers:** [Dec 2017 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2017.pdf ':ignore'), [Dec 2020 (Q5(i))](/bca_new/bcs040/pqp/BCS-040_Dec_2020.pdf ':ignore'), [Dec 2023 (Q1(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2023.pdf ':ignore')
+
+
 ---
 
-### 22. Snedecor's $F$-test for Equality of Two Variances
-[**Q049**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q049) • **Asked 3 times (15 marks)**
+### Q049: #22 — Snedecor's $F$-test for Equality of Two Variances :id=q049
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+While $t$-tests compare **averages**, the **$F$-test** compares **consistency (variances)** between two groups—for example, checking whether Machine A and Machine B produce parts with the same amount of variation. You simply divide the larger variance by the smaller variance!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-While $t$-tests compare **averages**, the **$F$-test** compares **consistency (variances)** between two groups—for example, checking whether Machine A and Machine B produce parts with the same amount of variation. You simply divide the larger variance by the smaller variance!
-
-**📝 Exam-Ready Answer:**
 * **Purpose:** Tests whether two independent Normal populations have equal variances ($H_0: \sigma_1^2 = \sigma_2^2$ vs. $H_1: \sigma_1^2 \ne \sigma_2^2$).
 * **Test Statistic:** Place the **larger** unbiased sample variance in the numerator so $F \ge 1$:
   $$F = \frac{s_1^2}{s_2^2} \quad (\text{if } s_1^2 > s_2^2), \qquad s_i^2 = \frac{\sum (x - \bar{x})^2}{n_i - 1}$$
@@ -544,18 +611,20 @@ While $t$-tests compare **averages**, the **$F$-test** compares **consistency (v
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q5(b))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Dec 2016 (Q6(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2016.pdf ':ignore'), [Dec 2025 (Q6(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 23. Correlation vs. Regression
-[**Q062**](/bca_new/bcs040/topics/05-correlation-regression?id=q062) • **Asked 3 times (15 marks)**
+### Q062: #23 — Correlation vs. Regression :id=q062
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+* **Correlation ($r$)** just tells you *if and how strongly* two things move together (e.g., height and weight move together, $r = +0.8$). It doesn't say which causes which. * **Regression ($Y = a + bX$)** gives you an **equation to predict** one from the other (e.g., if height is $X$, predict weight $Y$).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-* **Correlation ($r$)** just tells you *if and how strongly* two things move together (e.g., height and weight move together, $r = +0.8$). It doesn't say which causes which.
-* **Regression ($Y = a + bX$)** gives you an **equation to predict** one from the other (e.g., if height is $X$, predict weight $Y$).
-
-**📝 Exam-Ready Answer:**
 
 | Parameter | Correlation Analysis ($r$) | Regression Analysis ($Y = a + bX$) |
 | :--- | :--- | :--- |
@@ -567,19 +636,21 @@ While $t$-tests compare **averages**, the **$F$-test** compares **consistency (v
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q8(c))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Dec 2016 (Q7(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2016.pdf ':ignore'), [Dec 2025 (Q10(b))](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 24. Short Notes: Correlation, Rank Correlation & Regression
-[**Q063**](/bca_new/bcs040/topics/05-correlation-regression?id=q063) • **Asked 3 times (15 marks)**
+### Q063: #24 — Short Notes: Correlation, Rank Correlation & Regression :id=q063
+
+🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+* **Pearson's Correlation ($r$):** Measures straight-line relationship between two numbers (like hours studied vs. marks). * **Spearman's Rank Correlation ($\rho$):** Used when data is in **ranks/positions** (like Judge 1 vs. Judge 2 rankings in a contest). * **Regression:** Draws the "best-fit" straight line through the data to make future predictions.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-* **Pearson's Correlation ($r$):** Measures straight-line relationship between two numbers (like hours studied vs. marks).
-* **Spearman's Rank Correlation ($\rho$):** Used when data is in **ranks/positions** (like Judge 1 vs. Judge 2 rankings in a contest).
-* **Regression:** Draws the "best-fit" straight line through the data to make future predictions.
-
-**📝 Exam-Ready Answer:**
 * **Pearson's Correlation ($r$):** Measures linear association between two quantitative variables:
   $$r = \frac{\sum (x-\bar{x})(y-\bar{y})}{\sqrt{\sum (x-\bar{x})^2 \sum (y-\bar{y})^2}}, \qquad -1 \le r \le +1$$
 * **Spearman's Rank Correlation ($\rho$):** Non-parametric measure for ordinal/ranked data using rank differences $d_i = R_{xi} - R_{yi}$:
@@ -592,17 +663,19 @@ While $t$-tests compare **averages**, the **$F$-test** compares **consistency (v
 
 </details>
 
-### 25. Random Experiment & Random Variable (Discrete vs. Continuous)
-[**Q023**](/bca_new/bcs040/topics/02-probability-distributions?id=q023) • **Asked 2 times (10 marks)**
+> **🗓️ Asked In Papers:** [Dec 2014 (Q5(c))](/bca_new/bcs040/pqp/BCS-040_Dec_2014.pdf ':ignore'), [Jun 2021 (Q10(iii))](/bca_new/bcs040/pqp/BCS-040_June_2021.pdf ':ignore'), [Jun 2024 (Q6(ii))](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore')
+
+
+### Q023: #25 — Random Experiment & Random Variable (Discrete vs. Continuous) :id=q023
+
+🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+A **Random Experiment** is any action whose exact result you can't predict in advance (like rolling a die). A **Random Variable ($X$)** turns that result into a number: * **Discrete:** You *count* it (0, 1, 2, 3... like number of heads or defective items). * **Continuous:** You *measure* it on a scale (any decimal like height 172.4 cm or time 4.35 mins).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-A **Random Experiment** is any action whose exact result you can't predict in advance (like rolling a die). A **Random Variable ($X$)** turns that result into a number:
-* **Discrete:** You *count* it (0, 1, 2, 3... like number of heads or defective items).
-* **Continuous:** You *measure* it on a scale (any decimal like height 172.4 cm or time 4.35 mins).
-
-**📝 Exam-Ready Answer:**
 * **Random Experiment:** An experiment that can be repeated under identical conditions, has a known set of possible outcomes, but whose exact outcome on any single trial cannot be predicted with certainty.
 * **Random Variable:** A real-valued function $X: S \to \mathbb{R}$ that assigns a numerical value to each outcome in the sample space $S$.
 * **Discrete vs. Continuous Random Variable:**
@@ -615,17 +688,20 @@ A **Random Experiment** is any action whose exact result you can't predict in ad
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q1)](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore'), [Jun 2016 (Q4(a))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore')
+
+
 ---
 
-### 26. $Z$-test vs. $t$-test
-[**Q051**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q051) • **Asked 2 times (10 marks)**
+### Q051: #26 — $Z$-test vs. $t$-test :id=q051
+
+🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Use the **$Z$-test** when your sample is **large ($n \ge 30$)** or you already know the population's $\sigma$. Use the **$t$-test** when your sample is **small ($n < 30$)** and you only have the sample's $s$.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-Use the **$Z$-test** when your sample is **large ($n \ge 30$)** or you already know the population's $\sigma$. Use the **$t$-test** when your sample is **small ($n < 30$)** and you only have the sample's $s$.
-
-**📝 Exam-Ready Answer:**
 
 | Parameter | $Z$-test | Student's $t$-test |
 | :--- | :--- | :--- |
@@ -636,17 +712,21 @@ Use the **$Z$-test** when your sample is **large ($n \ge 30$)** or you already k
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2014 (Q8(b))](/bca_new/bcs040/pqp/BCS-040_June_2014.pdf ':ignore'), [Dec 2025 (Q10(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2025.pdf ':ignore')
+
+
 ---
 
-### 27. Exponential Smoothing
-[**Q081**](/bca_new/bcs040/topics/07-time-series-forecasting?id=q081) • **Asked 2 times (10 marks)**
+### Q081: #27 — Exponential Smoothing :id=q081
+
+🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Numerical, Short Answer*
+
+**💡 Key Answer Points:**
+Regular moving averages treat the last 3 months equally. **Exponential Smoothing** is smarter: it gives the **most weight to the newest data** and exponentially smaller weights to older data, using a smoothing constant $W$ (or $\alpha$) between $0$ and $1$.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-Regular moving averages treat the last 3 months equally. **Exponential Smoothing** is smarter: it gives the **most weight to the newest data** and exponentially smaller weights to older data, using a smoothing constant $W$ (or $\alpha$) between $0$ and $1$.
-
-**📝 Exam-Ready Answer:**
 * **Definition:** A weighted moving-average forecasting technique for time series without strong trend/seasonality that assigns exponentially decreasing weights to older observations.
 * **Formula:**
   $$F_{t+1} = W \cdot Y_t + (1 - W) \cdot F_t$$
@@ -655,20 +735,21 @@ Regular moving averages treat the last 3 months equally. **Exponential Smoothing
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2018 (Q7(b))](/bca_new/bcs040/pqp/BCS-040_June_2018.pdf ':ignore'), [Jun 2021 (Q10(i))](/bca_new/bcs040/pqp/BCS-040_June_2021.pdf ':ignore')
+
+
 ---
 
-### 28. $\bar{X}$ and $R$ Control Charts ($R$-chart vs. $S$-chart)
-[**Q096**](/bca_new/bcs040/topics/10-statistical-quality-control?id=q096) • **Asked 2 times (10 marks)**
+### Q096: #28 — $\bar{X}$ and $R$ Control Charts ($R$-chart vs. $S$-chart) :id=q096
+
+🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+When checking product measurements (like bolt diameter): * The **$\bar{X}$-chart** checks if the **average size** is on target. * The **$R$-chart** checks if the **spread/consistency** (Range = Max − Min) is stable. For small subgroups ($n \le 10$), Range ($R$) is easy to compute; for larger subgroups ($n > 10$), we switch to an **$S$-chart** (Standard Deviation) because Range ignores all the middle values.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-When checking product measurements (like bolt diameter):
-* The **$\bar{X}$-chart** checks if the **average size** is on target.
-* The **$R$-chart** checks if the **spread/consistency** (Range = Max − Min) is stable.
-For small subgroups ($n \le 10$), Range ($R$) is easy to compute; for larger subgroups ($n > 10$), we switch to an **$S$-chart** (Standard Deviation) because Range ignores all the middle values.
-
-**📝 Exam-Ready Answer:**
 * **$\bar{X}$-Chart (Process Mean):** Monitors centering of a variable process:
   $$\text{CL} = \bar{\bar{X}}, \qquad \text{UCL} = \bar{\bar{X}} + A_2 \bar{R}, \qquad \text{LCL} = \bar{\bar{X}} - A_2 \bar{R}$$
 * **$R$-Chart (Process Dispersion):** Monitors variability using subgroup ranges $R = X_{\max} - X_{\min}$:
@@ -681,15 +762,19 @@ For small subgroups ($n \le 10$), Range ($R$) is easy to compute; for larger sub
 
 </details>
 
-### 29. Expand ANOVA & Discuss its Utility
-[**Q087**](/bca_new/bcs040/topics/08-anova?id=q087) • **Asked 1 time (10 marks)**
+> **🗓️ Asked In Papers:** [Jun 2016 (Q9(b))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore'), [Jun 2024 (Q10(i))](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore')
+
+
+### Q087: #29 — Expand ANOVA & Discuss its Utility :id=q087
+
+⚪ **Low Priority** • **1 (10 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+**ANOVA** stands for **Analysis of Variance**. Instead of running 6 separate $t$-tests to compare 4 teaching methods (which increases false-alarm errors), ANOVA tests **all groups at once** in a single $F$-test.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-**ANOVA** stands for **Analysis of Variance**. Instead of running 6 separate $t$-tests to compare 4 teaching methods (which increases false-alarm errors), ANOVA tests **all groups at once** in a single $F$-test.
-
-**📝 Exam-Ready Answer:**
 * **Expansion:** **Analysis of Variance** (developed by R.A. Fisher).
 * **Utility & Examples:**
   1. Tests equality of **3 or more population means** simultaneously ($H_0: \mu_1 = \mu_2 = \dots = \mu_k$) without inflating Type I error.
@@ -697,17 +782,20 @@ For small subgroups ($n \le 10$), Range ($R$) is easy to compute; for larger sub
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2013 (Q4)](/bca_new/bcs040/pqp/BCS-040_June_2013.pdf ':ignore')
+
+
 ---
 
-### 30. Neyman Allocation vs. Optimum Allocation
-[**Q013**](/bca_new/bcs040/topics/01-sampling-distributions?id=q013) • **Asked 1 time (5 marks)**
+### Q013: #30 — Neyman Allocation vs. Optimum Allocation :id=q013
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+Both decide how many samples to take from each stratum. **Neyman Allocation** assumes every stratum costs the same to survey, so it only looks at stratum size and variability. **Optimum Allocation** also factors in **survey cost per unit ($c_i$)**—taking fewer samples from expensive strata.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-Both decide how many samples to take from each stratum. **Neyman Allocation** assumes every stratum costs the same to survey, so it only looks at stratum size and variability. **Optimum Allocation** also factors in **survey cost per unit ($c_i$)**—taking fewer samples from expensive strata.
-
-**📝 Exam-Ready Answer:**
 
 | Feature | Neyman Allocation | General Optimum Allocation |
 | :--- | :--- | :--- |
@@ -716,34 +804,41 @@ Both decide how many samples to take from each stratum. **Neyman Allocation** as
 
 </details>
 
+> **🗓️ Asked In Papers:** [Dec 2016 (Q7(a))](/bca_new/bcs040/pqp/BCS-040_Dec_2016.pdf ':ignore')
+
+
 ---
 
-### 31. Poisson Distribution
-[**Q029**](/bca_new/bcs040/topics/02-probability-distributions?id=q029) • **Asked 1 time (5 marks)**
+### Q029: #31 — Poisson Distribution :id=q029
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+The **Poisson distribution** models **rare, random events** occurring independently at a steady average rate $\lambda$ over time or space (like typos on a page or calls arriving at a helpdesk).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-The **Poisson distribution** models **rare, random events** occurring independently at a steady average rate $\lambda$ over time or space (like typos on a page or calls arriving at a helpdesk).
-
-**📝 Exam-Ready Answer:**
 * **PMF:** $P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}$ for $x = 0, 1, 2, \dots$ ($\lambda > 0$).
 * **Key Property:** $\text{Mean} = \text{Variance} = \lambda$.
 * **Approximation to Binomial:** When $n \ge 20$ (large) and $p \le 0.05$ (small), Binomial($n, p$) $\approx$ Poisson($\lambda = np$).
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2024 (Q10(iii))](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore')
+
+
 ---
 
-### 32. One-Sample Test vs. Two-Sample Test
-[**Q054**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q054) • **Asked 1 time (5 marks)**
+### Q054: #32 — One-Sample Test vs. Two-Sample Test :id=q054
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+A **One-Sample Test** compares *one group* against a known benchmark (e.g., "Is this class's average score different from 70?"). A **Two-Sample Test** compares *two groups against each other* (e.g., "Did Section A score higher than Section B?").
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-A **One-Sample Test** compares *one group* against a known benchmark (e.g., "Is this class's average score different from 70?"). A **Two-Sample Test** compares *two groups against each other* (e.g., "Did Section A score higher than Section B?").
-
-**📝 Exam-Ready Answer:**
 
 | Feature | One-Sample Test | Two-Sample Test |
 | :--- | :--- | :--- |
@@ -753,68 +848,82 @@ A **One-Sample Test** compares *one group* against a known benchmark (e.g., "Is 
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2016 (Q7(c))](/bca_new/bcs040/pqp/BCS-040_June_2016.pdf ':ignore')
+
+
 ---
 
-### 33. $Z$-test for Mean
-[**Q055**](/bca_new/bcs040/topics/04-parametric-hypothesis-testing?id=q055) • **Asked 1 time (5 marks)**
+### Q055: #33 — $Z$-test for Mean :id=q055
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+When you have a **large sample ($n \ge 30$)**, the $Z$-test measures how many Standard Errors away your sample mean $\bar{x}$ is from the claimed population mean $\mu_0$. If $|Z| > 1.96$ (at 5% significance), the claim is rejected.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-When you have a **large sample ($n \ge 30$)**, the $Z$-test measures how many Standard Errors away your sample mean $\bar{x}$ is from the claimed population mean $\mu_0$. If $|Z| > 1.96$ (at 5% significance), the claim is rejected.
-
-**📝 Exam-Ready Answer:**
 * **Use Case:** Testing $H_0: \mu = \mu_0$ for large samples ($n \ge 30$) or known population SD $\sigma$.
 * **Test Statistic:** $Z = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$ (use sample $s$ if $\sigma$ is unknown and $n \ge 30$).
 * **Critical Values (Two-tailed):** $\pm 1.96$ ($\alpha = 0.05$) and $\pm 2.58$ ($\alpha = 0.01$).
 
 </details>
 
+> **🗓️ Asked In Papers:** [2019-I (Q5(a))](/bca_new/bcs040/pqp/BCS-040_June_2019.pdf ':ignore')
+
+
 ---
 
-### 34. Arithmetic Mean: Merits & Demerits
-[**Q075**](/bca_new/bcs040/topics/06-descriptive-statistics?id=q075) • **Asked 1 time (5 marks)**
+### Q075: #34 — Arithmetic Mean: Merits & Demerits :id=q075
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Numerical, Short Answer*
+
+**💡 Key Answer Points:**
+The **Arithmetic Mean** is the everyday "average" (sum divided by count). It uses every single value and is great for algebra, but one extreme outlier (like a billionaire in a room) drags it way off!
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-The **Arithmetic Mean** is the everyday "average" (sum divided by count). It uses every single value and is great for algebra, but one extreme outlier (like a billionaire in a room) drags it way off!
-
-**📝 Exam-Ready Answer:**
 * **Merits:** (1) Rigidly defined and based on **all observations**; (2) **Capable of algebraic treatment** (e.g., combined mean $\bar{x}_{12} = \frac{n_1\bar{x}_1 + n_2\bar{x}_2}{n_1+n_2}$).
 * **Demerits:** (1) **Heavily distorted by extreme values/outliers**; (2) Cannot be computed for open-ended class intervals without assuming boundaries.
 
 </details>
 
+> **🗓️ Asked In Papers:** [Dec 2015 (Q1)](/bca_new/bcs040/pqp/BCS-040_Dec_2015.pdf ':ignore')
+
+
 ---
 
-### 35. Short Note: Median and Standard Deviation
-[**Q076**](/bca_new/bcs040/topics/06-descriptive-statistics?id=q076) • **Asked 1 time (5 marks)**
+### Q076: #35 — Short Note: Median and Standard Deviation :id=q076
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+* **Median** tells you the *center* (50% above, 50% below). * **Standard Deviation ($\sigma$ or $s$)** tells you the *spread*—how tightly or loosely numbers cluster around the Mean.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-* **Median** tells you the *center* (50% above, 50% below).
-* **Standard Deviation ($\sigma$ or $s$)** tells you the *spread*—how tightly or loosely numbers cluster around the Mean.
-
-**📝 Exam-Ready Answer:**
 * **Median:** Positional average dividing sorted data into two equal halves; unaffected by outliers; grouped formula $\text{Median} = L + \left(\frac{N/2 - cf}{f}\right)h$.
 * **Standard Deviation ($\sigma$):** Positive square root of variance, measuring average dispersion from the mean in original units:
   $$\sigma = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n}} \qquad \left(\text{Sample } s = \sqrt{\frac{\sum (x_i - \bar{x})^2}{n - 1}}\right)$$
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2024 (Q6(iii))](/bca_new/bcs040/pqp/BCS-040_June_2024.pdf ':ignore')
+
+
 ---
 
-### 36. Estimator vs. Estimate
-[**Q092**](/bca_new/bcs040/topics/09-estimation-confidence-intervals?id=q092) • **Asked 1 time (5 marks)**
+### Q092: #36 — Estimator vs. Estimate :id=q092
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+An **Estimator** is the *recipe/formula* (like $\bar{x} = \frac{\sum x}{n}$). An **Estimate** is the *actual number* you get after plugging in your data (like $\bar{x} = 64.5$).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
-
-An **Estimator** is the *recipe/formula* (like $\bar{x} = \frac{\sum x}{n}$). An **Estimate** is the *actual number* you get after plugging in your data (like $\bar{x} = 64.5$).
-
-**📝 Exam-Ready Answer:**
 
 | Feature | Estimator | Estimate |
 | :--- | :--- | :--- |
@@ -824,18 +933,21 @@ An **Estimator** is the *recipe/formula* (like $\bar{x} = \frac{\sum x}{n}$). An
 
 </details>
 
+> **🗓️ Asked In Papers:** [Jun 2017 (Q4(a))](/bca_new/bcs040/pqp/BCS-040_June_2017.pdf ':ignore')
+
+
 ---
 
-### 37. Assignable vs. Chance Causes; Producer's vs. Consumer's Risk
-[**Q099**](/bca_new/bcs040/topics/10-statistical-quality-control?id=q099) • **Asked 1 time (5 marks)**
+### Q099: #37 — Assignable vs. Chance Causes; Producer's vs. Consumer's Risk :id=q099
+
+⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
+
+**💡 Key Answer Points:**
+* **Chance causes** are tiny, natural background variations (normal machine hum). **Assignable causes** are fixable faults (a worn-out blade or wrong temperature). * **Producer's Risk ($\alpha$):** Rejecting a *good* batch by mistake (hurts the factory). **Consumer's Risk ($\beta$):** Accepting a *bad* batch by mistake (hurts the buyer).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
 
-* **Chance causes** are tiny, natural background variations (normal machine hum). **Assignable causes** are fixable faults (a worn-out blade or wrong temperature).
-* **Producer's Risk ($\alpha$):** Rejecting a *good* batch by mistake (hurts the factory). **Consumer's Risk ($\beta$):** Accepting a *bad* batch by mistake (hurts the buyer).
-
-**📝 Exam-Ready Answer:**
 1. **Chance Causes vs. Assignable Causes:**
    * **Chance Causes:** Inherent, random, unavoidable minor variations in any stable process (e.g., slight ambient temperature drift). Cannot be eliminated economically.
    * **Assignable Causes:** Large, identifiable, non-random variations due to specific faults (e.g., broken tool, untrained operator, defective raw material). Must be found and fixed.
@@ -844,4 +956,7 @@ An **Estimator** is the *recipe/formula* (like $\bar{x} = \frac{\sum x}{n}$). An
    * **Consumer's Risk ($\beta$):** Probability of accepting a **bad lot** (Type II error) — e.g., accepting a batch with 10% defectives because the random sample happened to look clean.
 
 </details>
+
+> **🗓️ Asked In Papers:** [Jun 2021 (Q5)](/bca_new/bcs040/pqp/BCS-040_June_2021.pdf ':ignore')
+
 
