@@ -2076,10 +2076,7 @@
                 }
 
                 var answerBox = cardClone.querySelector('.q-answer-box');
-                var keyPoints = '';
                 if (answerBox) {
-                  var ansBody = answerBox.querySelector('.q-answer-text');
-                  keyPoints = (ansBody ? ansBody.textContent : answerBox.textContent).trim();
                   answerBox.remove();
                 }
 
@@ -2089,8 +2086,11 @@
                 if (exampleBox) {
                   var exLbl = exampleBox.querySelector('.q-example-label');
                   var exBody = exampleBox.querySelector('.q-example-text');
-                  exampleLabel = exLbl ? exLbl.textContent.trim() : 'Example PQP Question';
-                  exampleText = (exBody ? exBody.textContent : exampleBox.textContent).trim();
+                  exampleLabel = exLbl ? exLbl.textContent.trim() : '';
+                  // Only include Example PQP Question in Ask AI, not collapsed Answer boxes
+                  if (/example pqp question/i.test(exampleLabel)) {
+                    exampleText = (exBody ? exBody.textContent : exampleBox.textContent).trim();
+                  }
                   exampleBox.remove();
                 }
 
@@ -2118,12 +2118,6 @@
                   promptLines.push('');
                   promptLines.push('DETAILS & CONTEXT:');
                   promptLines.push(extraContent);
-                }
-
-                if (keyPoints) {
-                  promptLines.push('');
-                  promptLines.push('KEY ANSWER TAKEAWAYS (FROM SYLLABUS / ARCHIVE):');
-                  promptLines.push(keyPoints);
                 }
 
                 if (exampleText) {
