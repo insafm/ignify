@@ -60,4 +60,5 @@ Mastering these four computational formats guarantees capturing the maximum 30 m
 | **[📊 26-Paper Comprehensive Analysis](/bca_new/bcs040/analysis.md)** | All 26 TEE papers | Mathematical topic rankings, frequency scores & repetition patterns |
 | **[🎯 High-Probability Predictions](/bca_new/bcs040/predictions.md)** | Top Target Questions | 10-mark blueprints, parameter mutation alerts & exam traps |
 | **[⚖️ High-Frequency Comparisons](/bca_new/bcs040/comparisons.md)** | 14 Repeated pairs | Definitive comparison tables (Parametric vs. Non-Parametric, Correlation vs. Regression, etc.) |
+| **[📝 Short Notes & Differentiate Questions](/bca_new/bcs040/short-notes.md)** | All 37 Theory Qs | Frequency-ranked short notes & differentiate questions with simplified + exam-ready answers |
 | **[🗂️ Master Question Bank (Q001–Q099)](/bca_new/bcs040/questions.md)** | All 99 Questions | Deduplicated canonical question repository organized into 3 priority tiers |
