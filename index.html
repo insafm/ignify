@@ -1609,7 +1609,7 @@
               );
               // Format Key Answer Points box
               block = block.replace(
-                /<p><strong>💡\s*Key Answer Points:?<\/strong><\/p>\s*<p>([\s\S]*?)<\/p>/i,
+                /<p><strong>💡\s*Key Answer Points:?<\/strong>(?:<\/p>\s*<p>|\s*<br\s*\/?>|\s*)([\s\S]*?)<\/p>/i,
                 '<div class="q-answer-box"><div class="q-answer-label">💡 Key Answer Takeaways</div><div class="q-answer-text">$1</div></div>'
               );
               // Format Exam Sessions box
@@ -2075,10 +2075,13 @@
                   h3.remove();
                 }
 
-                var answerBox = cardClone.querySelector('.q-answer-box');
-                if (answerBox) {
-                  answerBox.remove();
-                }
+                cardClone.querySelectorAll('.q-answer-box').forEach(function(el) { el.remove(); });
+                // Fallback: remove any unboxed Key Answer Points paragraph
+                cardClone.querySelectorAll('p').forEach(function(p) {
+                  if (/^\s*💡\s*Key Answer Points/i.test(p.textContent)) {
+                    p.remove();
+                  }
+                });
 
                 var exampleBox = cardClone.querySelector('.q-example-box');
                 var exampleLabel = '';
