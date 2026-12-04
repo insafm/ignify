@@ -1224,6 +1224,23 @@
       font-size: 0.92rem;
       line-height: 1.65;
       color: var(--textColor, #1e293b);
+      max-width: 72ch;
+    }
+    .q-answer-text p:first-child {
+      margin-top: 0;
+    }
+    .q-answer-text p:last-child,
+    .q-answer-text ul:last-child,
+    .q-answer-text ol:last-child {
+      margin-bottom: 0;
+    }
+    .q-answer-text ul,
+    .q-answer-text ol {
+      margin: 0.45rem 0;
+      padding-left: 1.25rem;
+    }
+    .q-answer-text li {
+      margin: 0.25rem 0;
     }
 
     /* Exam History Box */
@@ -1607,10 +1624,14 @@
                 new RegExp('<span>(?:\\[?' + qUpper + '\\]?[:•\\s]*)\\s*', 'i'),
                 '<span><span class="q-badge">' + qUpper + '</span> '
               );
-              // Format Key Answer Points box
+              // Format Key Answer Points / Concept in Simple Words box
               block = block.replace(
                 /<p><strong>💡\s*Key Answer Points:?<\/strong>(?:<\/p>\s*<p>|\s*<br\s*\/?>|\s*)([\s\S]*?)<\/p>/i,
                 '<div class="q-answer-box"><div class="q-answer-label">💡 Key Answer Takeaways</div><div class="q-answer-text">$1</div></div>'
+              );
+              block = block.replace(
+                /<p><strong>💡\s*Concept in Simple Words:?<\/strong><\/p>([\s\S]*?)(?=<details class="q-example-box"|<div class="q-papers-box")/i,
+                '<div class="q-answer-box"><div class="q-answer-label">💡 Concept in Simple Words</div><div class="q-answer-text">$1</div></div>'
               );
               // Format Exam Sessions box
               block = block.replace(
@@ -2076,9 +2097,9 @@
                 }
 
                 cardClone.querySelectorAll('.q-answer-box').forEach(function(el) { el.remove(); });
-                // Fallback: remove any unboxed Key Answer Points paragraph
+                // Fallback: remove any unboxed Key Answer Points / Concept in Simple Words paragraph
                 cardClone.querySelectorAll('p').forEach(function(p) {
-                  if (/^\s*💡\s*Key Answer Points/i.test(p.textContent)) {
+                  if (/^\s*💡\s*(Key Answer Points|Concept in Simple Words)/i.test(p.textContent)) {
                     p.remove();
                   }
                 });

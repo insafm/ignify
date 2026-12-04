@@ -54,8 +54,14 @@
 
 🔴 **Very High Priority** • **10 (100 marks)** • *Theory, Long Answer*
 
-**💡 Key Answer Points:**
-A **Time Series** is simply data recorded in time order (daily temperature, monthly sales, yearly population). Imagine tracking your monthly electricity bill over 5 years: 1. **Trend ($T$):** The overall long-term direction (e.g., bills slowly rising over 5 years because you bought more appliances). 2. **Seasonal ($S$):** Predictable ups and downs within a year (e.g., bills spike every summer due to AC usage). 3. **Cyclical ($C$):** Longer multi-year waves tied to the economy (e.g., 3–7 year business booms and recessions). 4. **Irregular ($I$):** Sudden, unpredictable shocks (e.g., a lockdown or broken meter).
+**💡 Concept in Simple Words:**
+
+A **Time Series** is simply data recorded in time order (daily temperature, monthly sales, yearly population). Imagine tracking your monthly electricity bill over 5 years:
+
+1. **Trend ($T$):** The overall long-term direction (e.g., bills slowly rising over 5 years because you bought more appliances).
+2. **Seasonal ($S$):** Predictable ups and downs within a year (e.g., bills spike every summer due to AC usage).
+3. **Cyclical ($C$):** Longer multi-year waves tied to the economy (e.g., 3–7 year business booms and recessions).
+4. **Irregular ($I$):** Sudden, unpredictable shocks (e.g., a lockdown or broken meter).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -81,7 +87,8 @@ A **Time Series** is simply data recorded in time order (daily temperature, mont
 
 🔴 **Very High Priority** • **8 (40 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Suppose you want to survey college students' opinions on canteen food, and the college has 60% undergraduates, 30% postgraduates, and 10% PhD students. If you pick students completely at random, you might accidentally miss PhD students altogether. Instead, you **split the population into groups (strata)** first, and then pick a random sample from **every group** so every group is fairly represented.
 
 <details class="q-example-box">
@@ -106,7 +113,8 @@ Suppose you want to survey college students' opinions on canteen food, and the c
 
 🔴 **Very High Priority** • **6 (60 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear $1/6$ of the time). You roll it 120 times—the expected count is 20 per face, but you observe slightly different counts (say 18, 22, 15, ...). **Goodness of Fit** measures how far your **Observed ($O$)** counts are from your **Expected ($E$)** counts to decide if the difference is just normal luck or if the die is actually rigged.
 
 <details class="q-example-box">
@@ -134,7 +142,8 @@ Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear 
 
 🔴 **Very High Priority** • **6 (30 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 **Random (Probability) sampling** is like drawing names from a hat—everyone has a fair, known chance of being picked, so the sample isn't biased. **Non-random sampling** is picking whoever is easiest to reach (like asking your friends outside class)—fast and cheap, but biased.
 
 <details class="q-example-box">
@@ -162,7 +171,8 @@ Suppose a dice manufacturer claims a die is fair (each face 1–6 should appear 
 
 🔴 **Very High Priority** • **6 (30 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Instead of picking random numbers for every single item, **Systematic Sampling** picks **one random starting point** and then selects **every $k$-th item** down the list (e.g., check every 10th bottle on a factory belt: #4, #14, #24, #34...). It's much faster and easier than SRS, as long as the list doesn't have a hidden repeating pattern!
 
 <details class="q-example-box">
@@ -188,7 +198,8 @@ Instead of picking random numbers for every single item, **Systematic Sampling**
 
 🔴 **Very High Priority** • **6 (30 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (Hot/Iced) are related or completely independent. You organize the survey counts into a table (contingency table), calculate what the counts *would* look like if there were zero relationship, and use $\chi^2$ to see if the actual counts differ significantly.
 
 <details class="q-example-box">
@@ -215,8 +226,13 @@ Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (
 
 🔴 **Very High Priority** • **5 (50 marks)** • *Theory, Long Answer*
 
-**💡 Key Answer Points:**
-* **Forecasting** uses past data and math (e.g., last 5 years of sales) to estimate future numbers objectively. * **Prediction** can be a subjective guess or judgment call (e.g., an expert predicting a new product will go viral without historical data). * **Planning** is what management *does* with the forecast (e.g., hiring staff or ordering raw materials based on the sales forecast).
+**💡 Concept in Simple Words:**
+
+* **Forecasting** uses past data and math (e.g., last 5 years of sales) to estimate future numbers objectively.
+
+* **Prediction** can be a subjective guess or judgment call (e.g., an expert predicting a new product will go viral without historical data).
+
+* **Planning** is what management *does* with the forecast (e.g., hiring staff or ordering raw materials based on the sales forecast).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -242,7 +258,8 @@ Suppose you want to know if **Gender** (Male/Female) and **Coffee Preference** (
 
 🔴 **Very High Priority** • **5 (25 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 In **SRSWR (With Replacement)**, after you pick a slip from the hat, you write down the name and **put it back**—so the same person could be picked twice. In **SRSWOR (Without Replacement)**, you **keep the slip out**—so everyone in your sample is unique.
 
 <details class="q-example-box">
@@ -270,7 +287,8 @@ In **SRSWR (With Replacement)**, after you pick a slip from the hat, you write d
 
 🔴 **Very High Priority** • **5 (25 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 When you have a **small sample** ($n < 30$) and **don't know the population standard deviation ($\sigma$)**, the normal bell curve ($Z$) isn't wide enough to account for the extra uncertainty. So William Gosset ("Student") invented the **$t$-test**, which uses the sample standard deviation ($s$) and has slightly fatter tails.
 
 <details class="q-example-box">
@@ -296,7 +314,8 @@ When you have a **small sample** ($n < 30$) and **don't know the population stan
 
 🟠 **High Priority** • **4 (40 marks)** • *Theory, Long Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 **Linear systematic** works cleanly when $N$ divides evenly by $n$ (like 100 items, pick 10 $\to$ step $k=10$). If $N$ doesn't divide evenly (like 10 items, pick 3), linear stops at the end and might give fewer items. **Circular systematic** treats the list like a **clock/circle**—when you pass the end (#10), you wrap back around to #1!
 
 <details class="q-example-box">
@@ -323,8 +342,13 @@ When you have a **small sample** ($n < 30$) and **don't know the population stan
 
 🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-A **Probability Distribution** is just a table or formula showing every possible outcome of a random event and how likely each one is (e.g., tossing 2 coins: 0 heads = 25%, 1 head = 50%, 2 heads = 25%). * **Binomial** counts successes in a **fixed number of tries** (e.g., 5 defectives out of 20 bulbs). * **Poisson** counts **rare events** happening over **time or space** (e.g., 3 phone calls per minute, 2 typos per page).
+**💡 Concept in Simple Words:**
+
+A **Probability Distribution** is just a table or formula showing every possible outcome of a random event and how likely each one is (e.g., tossing 2 coins: 0 heads = 25%, 1 head = 50%, 2 heads = 25%).
+
+* **Binomial** counts successes in a **fixed number of tries** (e.g., 5 defectives out of 20 bulbs).
+
+* **Poisson** counts **rare events** happening over **time or space** (e.g., 3 phone calls per minute, 2 typos per page).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -351,7 +375,8 @@ A **Probability Distribution** is just a table or formula showing every possible
 
 🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Used for **"Before vs. After"** measurements on the **same** subjects (e.g., weight of 10 people *before* and *after* a diet, or typing speed *before* and *after* training). Instead of comparing two separate groups, you just take the difference $d_i = \text{Before} - \text{After}$ for each person and run a one-sample $t$-test on those differences!
 
 <details class="q-example-box">
@@ -376,7 +401,8 @@ Used for **"Before vs. After"** measurements on the **same** subjects (e.g., wei
 
 🟠 **High Priority** • **4 (20 marks)** • *Theory, Numerical, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 The **Median** is the exact middle value when data is sorted from smallest to largest. Unlike the Mean, it **doesn't care about extreme outliers**—if 9 people earn ₹20,000 and 1 billionaire walks into the room, the Mean shoots up, but the Median stays realistic!
 
 <details class="q-example-box">
@@ -403,8 +429,14 @@ The **Median** is the exact middle value when data is sorted from smallest to la
 
 🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-When using a sample statistic (like sample mean $\bar{x}$) to guess a population parameter (like $\mu$), a "good" estimator should: 1. **Unbiased:** Hit the true target *on average* (no systematic over- or under-shooting). 2. **Consistent:** Get closer and closer to the true value as your sample gets bigger. 3. **Efficient:** Have the smallest spread/variance (most reliable/precise). 4. **Sufficient:** Use *all* the useful information in the sample without wasting any.
+**💡 Concept in Simple Words:**
+
+When using a sample statistic (like sample mean $\bar{x}$) to guess a population parameter (like $\mu$), a "good" estimator should:
+
+1. **Unbiased:** Hit the true target *on average* (no systematic over- or under-shooting).
+2. **Consistent:** Get closer and closer to the true value as your sample gets bigger.
+3. **Efficient:** Have the smallest spread/variance (most reliable/precise).
+4. **Sufficient:** Use *all* the useful information in the sample without wasting any.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -425,8 +457,13 @@ When using a sample statistic (like sample mean $\bar{x}$) to guess a population
 
 🟠 **High Priority** • **4 (20 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-A **Control Chart** is a graph with a Center Line (CL), Upper Control Limit (UCL), and Lower Control Limit (LCL) used in factories to spot when a machine starts making bad products. * **Variables charts** measure *continuous numbers* (like weight in grams, length in mm). * **Attributes charts** count *pass/fail defects* (like number of broken bulbs).
+**💡 Concept in Simple Words:**
+
+A **Control Chart** is a graph with a Center Line (CL), Upper Control Limit (UCL), and Lower Control Limit (LCL) used in factories to spot when a machine starts making bad products.
+
+* **Variables charts** measure *continuous numbers* (like weight in grams, length in mm).
+
+* **Attributes charts** count *pass/fail defects* (like number of broken bulbs).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -451,7 +488,8 @@ A **Control Chart** is a graph with a Center Line (CL), Upper Control Limit (UCL
 
 🟠 **High Priority** • **3 (30 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 ANOVA checks if 3 or more groups have the same average by splitting total variation into two parts: variation **between** the groups (signal) and variation **within** the groups (noise). The **ANOVA table** is simply the standardized scoreboard where you list both sums of squares, divide by degrees of freedom to get Mean Squares, and take their ratio $F = MSB / MSW$.
 
 <details class="q-example-box">
@@ -478,7 +516,8 @@ For $k$ treatment groups with total $N = \sum n_i$ observations:
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 A **Census** checks *every single person* in the population (like India's national census every 10 years)—100% complete, but super expensive and slow. **Sampling** checks a *small, well-chosen subset*—much faster, cheaper, and sometimes the *only* option (e.g., you can't crash-test every car in a factory, or drain all your blood for a blood test!).
 
 <details class="q-example-box">
@@ -505,7 +544,8 @@ A **Census** checks *every single person* in the population (like India's nation
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Imagine surveying households across a huge city. Instead of driving to 200 random houses scattered everywhere, you **divide the city into blocks (clusters)**, randomly pick **5 blocks**, and survey **every house inside those 5 blocks**. It saves massive travel time and money!
 
 <details class="q-example-box">
@@ -527,7 +567,8 @@ Imagine surveying households across a huge city. Instead of driving to 200 rando
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Numerical, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Used whenever you repeat a **Yes/No (Success/Failure)** experiment a fixed number of times ($n$), each try is independent, and the chance of success ($p$) stays the same—like flipping a coin 10 times and counting how many Heads you get.
 
 <details class="q-example-box">
@@ -549,7 +590,8 @@ Used whenever you repeat a **Yes/No (Success/Failure)** experiment a fixed numbe
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Numerical, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **subtract the overlap** $P(A \cap B)$ so you don't double-count it! If A and B can never happen together (mutually exclusive), there is no overlap, so you just add $P(A) + P(B)$.
 
 <details class="q-example-box">
@@ -572,8 +614,11 @@ To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **su
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-* **Parametric tests** ($Z, t, F$, ANOVA) are picky: they assume your data is quantitative and follows a nice **Normal bell curve**. * **Non-parametric tests** ($\chi^2$, Mann-Whitney) are flexible ("distribution-free"): they work on categories, ranks, or messy data without assuming a bell curve.
+**💡 Concept in Simple Words:**
+
+* **Parametric tests** ($Z, t, F$, ANOVA) are picky: they assume your data is quantitative and follows a nice **Normal bell curve**.
+
+* **Non-parametric tests** ($\chi^2$, Mann-Whitney) are flexible ("distribution-free"): they work on categories, ranks, or messy data without assuming a bell curve.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -597,7 +642,8 @@ To find the chance of **A OR B** happening, you add $P(A) + P(B)$, and then **su
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 While $t$-tests compare **averages**, the **$F$-test** compares **consistency (variances)** between two groups—for example, checking whether Machine A and Machine B produce parts with the same amount of variation. You simply divide the larger variance by the smaller variance!
 
 <details class="q-example-box">
@@ -620,8 +666,11 @@ While $t$-tests compare **averages**, the **$F$-test** compares **consistency (v
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-* **Correlation ($r$)** just tells you *if and how strongly* two things move together (e.g., height and weight move together, $r = +0.8$). It doesn't say which causes which. * **Regression ($Y = a + bX$)** gives you an **equation to predict** one from the other (e.g., if height is $X$, predict weight $Y$).
+**💡 Concept in Simple Words:**
+
+* **Correlation ($r$)** just tells you *if and how strongly* two things move together (e.g., height and weight move together, $r = +0.8$). It doesn't say which causes which.
+
+* **Regression ($Y = a + bX$)** gives you an **equation to predict** one from the other (e.g., if height is $X$, predict weight $Y$).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -645,8 +694,13 @@ While $t$-tests compare **averages**, the **$F$-test** compares **consistency (v
 
 🟠 **High Priority** • **3 (15 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-* **Pearson's Correlation ($r$):** Measures straight-line relationship between two numbers (like hours studied vs. marks). * **Spearman's Rank Correlation ($\rho$):** Used when data is in **ranks/positions** (like Judge 1 vs. Judge 2 rankings in a contest). * **Regression:** Draws the "best-fit" straight line through the data to make future predictions.
+**💡 Concept in Simple Words:**
+
+* **Pearson's Correlation ($r$):** Measures straight-line relationship between two numbers (like hours studied vs. marks).
+
+* **Spearman's Rank Correlation ($\rho$):** Used when data is in **ranks/positions** (like Judge 1 vs. Judge 2 rankings in a contest).
+
+* **Regression:** Draws the "best-fit" straight line through the data to make future predictions.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -670,8 +724,13 @@ While $t$-tests compare **averages**, the **$F$-test** compares **consistency (v
 
 🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-A **Random Experiment** is any action whose exact result you can't predict in advance (like rolling a die). A **Random Variable ($X$)** turns that result into a number: * **Discrete:** You *count* it (0, 1, 2, 3... like number of heads or defective items). * **Continuous:** You *measure* it on a scale (any decimal like height 172.4 cm or time 4.35 mins).
+**💡 Concept in Simple Words:**
+
+A **Random Experiment** is any action whose exact result you can't predict in advance (like rolling a die). A **Random Variable ($X$)** turns that result into a number:
+
+* **Discrete:** You *count* it (0, 1, 2, 3... like number of heads or defective items).
+
+* **Continuous:** You *measure* it on a scale (any decimal like height 172.4 cm or time 4.35 mins).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -697,7 +756,8 @@ A **Random Experiment** is any action whose exact result you can't predict in ad
 
 🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Use the **$Z$-test** when your sample is **large ($n \ge 30$)** or you already know the population's $\sigma$. Use the **$t$-test** when your sample is **small ($n < 30$)** and you only have the sample's $s$.
 
 <details class="q-example-box">
@@ -721,7 +781,8 @@ Use the **$Z$-test** when your sample is **large ($n \ge 30$)** or you already k
 
 🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Numerical, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Regular moving averages treat the last 3 months equally. **Exponential Smoothing** is smarter: it gives the **most weight to the newest data** and exponentially smaller weights to older data, using a smoothing constant $W$ (or $\alpha$) between $0$ and $1$.
 
 <details class="q-example-box">
@@ -744,7 +805,8 @@ Regular moving averages treat the last 3 months equally. **Exponential Smoothing
 
 🟡 **Medium Priority** • **2 (10 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 When checking product measurements (like bolt diameter): * The **$\bar{X}$-chart** checks if the **average size** is on target. * The **$R$-chart** checks if the **spread/consistency** (Range = Max − Min) is stable. For small subgroups ($n \le 10$), Range ($R$) is easy to compute; for larger subgroups ($n > 10$), we switch to an **$S$-chart** (Standard Deviation) because Range ignores all the middle values.
 
 <details class="q-example-box">
@@ -769,7 +831,8 @@ When checking product measurements (like bolt diameter): * The **$\bar{X}$-chart
 
 ⚪ **Low Priority** • **1 (10 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 **ANOVA** stands for **Analysis of Variance**. Instead of running 6 separate $t$-tests to compare 4 teaching methods (which increases false-alarm errors), ANOVA tests **all groups at once** in a single $F$-test.
 
 <details class="q-example-box">
@@ -791,7 +854,8 @@ When checking product measurements (like bolt diameter): * The **$\bar{X}$-chart
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 Both decide how many samples to take from each stratum. **Neyman Allocation** assumes every stratum costs the same to survey, so it only looks at stratum size and variability. **Optimum Allocation** also factors in **survey cost per unit ($c_i$)**—taking fewer samples from expensive strata.
 
 <details class="q-example-box">
@@ -813,7 +877,8 @@ Both decide how many samples to take from each stratum. **Neyman Allocation** as
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 The **Poisson distribution** models **rare, random events** occurring independently at a steady average rate $\lambda$ over time or space (like typos on a page or calls arriving at a helpdesk).
 
 <details class="q-example-box">
@@ -834,7 +899,8 @@ The **Poisson distribution** models **rare, random events** occurring independen
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 A **One-Sample Test** compares *one group* against a known benchmark (e.g., "Is this class's average score different from 70?"). A **Two-Sample Test** compares *two groups against each other* (e.g., "Did Section A score higher than Section B?").
 
 <details class="q-example-box">
@@ -857,7 +923,8 @@ A **One-Sample Test** compares *one group* against a known benchmark (e.g., "Is 
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 When you have a **large sample ($n \ge 30$)**, the $Z$-test measures how many Standard Errors away your sample mean $\bar{x}$ is from the claimed population mean $\mu_0$. If $|Z| > 1.96$ (at 5% significance), the claim is rejected.
 
 <details class="q-example-box">
@@ -878,7 +945,8 @@ When you have a **large sample ($n \ge 30$)**, the $Z$-test measures how many St
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Numerical, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 The **Arithmetic Mean** is the everyday "average" (sum divided by count). It uses every single value and is great for algebra, but one extreme outlier (like a billionaire in a room) drags it way off!
 
 <details class="q-example-box">
@@ -898,8 +966,11 @@ The **Arithmetic Mean** is the everyday "average" (sum divided by count). It use
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-* **Median** tells you the *center* (50% above, 50% below). * **Standard Deviation ($\sigma$ or $s$)** tells you the *spread*—how tightly or loosely numbers cluster around the Mean.
+**💡 Concept in Simple Words:**
+
+* **Median** tells you the *center* (50% above, 50% below).
+
+* **Standard Deviation ($\sigma$ or $s$)** tells you the *spread*—how tightly or loosely numbers cluster around the Mean.
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
@@ -919,7 +990,8 @@ The **Arithmetic Mean** is the everyday "average" (sum divided by count). It use
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
+**💡 Concept in Simple Words:**
+
 An **Estimator** is the *recipe/formula* (like $\bar{x} = \frac{\sum x}{n}$). An **Estimate** is the *actual number* you get after plugging in your data (like $\bar{x} = 64.5$).
 
 <details class="q-example-box">
@@ -942,8 +1014,11 @@ An **Estimator** is the *recipe/formula* (like $\bar{x} = \frac{\sum x}{n}$). An
 
 ⚪ **Low Priority** • **1 (5 marks)** • *Theory, Short Answer*
 
-**💡 Key Answer Points:**
-* **Chance causes** are tiny, natural background variations (normal machine hum). **Assignable causes** are fixable faults (a worn-out blade or wrong temperature). * **Producer's Risk ($\alpha$):** Rejecting a *good* batch by mistake (hurts the factory). **Consumer's Risk ($\beta$):** Accepting a *bad* batch by mistake (hurts the buyer).
+**💡 Concept in Simple Words:**
+
+* **Chance causes** are tiny, natural background variations (normal machine hum). **Assignable causes** are fixable faults (a worn-out blade or wrong temperature).
+
+* **Producer's Risk ($\alpha$):** Rejecting a *good* batch by mistake (hurts the factory). **Consumer's Risk ($\beta$):** Accepting a *bad* batch by mistake (hurts the buyer).
 
 <details class="q-example-box">
 <summary class="q-example-label"><span>📝 Answer</span></summary>
