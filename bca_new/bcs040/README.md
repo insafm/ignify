@@ -1,6 +1,6 @@
 # 📊 BCS-040: Statistical Techniques
 
-> **Programme:** IGNOU BCA (Semester 4) | **Course Code:** BCS-040 | **Credits:** 4 Credits  
+> **Programme:** IGNOU BCA (Semester 3) | **Course Code:** BCS-040 | **Credits:** 4 Credits  
 > **Evaluation Pattern:** 30% Continuous Assessment (Assignments) + 70% Term-End Examination (TEE) • Separate minimum 40% passing standard required (20 / 50 Marks).
 
 ---
