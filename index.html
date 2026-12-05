@@ -549,14 +549,20 @@
         font-size: 1.08rem !important;
       }
       .question-card {
-        padding: 1.25rem 1.1rem !important;
+        padding: 0.85rem 0.75rem !important;
+        margin: 1rem 0 !important;
       }
       .question-card h3 {
-        padding-right: 85px !important;
+        padding-right: 76px !important;
       }
       .q-ai-dropdown {
-        top: 1rem !important;
-        right: 1rem !important;
+        top: 0.75rem !important;
+        right: 0.75rem !important;
+      }
+      .q-answer-box,
+      details.q-example-box,
+      .q-papers-box {
+        padding: 0.6rem 0.75rem !important;
       }
       .ignify-toast {
         bottom: 16px !important;
@@ -1325,6 +1331,22 @@
     .q-example-text p:last-child {
       margin-bottom: 0;
     }
+    .q-example-answer {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed rgba(16, 185, 129, 0.35);
+    }
+    [data-theme="dark"] .q-example-answer {
+      border-top-color: rgba(52, 211, 153, 0.3);
+    }
+    .q-example-answer strong:first-child {
+      color: #047857;
+    }
+    [data-theme="dark"] .q-example-answer strong:first-child {
+      color: #34d399;
+    }
+      margin-bottom: 0;
+    }
 
     .q-papers-list code {
       font-size: 0.8rem !important;
@@ -1642,15 +1664,6 @@
                 new RegExp('<span>(?:\\[?' + qUpper + '\\]?[:•\\s]*)\\s*', 'i'),
                 '<span><span class="q-badge">' + qUpper + '</span> '
               );
-              // Format Key Answer Points / Concept in Simple Words box
-              block = block.replace(
-                /<p><strong>💡\s*Key Answer Points:?<\/strong>(?:<\/p>\s*<p>|\s*<br\s*\/?>|\s*)([\s\S]*?)<\/p>/i,
-                '<div class="q-answer-box"><div class="q-answer-label">💡 Key Answer Takeaways</div><div class="q-answer-text">$1</div></div>'
-              );
-              block = block.replace(
-                /<p><strong>💡\s*Concept in Simple Words:?<\/strong><\/p>([\s\S]*?)(?=<details class="q-example-box"|<div class="q-papers-box")/i,
-                '<div class="q-answer-box"><div class="q-answer-label">💡 Concept in Simple Words</div><div class="q-answer-text">$1</div></div>'
-              );
               // Format Exam Sessions box
               block = block.replace(
                 /<blockquote>\s*<p><strong>🗓️\s*Asked In Papers:?<\/strong>\s*([\s\S]*?)<\/p>\s*<\/blockquote>/i,
@@ -1660,6 +1673,15 @@
               block = block.replace(
                 /<p><strong>📝\s*Example PQP Question\s*\((.+?)\):?<\/strong>(?:<\/p>|\s*<br\s*\/?>|\s*)([\s\S]*?)(?=<div class="q-papers-box">)/i,
                 '<details class="q-example-box"><summary class="q-example-label"><span>📝 Example PQP Question ($1)</span></summary><div class="q-example-text">$2</div></details>'
+              );
+              // Format Key Answer Points / Concept in Simple Words box
+              block = block.replace(
+                /<p><strong>💡\s*(?:Key Answer Points|Concept in Simple Words):?<\/strong><\/p>([\s\S]*?)(?=<details class="q-example-box"|<div class="q-papers-box")/i,
+                '<div class="q-answer-box"><div class="q-answer-label">💡 Concept in Simple Words</div><div class="q-answer-text">$1</div></div>'
+              );
+              block = block.replace(
+                /<p><strong>💡\s*Key Answer Points:?<\/strong>(?:<\/p>\s*<p>|\s*<br\s*\/?>|\s*)([\s\S]*?)<\/p>/i,
+                '<div class="q-answer-box"><div class="q-answer-label">💡 Concept in Simple Words</div><div class="q-answer-text">$1</div></div>'
               );
 
               var aiDropdown = [
@@ -2138,7 +2160,7 @@
                   h3.remove();
                 }
 
-                cardClone.querySelectorAll('.q-answer-box').forEach(function(el) { el.remove(); });
+                cardClone.querySelectorAll('.q-answer-box, .q-example-answer, .q-example-answer-box').forEach(function(el) { el.remove(); });
                 // Fallback: remove any unboxed Key Answer Points / Concept in Simple Words paragraph
                 cardClone.querySelectorAll('p').forEach(function(p) {
                   if (/^\s*💡\s*(Key Answer Points|Concept in Simple Words)/i.test(p.textContent)) {
@@ -2152,6 +2174,9 @@
                 if (exampleBox) {
                   var exLbl = exampleBox.querySelector('.q-example-label');
                   var exBody = exampleBox.querySelector('.q-example-text');
+                  if (exBody) {
+                    exBody.querySelectorAll('.q-example-answer, .q-example-answer-box').forEach(function(el) { el.remove(); });
+                  }
                   exampleLabel = exLbl ? exLbl.textContent.trim() : '';
                   // Only include Example PQP Question in Ask AI, not collapsed Answer boxes
                   if (/example pqp question/i.test(exampleLabel)) {
