@@ -6,7 +6,7 @@
 ---
 
 ```markdown
-I have uploaded multiple previous-year IGNOU **[PROGRAMME, e.g., BCA_NEW] — [COURSE_CODE - SUBJECT_NAME, e.g., BCS-131 - Programming in C++]** Term-End Examination (TEE) question papers.
+I have uploaded multiple previous-year IGNOU **MCS-207 Database Management Systems** Term-End Examination (TEE) question papers.
 
 Your task is to perform a deep, exhaustive exam analysis focused on maximizing marks for the upcoming exam, and output the complete report in clean **Markdown** so it can be used directly to generate the subject's learning portal (`README.md`, `analysis.md`, `comparisons.md`, `predictions.md`, `questions.md`, and `topics/*.md`).
 
@@ -67,7 +67,6 @@ List **every unique canonical question** from all uploaded papers without duplic
 
 Use this **exact format** for every canonical question:
 
-```markdown
 ### Q001: [Clear canonical question statement summarizing the core ask]
 
 **[Very High / High / Medium / Low] Priority** • **[Frequency] ([Total Marks] marks)** • *[Question Type: Theory / Numerical / Coding / Diagram / Short Answer / Long Answer]*
@@ -80,7 +79,6 @@ Use this **exact format** for every canonical question:
 [Full verbatim question text from one of the uploaded PQP papers—preferably the most recent clear appearance—including exact wording, numerical data/tables formatted in Markdown, code snippets in fenced code blocks, sub-parts, and marks like `*(5 marks)*` or `*(10 marks)*`. Do NOT use `>` blockquotes here.]
 
 > **🗓️ Asked In Papers:** [Session 1 (Q#)], [Session 2 (Q#)], ...
-```
 
 ---
 
