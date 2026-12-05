@@ -1536,7 +1536,25 @@
           '/bca_new/bcs040/topics/07-time-series-forecasting',
           '/bca_new/bcs040/topics/08-anova',
           '/bca_new/bcs040/topics/09-estimation-confidence-intervals',
-          '/bca_new/bcs040/topics/10-statistical-quality-control'
+          '/bca_new/bcs040/topics/10-statistical-quality-control',
+          '/bca_new/mcs207/README',
+          '/bca_new/mcs207/papers',
+          '/bca_new/mcs207/analysis',
+          '/bca_new/mcs207/predictions',
+          '/bca_new/mcs207/comparisons',
+          '/bca_new/mcs207/questions',
+          '/bca_new/mcs207/short-notes',
+          '/bca_new/mcs207/topics/01-normalization-functional-dependencies',
+          '/bca_new/mcs207/topics/02-transactions-concurrency-control',
+          '/bca_new/mcs207/topics/03-er-eer-modeling',
+          '/bca_new/mcs207/topics/04-sql-advanced-sql',
+          '/bca_new/mcs207/topics/05-data-warehousing-data-mining',
+          '/bca_new/mcs207/topics/06-oodbms-nosql-emerging-databases',
+          '/bca_new/mcs207/topics/07-database-recovery-security',
+          '/bca_new/mcs207/topics/08-dbms-architecture-fundamentals',
+          '/bca_new/mcs207/topics/09-relational-model-algebra',
+          '/bca_new/mcs207/topics/10-file-organization-indexing',
+          '/bca_new/mcs207/topics/11-query-processing-optimization'
         ],
         placeholder: 'Search questions, topics, concepts...',
         noData: 'No matching questions or topics found',
@@ -1760,6 +1778,28 @@
               { path: '/bca_new/bcs040/papers', file: 'bca_new/bcs040/papers.md', title: '📑 Question Papers Archive (26 PDFs)' }
             ];
 
+            // Build MCS-207 Continuous Topic & Resource Guide Pagination
+            var mcs207GuideChain = [
+              { path: '/bca_new/mcs207/README', file: 'bca_new/mcs207/README.md', title: '🗄️ MCS-207 Overview' },
+              { path: '/bca_new/mcs207/analysis', file: 'bca_new/mcs207/analysis.md', title: '📊 10-Paper Comprehensive Analysis' },
+              { path: '/bca_new/mcs207/predictions', file: 'bca_new/mcs207/predictions.md', title: '🎯 High-Probability Predictions' },
+              { path: '/bca_new/mcs207/comparisons', file: 'bca_new/mcs207/comparisons.md', title: '⚖️ High-Frequency Comparisons' },
+              { path: '/bca_new/mcs207/short-notes', file: 'bca_new/mcs207/short-notes.md', title: '📝 Short Notes & Differentiate Questions' },
+              { path: '/bca_new/mcs207/questions', file: 'bca_new/mcs207/questions.md', title: '🗂️ Master Question Bank by Topics' },
+              { path: '/bca_new/mcs207/topics/01-normalization-functional-dependencies', file: 'bca_new/mcs207/topics/01-normalization-functional-dependencies.md', title: '01. Normalization and Functional Dependencies' },
+              { path: '/bca_new/mcs207/topics/02-transactions-concurrency-control', file: 'bca_new/mcs207/topics/02-transactions-concurrency-control.md', title: '02. Transactions and Concurrency Control' },
+              { path: '/bca_new/mcs207/topics/03-er-eer-modeling', file: 'bca_new/mcs207/topics/03-er-eer-modeling.md', title: '03. ER and EER Modeling' },
+              { path: '/bca_new/mcs207/topics/04-sql-advanced-sql', file: 'bca_new/mcs207/topics/04-sql-advanced-sql.md', title: '04. SQL and Advanced SQL' },
+              { path: '/bca_new/mcs207/topics/05-data-warehousing-data-mining', file: 'bca_new/mcs207/topics/05-data-warehousing-data-mining.md', title: '05. Data Warehousing and Data Mining' },
+              { path: '/bca_new/mcs207/topics/06-oodbms-nosql-emerging-databases', file: 'bca_new/mcs207/topics/06-oodbms-nosql-emerging-databases.md', title: '06. OODBMS, NoSQL and Emerging Databases' },
+              { path: '/bca_new/mcs207/topics/07-database-recovery-security', file: 'bca_new/mcs207/topics/07-database-recovery-security.md', title: '07. Database Recovery and Security' },
+              { path: '/bca_new/mcs207/topics/08-dbms-architecture-fundamentals', file: 'bca_new/mcs207/topics/08-dbms-architecture-fundamentals.md', title: '08. DBMS Architecture and Fundamentals' },
+              { path: '/bca_new/mcs207/topics/09-relational-model-algebra', file: 'bca_new/mcs207/topics/09-relational-model-algebra.md', title: '09. Relational Model and Algebra' },
+              { path: '/bca_new/mcs207/topics/10-file-organization-indexing', file: 'bca_new/mcs207/topics/10-file-organization-indexing.md', title: '10. File Organization and Indexing' },
+              { path: '/bca_new/mcs207/topics/11-query-processing-optimization', file: 'bca_new/mcs207/topics/11-query-processing-optimization.md', title: '11. Query Processing and Optimization' },
+              { path: '/bca_new/mcs207/papers', file: 'bca_new/mcs207/papers.md', title: '📑 Question Papers & Textbooks (10 PQPs)' }
+            ];
+
             var normPath = ((vm && vm.route && vm.route.path) || '').replace(/^\/+|\/+$/g, '').toLowerCase();
             var normFile = ((vm && vm.route && vm.route.file) || '').replace(/^\/+|\/+$/g, '').replace(/\.md$/i, '').toLowerCase();
 
@@ -1768,6 +1808,8 @@
               activeGuideChain = mcsGuideChain;
             } else if (normPath.indexOf('bca_new/bcs040') !== -1 || normFile.indexOf('bca_new/bcs040') !== -1) {
               activeGuideChain = bcs040GuideChain;
+            } else if (normPath.indexOf('bca_new/mcs207') !== -1 || normFile.indexOf('bca_new/mcs207') !== -1) {
+              activeGuideChain = mcs207GuideChain;
             } else if (normPath.indexOf('bca_new/bcs131') !== -1 || normFile.indexOf('bca_new/bcs131') !== -1) {
               activeGuideChain = bcsGuideChain;
             }
