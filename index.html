@@ -536,33 +536,17 @@
       }
       .markdown-section {
         max-width: 100% !important;
-        padding: 16px 14px 80px 14px !important;
+        padding: 12px 10px 72px 10px !important;
       }
       .markdown-section h1 {
-        font-size: 1.65rem !important;
+        font-size: 1.55rem !important;
         line-height: 1.25;
       }
       .markdown-section h2 {
-        font-size: 1.28rem !important;
+        font-size: 1.22rem !important;
       }
       .markdown-section h3 {
-        font-size: 1.08rem !important;
-      }
-      .question-card {
-        padding: 0.85rem 0.75rem !important;
-        margin: 1rem 0 !important;
-      }
-      .question-card h3 {
-        padding-right: 76px !important;
-      }
-      .q-ai-dropdown {
-        top: 0.75rem !important;
-        right: 0.75rem !important;
-      }
-      .q-answer-box,
-      details.q-example-box,
-      .q-papers-box {
-        padding: 0.6rem 0.75rem !important;
+        font-size: 1.04rem !important;
       }
       .ignify-toast {
         bottom: 16px !important;
@@ -1425,6 +1409,38 @@
     section.cover a:hover {
       background: var(--accent, #4f46e5) !important;
       color: #ffffff !important;
+    }
+
+    /* Mobile Question Card Overrides (placed after desktop rules to win cascade) */
+    @media (max-width: 768px) {
+      .question-card {
+        padding: 0.75rem 0.75rem !important;
+        margin: 0.85rem 0 !important;
+        border-radius: 10px !important;
+      }
+      .question-card h3 {
+        padding-right: 74px !important;
+        margin-bottom: 0.55rem !important;
+        font-size: 1.04rem !important;
+        line-height: 1.38 !important;
+      }
+      .q-ai-dropdown {
+        top: 0.65rem !important;
+        right: 0.65rem !important;
+      }
+      .q-answer-box,
+      details.q-example-box {
+        margin: 0.65rem 0 !important;
+        padding: 0.55rem 0.7rem !important;
+      }
+      details.q-example-box[open] {
+        padding-bottom: 0.7rem !important;
+      }
+      .q-papers-box {
+        margin-top: 0.65rem !important;
+        padding: 0.55rem 0 0 0 !important;
+        gap: 6px;
+      }
     }
   </style>
 </head>
