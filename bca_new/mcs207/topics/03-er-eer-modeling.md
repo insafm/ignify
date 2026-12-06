@@ -13,12 +13,7 @@
 
 **💡 Concept in Simple Words:**
 
-- **Identify Entities:** Extract nouns with independent existence (e.g., for Jun 2025 Q1(a): Item, Customer).
-- **List Attributes:** Underline primary keys (item_id, cust_no); mark composite (address) or multivalued (phone) attributes explicitly.
-- **Identify Relationships & Cardinality:** Use action verbs with ratios (1:1, 1:N, M:N) and attach descriptive attributes to M:N relationships (e.g., quantity on Purchases).
-- **List Constraints:** Specify primary keys, foreign keys (ON DELETE/NOT NULL), and domain constraints (price > 0, stock >= 0).
-- **Draw ER Diagram:** Draw rectangles (entities), ovals (attributes), diamonds (relationships), and cardinality labels (M, N, 1).
-- **Convert ER to Relations:** Map each strong entity to a table, embed 1-side PK as FK in N-side for 1:N, and convert each M:N relationship into a junction table with composite PK (PK1, PK2) plus relationship attributes (e.g., Purchase(cust_no, item_id, quantity)).
+The 6-step ER method turns a plain-English business description into a clean database design: spot the nouns (entities) and their properties (attributes), connect them with relationships and cardinalities, draw the ER diagram, and convert many-to-many links into junction tables.
 
 **📝 Example PQP Question (Jun 2025 Q1(a)):**
 
@@ -42,12 +37,32 @@ Perform the following tasks for the description given above :
 
 **✅ Answer:**
 
-- **Identify Entities:** Extract nouns with independent existence (e.g., for Jun 2025 Q1(a): Item, Customer).
-- **List Attributes:** Underline primary keys (item_id, cust_no); mark composite (address) or multivalued (phone) attributes explicitly.
-- **Identify Relationships & Cardinality:** Use action verbs with ratios (1:1, 1:N, M:N) and attach descriptive attributes to M:N relationships (e.g., quantity on Purchases).
-- **List Constraints:** Specify primary keys, foreign keys (ON DELETE/NOT NULL), and domain constraints (price > 0, stock >= 0).
-- **Draw ER Diagram:** Draw rectangles (entities), ovals (attributes), diamonds (relationships), and cardinality labels (M, N, 1).
-- **Convert ER to Relations:** Map each strong entity to a table, embed 1-side PK as FK in N-side for 1:N, and convert each M:N relationship into a junction table with composite PK (PK1, PK2) plus relationship attributes (e.g., Purchase(cust_no, item_id, quantity)).
+**(i) Entities (2 marks):** `Item`, `Customer` (with M:N relationship `Purchase`).
+
+**(ii) Attributes (2 marks):**
+- `Item`: `item_id`, `item_name`, `price_per_unit`, `stock_units`
+- `Customer`: `customer_no`, `phone`, `address`
+- `Purchase` (relationship attribute): `quantity`
+
+**(iii) Relationships (2 marks):**
+- `Customer` **purchases** `Item` with **M:N (Many-to-Many)** cardinality (a customer can buy many items; an item can be bought by many customers).
+
+**(iv) Primary Key & Foreign Key Constraints (2 marks):**
+- `Item`: PK = `item_id`
+- `Customer`: PK = `customer_no`
+- `Purchase`: Composite PK = `(customer_no, item_id)`, FK `customer_no` references `Customer(customer_no)`, FK `item_id` references `Item(item_id)`
+
+**(v) E-R Diagram (2 marks):**
+```text
+[Customer] ---(M)--- <Purchases> ---(N)--- [Item]
+ (customer_no*,        (quantity)          (item_id*, item_name,
+  phone, address)                           price_per_unit, stock_units)
+```
+
+**(vi) Relational Schema Conversion (2 marks):**
+- `Item(item_id, item_name, price_per_unit, stock_units)`
+- `Customer(customer_no, phone, address)`
+- `Purchase(customer_no, item_id, quantity)`
 
 </div>
 
@@ -61,9 +76,7 @@ Perform the following tasks for the description given above :
 
 **💡 Concept in Simple Words:**
 
-- **Strong Entity:** Exists independently, possesses its own complete primary key, represented by a single rectangle. Example: Employee(EmpID, Name).
-- **Weak Entity:** Depends on an identifying (owner) strong entity for existence (total participation), lacks a standalone primary key (has only a partial key / discriminator underlined with dashes), and is represented by a double rectangle connected via a double diamond.
-- **Example:** Dependent(Dep_Name, Age, Relation) owned by Employee via Has_Dependent; Dependent's relational PK is (EmpID, Dep_Name).
+A **Strong Entity** stands on its own with its own Primary Key (like `Employee`), whereas a **Weak Entity** cannot exist without an owner (like `Dependent`) and borrows the owner's key.
 
 **📝 Example PQP Question (Dec 2023 Q5(i)):**
 
@@ -73,9 +86,13 @@ Write short notes on the following: (i) Weak entity and strong entity (5 marks)
 
 **✅ Answer:**
 
-- **Strong Entity:** Exists independently, possesses its own complete primary key, represented by a single rectangle. Example: Employee(EmpID, Name).
-- **Weak Entity:** Depends on an identifying (owner) strong entity for existence (total participation), lacks a standalone primary key (has only a partial key / discriminator underlined with dashes), and is represented by a double rectangle connected via a double diamond.
-- **Example:** Dependent(Dep_Name, Age, Relation) owned by Employee via Has_Dependent; Dependent's relational PK is (EmpID, Dep_Name).
+| Feature | Strong Entity | Weak Entity |
+| :--- | :--- | :--- |
+| **Existence** | Independent of other entities. | Depends on an **identifying (owner)** strong entity. |
+| **Primary Key** | Has its own full Primary Key. | Lacks a full PK; has a **partial key (discriminator)**. |
+| **Participation** | Optional or total. | Always **total participation** in identifying relationship. |
+| **ER Notation** | Single rectangle, solid underline. | **Double rectangle**, **double diamond**, dashed underline. |
+| **Example** | `Employee(Emp_ID, Name)` | `Dependent(Dep_Name, Age)` owned by `Employee` |
 
 </div>
 
@@ -89,11 +106,7 @@ Write short notes on the following: (i) Weak entity and strong entity (5 marks)
 
 **💡 Concept in Simple Words:**
 
-- **Core Purpose:** High-level conceptual data model translating ambiguous business requirements into a visual blueprint before writing SQL tables.
-- **Entities & Entity Sets:** Distinguishable real-world objects (strong vs. weak).
-- **Attributes:** Properties describing entities—simple vs. composite (Name), single-valued vs. multivalued (Phone), stored vs. derived (Age from DOB), and key attributes.
-- **Relationships & Constraints:** Associations among entities with degree (binary, ternary), cardinality ratios (1:1, 1:N, M:N), and participation (total vs. partial).
-- **Design Value:** Eliminates redundancy early, clarifies business rules with stakeholders, and maps deterministically to normalized relational schemas.
+Enhanced ER (EER) adds object-oriented inheritance (`IS-A`) to ER diagrams: **Generalization** merges similar entities into a parent (bottom-up), while **Specialization** splits a parent into specialized subtypes (top-down).
 
 **📝 Example PQP Question (Dec 2025 Q3(b)):**
 
@@ -103,11 +116,11 @@ Discuss the Entity-Relationship (E-R) Model, focusing on its key components : en
 
 **✅ Answer:**
 
-- **Core Purpose:** High-level conceptual data model translating ambiguous business requirements into a visual blueprint before writing SQL tables.
-- **Entities & Entity Sets:** Distinguishable real-world objects (strong vs. weak).
-- **Attributes:** Properties describing entities—simple vs. composite (Name), single-valued vs. multivalued (Phone), stored vs. derived (Age from DOB), and key attributes.
-- **Relationships & Constraints:** Associations among entities with degree (binary, ternary), cardinality ratios (1:1, 1:N, M:N), and participation (total vs. partial).
-- **Design Value:** Eliminates redundancy early, clarifies business rules with stakeholders, and maps deterministically to normalized relational schemas.
+1. **Key Components of the E-R Model:**
+   - **Entities:** Real-world distinguishable objects (Strong vs. Weak entities, represented by rectangles).
+   - **Attributes:** Properties describing entities—Simple/Composite, Single-valued/Multivalued (double oval), Stored/Derived (dashed oval), Key (underlined).
+   - **Relationships:** Associations among entities (diamonds) with **Degree** (unary, binary, ternary), **Cardinality** (`1:1`, `1:N`, `M:N`), and **Participation** (total/partial).
+2. **How It Aids Database Design:** Provides a visual, DBMS-independent conceptual blueprint that clarifies business rules early, eliminates ambiguity before writing SQL DDL, and maps systematically into normalized relational tables.
 
 </div>
 
@@ -121,7 +134,7 @@ Discuss the Entity-Relationship (E-R) Model, focusing on its key components : en
 
 **💡 Concept in Simple Words:**
 
-- **ER-to-Relational Mapping Rules:** (1) Strong entity → table with PK; (2) Weak entity → table with owner PK + discriminator as composite PK; (3) 1:N relationship → add 1-side PK as FK on N-side; (4) M:N relationship → new junction table with both PKs as composite PK; (5) Multivalued attribute → separate table (Owner_PK, Attr).FeatureDBMSRDBMSData StorageFiles, hierarchical trees, or network graphsStructured 2D tables (relations with rows & columns)Relationships & IntegrityMinimal or manual linkage; no formal normalizationEnforces PK/FK referential integrity and Codd's rulesConcurrency & Multi-UserTypically single-user or limited lockingFull ACID transactions, SQL, multi-user concurrencyExamplesXML DBs, basic file systemsOracle, MySQL, PostgreSQL
+A **DBMS** is general software for storing and querying data (including files/hierarchical/NoSQL), whereas an **RDBMS** specifically organizes data into linked 2D tables enforcing keys and relational rules.
 
 **📝 Example PQP Question (Jun 2026 Q1(e)):**
 
@@ -131,7 +144,15 @@ Illustrate the conversion of ER diagram to Relational database. How does DBMS di
 
 **✅ Answer:**
 
-- **ER-to-Relational Mapping Rules:** (1) Strong entity → table with PK; (2) Weak entity → table with owner PK + discriminator as composite PK; (3) 1:N relationship → add 1-side PK as FK on N-side; (4) M:N relationship → new junction table with both PKs as composite PK; (5) Multivalued attribute → separate table (Owner_PK, Attr).FeatureDBMSRDBMSData StorageFiles, hierarchical trees, or network graphsStructured 2D tables (relations with rows & columns)Relationships & IntegrityMinimal or manual linkage; no formal normalizationEnforces PK/FK referential integrity and Codd's rulesConcurrency & Multi-UserTypically single-user or limited lockingFull ACID transactions, SQL, multi-user concurrencyExamplesXML DBs, basic file systemsOracle, MySQL, PostgreSQL
+1. **ER-to-Relational Conversion Rules:**
+   - **Strong Entity** $\to$ Table with all simple attributes and its Primary Key.
+   - **Weak Entity** $\to$ Table including owner's PK as FK + partial key as composite PK.
+   - **1:N Relationship** $\to$ Add the `1`-side's PK as an FK on the `N`-side table.
+   - **M:N Relationship** $\to$ Create a new junction table with both PKs as FKs + relationship attributes.
+   - **Multivalued Attribute** $\to$ Create a separate table `(Entity_PK, Attribute)`.
+2. **DBMS vs. RDBMS:**
+   - **DBMS** stores data in files, trees, or graphs without mandatory relational constraints (e.g., XML/file DBMS).
+   - **RDBMS** stores data strictly in 2D tables enforcing `PRIMARY KEY`, `FOREIGN KEY`, and Codd's relational rules (e.g., MySQL, PostgreSQL).
 
 </div>
 
@@ -145,8 +166,7 @@ Illustrate the conversion of ER diagram to Relational database. How does DBMS di
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** Extends the basic ER model with semantic object-oriented modeling constructs for complex enterprise domains.
-- **Key EER Constructs:** Superclass/Subclass (IS-A) relationships with attribute inheritance, Specialization (top-down division, e.g., Employee → Engineer, Technician), Generalization (bottom-up abstraction, e.g., Car, Truck → Vehicle), Constraints (Disjoint [d] vs. Overlapping [o]; Total vs. Partial), and Aggregation (treating a relationship as a higher-level entity).
+An ER diagram is the visual blueprint of a database showing entities (rectangles), attributes (ovals), and relationships (diamonds), which maps directly into SQL tables.
 
 **📝 Example PQP Question (Jun 2025 Q5(g)):**
 
@@ -156,8 +176,11 @@ Write short notes on any four of the following: (g) Enhanced E-R model (5 marks)
 
 **✅ Answer:**
 
-- **Definition:** Extends the basic ER model with semantic object-oriented modeling constructs for complex enterprise domains.
-- **Key EER Constructs:** Superclass/Subclass (IS-A) relationships with attribute inheritance, Specialization (top-down division, e.g., Employee → Engineer, Technician), Generalization (bottom-up abstraction, e.g., Car, Truck → Vehicle), Constraints (Disjoint [d] vs. Overlapping [o]; Total vs. Partial), and Aggregation (treating a relationship as a higher-level entity).
+- **Definition:** The **Enhanced Entity-Relationship (EER)** model extends basic ER modeling with semantic concepts for complex applications:
+  1. **Superclass / Subclass (`IS-A`):** Hierarchical inheritance where subclasses inherit all attributes and relationships of the superclass (e.g., `Employee → {Manager, Engineer}`).
+  2. **Specialization (Top-Down):** Defining specialized subgroups of an entity based on distinguishing characteristics.
+  3. **Generalization (Bottom-Up):** Abstracting common features of multiple entities (e.g., `Car`, `Truck`) into a shared superclass (`Vehicle`).
+  4. **Constraints:** Disjoint (`d`) vs. Overlapping (`o`), and Total (double line) vs. Partial participation.
 
 </div>
 
@@ -171,9 +194,7 @@ Write short notes on any four of the following: (g) Enhanced E-R model (5 marks)
 
 **💡 Concept in Simple Words:**
 
-- **Specialization (Top-Down):** Defining specialized subclasses from a single superclass based on distinguishing attributes or roles (e.g., Account(AccNo, Balance) specialized into Savings_Account(InterestRate) and Current_Account(OverdraftLimit)).
-- **Generalization (Bottom-Up):** Abstracting common attributes from multiple distinct entity sets into a generalized superclass (e.g., Student and Faculty generalized into Person(ID, Name, Address)).
-- **Key Mechanism:** Subclasses inherit all attributes and relationships of the superclass via IS-A triangles.
+A **Multivalued Attribute** (like a person having multiple phone numbers, drawn as a double oval) cannot fit in a single relational cell, so it is converted into its own separate table linked by a foreign key.
 
 **📝 Example PQP Question (Dec 2022 Q2(c)):**
 
@@ -183,9 +204,10 @@ Explain the concept of generalization and specialization in the context of E-R m
 
 **✅ Answer:**
 
-- **Specialization (Top-Down):** Defining specialized subclasses from a single superclass based on distinguishing attributes or roles (e.g., Account(AccNo, Balance) specialized into Savings_Account(InterestRate) and Current_Account(OverdraftLimit)).
-- **Generalization (Bottom-Up):** Abstracting common attributes from multiple distinct entity sets into a generalized superclass (e.g., Student and Faculty generalized into Person(ID, Name, Address)).
-- **Key Mechanism:** Subclasses inherit all attributes and relationships of the superclass via IS-A triangles.
+- **Generalization (Bottom-Up):** Combines multiple entity sets sharing common attributes into a higher-level superclass.
+  - *Example:* Merging `Car(reg_no, seats)` and `Truck(reg_no, tonnage)` into a common superclass `Vehicle(reg_no, model)`.
+- **Specialization (Top-Down):** Divides a superclass into distinct subclasses with specialized attributes.
+  - *Example:* Specializing `Employee(emp_id, name)` into `Salaried_Emp(salary)` and `Hourly_Emp(hourly_rate)`.
 
 </div>
 
@@ -199,8 +221,7 @@ Explain the concept of generalization and specialization in the context of E-R m
 
 **💡 Concept in Simple Words:**
 
-- **One-to-One (1:**1): Each instance of entity $A$ associates with at most one instance of entity $B$, and vice versa (e.g., Department 1 — Manages — 1 Manager, or Person 1 — Has — 1 Passport). Mapped by placing PK of one side as a UNIQUE FK in the other.
-- **Many-to-Many (M:**N): An instance of $A$ can associate with multiple instances of $B$, and an instance of $B$ with multiple instances of $A$ (e.g., Student M — Enrolls_In — N Course). Always mapped into a separate associative table containing both primary keys.
+ER modeling separates *things* (entities) from *connections* (relationships), and cardinality (`1:1`, `1:N`, `M:N`) tells you how many records on one side can link to the other.
 
 **📝 Example PQP Question (Dec 2021 Q2(d)):**
 
@@ -210,8 +231,10 @@ Explain the one-to-one and many-to-many relationship in ER-diagram. (4 marks)
 
 **✅ Answer:**
 
-- **One-to-One (1:**1): Each instance of entity $A$ associates with at most one instance of entity $B$, and vice versa (e.g., Department 1 — Manages — 1 Manager, or Person 1 — Has — 1 Passport). Mapped by placing PK of one side as a UNIQUE FK in the other.
-- **Many-to-Many (M:**N): An instance of $A$ can associate with multiple instances of $B$, and an instance of $B$ with multiple instances of $A$ (e.g., Student M — Enrolls_In — N Course). Always mapped into a separate associative table containing both primary keys.
+- **One-to-One (`1:1`) Relationship:** Each entity instance in set $A$ associates with at most one instance in set $B$, and vice versa.
+  - *Example:* `Employee` `1 --- 1` `Parking_Slot` (each employee gets at most one slot).
+- **Many-to-Many (`M:N`) Relationship:** An entity instance in $A$ can associate with many instances in $B$, and an instance in $B$ can associate with many in $A$.
+  - *Example:* `Student` `M --- N` `Course` (a student enrolls in many courses; a course has many students).
 
 </div>
 

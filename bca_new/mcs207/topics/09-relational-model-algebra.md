@@ -13,7 +13,7 @@
 
 **💡 Concept in Simple Words:**
 
-- **Need for Relational Algebra (Jun 2026 Q1(d)):** Procedural query language defining exact step-by-step operations on relations to compute query answers and algebraic equivalences for query optimization.Selection ($\sigma_c(R)$): Filters horizontal rows satisfying predicate $c$ (e.g., $\sigma_{\text{Marks}>80}(\text{Student})$).Projection ($\pi_{A_1, A_2}(R)$): Extracts vertical columns and removes duplicate rows.Union ($R \cup S$) & Set Difference ($R - S$): Binary set operations requiring union-compatibility (same arity and compatible column domains).Cartesian Product ($R \times S$): Pairs every tuple of $R$ with every tuple of $S$ ($|R| \times |S|$ rows).Join ($R \bowtie S$) & Theta Join ($R \bowtie_\theta S$): Combines $\sigma_\theta(R \times S)$ to match related tuples across tables (Natural Join equates identically named columns).
+Relational Algebra is the math behind SQL: **Selection ($\sigma$)** filters rows, **Projection ($\pi$)** picks columns, **Cartesian Product ($\times$)** pairs all rows, and **Join ($\bowtie$)** matches related rows.
 
 **📝 Example PQP Question (Jun 2024 Q1(e)):**
 
@@ -27,7 +27,14 @@ Explain the following basic relational operations with the help of an appropriat
 
 **✅ Answer:**
 
-- **Need for Relational Algebra (Jun 2026 Q1(d)):** Procedural query language defining exact step-by-step operations on relations to compute query answers and algebraic equivalences for query optimization.Selection ($\sigma_c(R)$): Filters horizontal rows satisfying predicate $c$ (e.g., $\sigma_{\text{Marks}>80}(\text{Student})$).Projection ($\pi_{A_1, A_2}(R)$): Extracts vertical columns and removes duplicate rows.Union ($R \cup S$) & Set Difference ($R - S$): Binary set operations requiring union-compatibility (same arity and compatible column domains).Cartesian Product ($R \times S$): Pairs every tuple of $R$ with every tuple of $S$ ($|R| \times |S|$ rows).Join ($R \bowtie S$) & Theta Join ($R \bowtie_\theta S$): Combines $\sigma_\theta(R \times S)$ to match related tuples across tables (Natural Join equates identically named columns).
+Let `Student(Sid, Name, Dept)` and `Dept(Dept, HOD)`:
+1. **Selection ($\sigma_{\text{cond}}(R)$):** Filters **rows** matching a condition.
+   - *Example:* $\sigma_{\text{Dept='CS'}}(\text{Student})$ returns only CS students.
+2. **Projection ($\pi_{\text{cols}}(R)$):** Selects specified **columns** and removes duplicates.
+   - *Example:* $\pi_{\text{Name, Dept}}(\text{Student})$.
+3. **Cartesian Product ($R \times S$):** Pairs every tuple of $R$ with every tuple of $S$ ($|R| \times |S|$ rows).
+   - *Example:* `Student × Dept`.
+4. **Join ($R \bowtie_{\theta} S$):** Combines matching tuples from $R$ and $S$ (e.g., `Student ⋈ Dept` matches on `Dept`).
 
 </div>
 
@@ -41,10 +48,7 @@ Explain the following basic relational operations with the help of an appropriat
 
 **💡 Concept in Simple Words:**
 
-- **Super Key:** Any set of one or more attributes that uniquely identifies every tuple in a relation (e.g., {RollNo}, {RollNo, Name}, {Email, Name}).
-- **Candidate Key:** A minimal super key—removing any attribute destroys uniqueness (e.g., {RollNo} and {Email}).
-- **Primary Key:** The single candidate key chosen by the database designer as the principal row identifier; must be unique and NOT NULL.
-- **Composite Primary Key (Jun 2026 Q1(c)):** Yes, a composite key (combining 2+ attributes) can be a primary key whenever no single column is unique on its own—e.g., (Student_ID, Course_ID) in an Enrollment table.
+A **Super Key** uniquely identifies a row (even with extra columns), a **Candidate Key** is a minimal Super Key, and the **Primary Key** is the one Candidate Key chosen as the table's main ID.
 
 **📝 Example PQP Question (Jun 2026 Q1(c)):**
 
@@ -54,10 +58,9 @@ Define super key and primary key. Can a composite key be a primary key? Justify.
 
 **✅ Answer:**
 
-- **Super Key:** Any set of one or more attributes that uniquely identifies every tuple in a relation (e.g., {RollNo}, {RollNo, Name}, {Email, Name}).
-- **Candidate Key:** A minimal super key—removing any attribute destroys uniqueness (e.g., {RollNo} and {Email}).
-- **Primary Key:** The single candidate key chosen by the database designer as the principal row identifier; must be unique and NOT NULL.
-- **Composite Primary Key (Jun 2026 Q1(c)):** Yes, a composite key (combining 2+ attributes) can be a primary key whenever no single column is unique on its own—e.g., (Student_ID, Course_ID) in an Enrollment table.
+- **Super Key:** Any set of attributes $K$ that uniquely identifies every tuple in a relation (e.g., `{RollNo}` or `{RollNo, Name}`).
+- **Primary Key:** A **minimal** super key (candidate key) chosen by the designer to uniquely identify rows (`NOT NULL` and unique).
+- **Can a Composite Key be a Primary Key?** **Yes.** When no single attribute is unique on its own, a minimal combination of 2+ attributes (e.g., `(Student_ID, Course_Code)` in `Enrollment`) serves as the **Composite Primary Key**.
 
 </div>
 
@@ -71,9 +74,7 @@ Define super key and primary key. Can a composite key be a primary key? Justify.
 
 **💡 Concept in Simple Words:**
 
-- **Domain Constraints:** Attribute values must belong to their declared atomic data type/range (e.g., age INT CHECK (age >= 18)).
-- **Entity Integrity Constraint:** No attribute forming the Primary Key of a base relation may contain NULL values (otherwise tuples could not be uniquely identified).
-- **Referential Integrity Constraint:** A Foreign Key value in a referencing relation must either match an existing Primary Key value in the referenced parent relation or be completely NULL (e.g., Student.p_code must exist in Programme.p_code).
+**Entity Integrity** forbids `NULL` in a Primary Key so every row is identifiable; **Referential Integrity** ensures a Foreign Key always points to an existing parent row (or is `NULL`).
 
 **📝 Example PQP Question (Jun 2024 Q3(a)):**
 
@@ -83,9 +84,10 @@ Explain entity integrity and referential integrity constraints of a relation wit
 
 **✅ Answer:**
 
-- **Domain Constraints:** Attribute values must belong to their declared atomic data type/range (e.g., age INT CHECK (age >= 18)).
-- **Entity Integrity Constraint:** No attribute forming the Primary Key of a base relation may contain NULL values (otherwise tuples could not be uniquely identified).
-- **Referential Integrity Constraint:** A Foreign Key value in a referencing relation must either match an existing Primary Key value in the referenced parent relation or be completely NULL (e.g., Student.p_code must exist in Programme.p_code).
+1. **Entity Integrity Constraint:** No attribute of a `PRIMARY KEY` may be `NULL`, ensuring every row represents a uniquely identifiable entity.
+   - *Example:* In `Student(RollNo, Name)`, `RollNo` cannot be `NULL`.
+2. **Referential Integrity Constraint:** A `FOREIGN KEY` value in a child table must either match an existing `PRIMARY KEY` value in the referenced parent table or be `NULL`.
+   - *Example:* In `Enrollment(RollNo, CourseID)`, every `CourseID` must exist in `Course(CourseID)`.
 
 </div>
 
@@ -99,7 +101,7 @@ Explain entity integrity and referential integrity constraints of a relation wit
 
 **💡 Concept in Simple Words:**
 
-- **Self Join:** Joins a table with itself using two aliases to compare/link rows within the same relation (e.g., Employee paired with Manager via E.mgr_id = M.emp_id).Left Outer Join ($R \mathbin{\text{⟕}} S$): Preserves all rows from $R$ plus matching rows from $S$, padding unmatched $S$ columns with NULL.Right Outer Join ($R \mathbin{\text{⟖}} S$): Preserves all rows from $S$ plus matching rows from $R$, padding unmatched $R$ columns with NULL.Full Outer Join ($R \mathbin{\text{⟗}} S$): Preserves all rows from both $R$ and $S$, padding unmatched columns on either side with NULL.
+A **Self Join** joins a table to itself (e.g., matching Employees to their Managers in the same `Employee` table) using table aliases.
 
 **📝 Example PQP Question (Dec 2024 Q3(c)):**
 
@@ -109,7 +111,12 @@ Explain the self join and outer join. (6 marks)
 
 **✅ Answer:**
 
-- **Self Join:** Joins a table with itself using two aliases to compare/link rows within the same relation (e.g., Employee paired with Manager via E.mgr_id = M.emp_id).Left Outer Join ($R \mathbin{\text{⟕}} S$): Preserves all rows from $R$ plus matching rows from $S$, padding unmatched $S$ columns with NULL.Right Outer Join ($R \mathbin{\text{⟖}} S$): Preserves all rows from $S$ plus matching rows from $R$, padding unmatched $R$ columns with NULL.Full Outer Join ($R \mathbin{\text{⟗}} S$): Preserves all rows from both $R$ and $S$, padding unmatched columns on either side with NULL.
+1. **Self Join:** Joining a table to **itself** using aliases to compare rows within the same table.
+   - *Example:* `SELECT E.Name, M.Name AS Manager FROM Emp E JOIN Emp M ON E.Mgr_ID = M.Emp_ID;`
+2. **Outer Join:** Preserves unmatched rows by padding missing columns with `NULL`:
+   - **`LEFT OUTER JOIN`:** Keeps all rows from the left table.
+   - **`RIGHT OUTER JOIN`:** Keeps all rows from the right table.
+   - **`FULL OUTER JOIN`:** Keeps all rows from both tables.
 
 </div>
 
@@ -123,11 +130,7 @@ Explain the self join and outer join. (6 marks)
 
 **💡 Concept in Simple Words:**
 
-- **Domain:** Set of permissible atomic values for an attribute (e.g., Marks ∈ [0, 100]).
-- **Tuple:** A single ordered row/record representing one entity instance in a relation.
-- **Candidate Keys:** Minimal sets of attributes that uniquely identify every tuple.
-- **Entity Integrity:** Primary key attributes cannot take NULL values.
-- **Domain Constraints:** Enforces that every attribute entry adheres to its domain's data type, format, and CHECK range.
+An **Inner Join** keeps only matching rows, whereas an **Outer Join** (`LEFT`, `RIGHT`, `FULL`) preserves unmatched rows by padding the missing side with `NULL`s.
 
 **📝 Example PQP Question (Dec 2025 Q1(b)):**
 
@@ -142,11 +145,11 @@ Explain the following terms in the context of Relations :
 
 **✅ Answer:**
 
-- **Domain:** Set of permissible atomic values for an attribute (e.g., Marks ∈ [0, 100]).
-- **Tuple:** A single ordered row/record representing one entity instance in a relation.
-- **Candidate Keys:** Minimal sets of attributes that uniquely identify every tuple.
-- **Entity Integrity:** Primary key attributes cannot take NULL values.
-- **Domain Constraints:** Enforces that every attribute entry adheres to its domain's data type, format, and CHECK range.
+- **(i) Domain:** The set of permitted atomic values for an attribute (e.g., `Age` $\in [1..120]$).
+- **(ii) Tuple:** A single row (record) in a relation representing one entity instance.
+- **(iii) Candidate Keys:** Minimal super keys capable of uniquely identifying every tuple (e.g., `RollNo`, `Email`).
+- **(iv) Entity Integrity Constraint:** Primary key attributes cannot contain `NULL` values.
+- **(v) Domain Constraints:** Every attribute value in a tuple must belong to that attribute's declared domain/type.
 
 </div>
 
@@ -160,9 +163,7 @@ Explain the following terms in the context of Relations :
 
 **💡 Concept in Simple Words:**
 
-Definition (E.
-- **F. Codd, 1970):** Represents data and relationships uniformly as mathematical relations (tables) composed of columns (attributes) and unordered rows (tuples).
-- **Structural Rules:** Every cell is atomic (1NF), column names are unique, rows are distinct (enforced by Primary Key), and cross-table links use Foreign Keys—manipulated declaratively via relational algebra/SQL.
+In the Relational Model, a **Relation** is a table, a **Tuple** is a row, an **Attribute** is a column, and a **Domain** is the set of allowed atomic values.
 
 **📝 Example PQP Question (Dec 2024 Q5(g)):**
 
@@ -172,9 +173,8 @@ Write short notes on any four of the following ; (g) Relational Model (5 marks)
 
 **✅ Answer:**
 
-Definition (E.
-- **F. Codd, 1970):** Represents data and relationships uniformly as mathematical relations (tables) composed of columns (attributes) and unordered rows (tuples).
-- **Structural Rules:** Every cell is atomic (1NF), column names are unique, rows are distinct (enforced by Primary Key), and cross-table links use Foreign Keys—manipulated declaratively via relational algebra/SQL.
+- **Relational Model (E.F. Codd):** Represents data as a collection of **relations (2D tables)** consisting of named **attributes (columns)** and unordered **tuples (rows)**.
+- **Core Elements:** Domains, Keys (Super, Candidate, Primary, Foreign), Integrity Constraints (Domain, Entity, Referential), and formal query languages (**Relational Algebra** & **Relational Calculus**).
 
 </div>
 
@@ -188,7 +188,7 @@ Definition (E.
 
 **💡 Concept in Simple Words:**
 
-- **Note on Paper Header:** The second table is printed as Relation without Q (Dec 2023 Q1(g)).Part (i) $P \cup Q$: Contains 6 unique tuples after removing the 3 duplicates (012, xyz), (014, lmn), (017, ssd): (001, abc), (012, xyz), (014, lmn), (015, opq), (016, SSS), (017, ssd).Part (ii) $P \times Q$: Contains $5 \times 4 = 20$ tuples across 4 columns (P.Pid, P.Pname, Q.Pid, Q.Pname), pairing each of the 5 rows of $P$ with all 4 rows of $Q$ (e.g., (001, abc, 012, xyz), (001, abc, 014, lmn), (001, abc, 016, SSS), (001, abc, 017, ssd), continuing similarly for 012, 014, 015, 017 in $P$).
+Set Union ($P \cup Q$) merges rows from two compatible tables (removing duplicates), while Cartesian Product ($P \times Q$) pairs every row of $P$ with every row of $Q$ ($|P| \times |Q|$ rows).
 
 **📝 Example PQP Question (Dec 2023 Q1(g)):**
 
@@ -200,7 +200,16 @@ Consider the following relations : (2+3 marks)Relation P:PidPname001abc012xyz014
 
 **✅ Answer:**
 
-- **Note on Paper Header:** The second table is printed as Relation without Q (Dec 2023 Q1(g)).Part (i) $P \cup Q$: Contains 6 unique tuples after removing the 3 duplicates (012, xyz), (014, lmn), (017, ssd): (001, abc), (012, xyz), (014, lmn), (015, opq), (016, SSS), (017, ssd).Part (ii) $P \times Q$: Contains $5 \times 4 = 20$ tuples across 4 columns (P.Pid, P.Pname, Q.Pid, Q.Pname), pairing each of the 5 rows of $P$ with all 4 rows of $Q$ (e.g., (001, abc, 012, xyz), (001, abc, 014, lmn), (001, abc, 016, SSS), (001, abc, 017, ssd), continuing similarly for 012, 014, 015, 017 in $P$).
+Given $P$ (5 tuples) and $Q$ (4 tuples, treating the second table as `Relation Q`):
+
+**(i) $P \cup Q$ (Union — 2 marks):**
+Removes duplicate tuples `(012, xyz)`, `(014, lmn)`, `(017, ssd)`, yielding **6 unique tuples**:
+- `(001, abc)`, `(012, xyz)`, `(014, lmn)`, `(015, opq)`, `(017, ssd)`, `(016, SSS)`
+
+**(ii) $P \times Q$ (Cartesian Product — 3 marks):**
+Pairs every tuple of $P$ (5) with every tuple of $Q$ (4), yielding **$5 \times 4 = 20$ tuples** with schema `(P.Pid, P.Pname, Q.Pid, Q.Pname)`, e.g.:
+- `(001, abc, 012, xyz)`, `(001, abc, 014, lmn)`, `(001, abc, 016, SSS)`, `(001, abc, 017, ssd)`
+- ... (and similarly 4 pairs for each of `012`, `014`, `015`, `017` in $P$).
 
 </div>
 

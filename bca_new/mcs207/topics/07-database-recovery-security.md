@@ -13,11 +13,7 @@
 
 **💡 Concept in Simple Words:**
 
-- **Purpose of Log File:** An append-only sequence of records stored on stable non-volatile storage recording every update before it modifies disk pages (Write-Ahead Logging / WAL).
-- **Log Record Types:** <Ti, start>, <Ti, X, V_old, V_new> (update record), <Ti, commit>, <Ti, abort>.
-- **Deferred Update (NO-UNDO / REDO):** Delays disk writes until COMMIT; after crash, simply REDO committed transactions and ignore uncommitted ones.
-- **Immediate Update (UNDO / REDO):** Allows disk writes before commit; after crash, UNDO uncommitted transactions (V_old backward) and REDO committed transactions (V_new forward).
-- **Example:** If log contains <T1, start>, <T1, A, 500, 400>, <T1, commit>, <T2, start>, <T2, B, 200, 300> before crash, recovery REDOs T1 (A=400) and UNDOs T2 (B=200).
+The **Transaction Log** acts like a flight black-box on disk: before modifying data, the DBMS records the old and new values so it can **Undo** unfinished work or **Redo** committed work after a crash.
 
 **📝 Example PQP Question (Jun 2026 Q4(b)):**
 
@@ -27,11 +23,11 @@ What is recovery in databases? Briefly discuss. Explain log based recovery with 
 
 **✅ Answer:**
 
-- **Purpose of Log File:** An append-only sequence of records stored on stable non-volatile storage recording every update before it modifies disk pages (Write-Ahead Logging / WAL).
-- **Log Record Types:** <Ti, start>, <Ti, X, V_old, V_new> (update record), <Ti, commit>, <Ti, abort>.
-- **Deferred Update (NO-UNDO / REDO):** Delays disk writes until COMMIT; after crash, simply REDO committed transactions and ignore uncommitted ones.
-- **Immediate Update (UNDO / REDO):** Allows disk writes before commit; after crash, UNDO uncommitted transactions (V_old backward) and REDO committed transactions (V_new forward).
-- **Example:** If log contains <T1, start>, <T1, A, 500, 400>, <T1, commit>, <T2, start>, <T2, B, 200, 300> before crash, recovery REDOs T1 (A=400) and UNDOs T2 (B=200).
+1. **Log File:** An append-only sequential record on stable storage containing `<Ti, start>`, `<Ti, X, V_old, V_new>`, `<Ti, commit>`, and `<Ti, abort>`.
+2. **Write-Ahead Logging (WAL):** Log records must be flushed to stable storage before the modified data page is written to disk.
+3. **Recovery Methods:**
+   - **Deferred Modification:** Delays all disk writes until `<Ti, commit>` is logged. On crash: uncommitted transactions are ignored (no Undo needed); committed ones are **Redone** using `V_new`.
+   - **Immediate Modification:** Allows disk writes before commit. On crash: uncommitted transactions are **Undone** (restoring `V_old`), and committed transactions are **Redone** (applying `V_new`).
 
 </div>
 
@@ -45,9 +41,7 @@ What is recovery in databases? Briefly discuss. Explain log based recovery with 
 
 **💡 Concept in Simple Words:**
 
-- **Problem Solved:** Without checkpoints, crash recovery would have to scan the entire transaction log from the beginning of time, taking hours.
-- **Checkpoint Procedure:** Periodically, the DBMS (1) suspends new transaction starts or writes, (2) flushes all modified buffer pages and log records to disk, and (3) writes <checkpoint L> to the log (where L is the list of currently active transactions).
-- **Recovery Benefit:** After a crash, the recovery manager only scans backward to the most recent <checkpoint L>, ignoring all transactions that committed before that checkpoint, dramatically cutting recovery time.
+A **Checkpoint** is a periodic 'save game' marker where dirty memory buffers are flushed to disk, so crash recovery only has to scan the log back to the last checkpoint instead of the beginning of time.
 
 **📝 Example PQP Question (Jun 2026 Q5(b)):**
 
@@ -57,9 +51,8 @@ Write short notes on following : (b) Role of checkpoints in Recovery (5 marks)
 
 **✅ Answer:**
 
-- **Problem Solved:** Without checkpoints, crash recovery would have to scan the entire transaction log from the beginning of time, taking hours.
-- **Checkpoint Procedure:** Periodically, the DBMS (1) suspends new transaction starts or writes, (2) flushes all modified buffer pages and log records to disk, and (3) writes <checkpoint L> to the log (where L is the list of currently active transactions).
-- **Recovery Benefit:** After a crash, the recovery manager only scans backward to the most recent <checkpoint L>, ignoring all transactions that committed before that checkpoint, dramatically cutting recovery time.
+- **Definition:** A **Checkpoint** is a periodic synchronization point where the DBMS flushes all modified buffer pages and log records to disk and writes a `<checkpoint L>` record (listing active transactions `L`).
+- **Role in Recovery:** Bounds how far backward the log must be scanned after a crash—transactions committed *before* the checkpoint need no Redo, drastically cutting recovery time.
 
 </div>
 
@@ -73,9 +66,7 @@ Write short notes on following : (b) Role of checkpoints in Recovery (5 marks)
 
 **💡 Concept in Simple Words:**
 
-- **Backward Recovery (UNDO):** Reverses uncommitted or erroneous updates by scanning the log backward from the crash point and restoring pre-transaction before-images (V_old). Used when transactions abort or remain incomplete at crash time.
-- **Forward Recovery (REDO):** Reapplies committed updates starting from a valid backup or checkpoint forward using after-images (V_new). Used for committed transactions whose dirty buffers had not flushed to disk at crash, or after media failure restoring from backup + log.
-- **Key Contrast:** Backward recovery moves the DB back to an earlier consistent state (UNDO uncommitted work); Forward recovery brings an older backup/checkpoint forward to the latest committed state (REDO committed work).
+**Backward Recovery (Undo)** walks backward through the log to erase uncommitted changes (`V_old`); **Forward Recovery (Redo)** walks forward from a backup/checkpoint to replay committed changes (`V_new`).
 
 **📝 Example PQP Question (Jun 2025 Q4(c)):**
 
@@ -85,9 +76,11 @@ Explain the concept of backward recovery and forward recovery with the help of a
 
 **✅ Answer:**
 
-- **Backward Recovery (UNDO):** Reverses uncommitted or erroneous updates by scanning the log backward from the crash point and restoring pre-transaction before-images (V_old). Used when transactions abort or remain incomplete at crash time.
-- **Forward Recovery (REDO):** Reapplies committed updates starting from a valid backup or checkpoint forward using after-images (V_new). Used for committed transactions whose dirty buffers had not flushed to disk at crash, or after media failure restoring from backup + log.
-- **Key Contrast:** Backward recovery moves the DB back to an earlier consistent state (UNDO uncommitted work); Forward recovery brings an older backup/checkpoint forward to the latest committed state (REDO committed work).
+| Feature | Backward Recovery (UNDO) | Forward Recovery (REDO) |
+| :--- | :--- | :--- |
+| **Purpose** | Reverses updates of **uncommitted/aborted** transactions. | Reapplies updates of **committed** transactions lost in a crash. |
+| **Log Value** | Uses **before-image (`V_old`)**. | Uses **after-image (`V_new`)**. |
+| **Scan Direction** | Scans log **backward** from crash point to `<Ti, start>` / checkpoint. | Scans log **forward** from last checkpoint/backup to crash point. |
 
 </div>
 
@@ -101,10 +94,7 @@ Explain the concept of backward recovery and forward recovery with the help of a
 
 **💡 Concept in Simple Words:**
 
-- **Authorisation Concept:** Security mechanism verifying which authenticated users/roles are permitted to perform specific operations on database objects (GRANT / REVOKE in SQL).
-- **READ (SELECT) Privilege:** Allows reading tuples/columns without modifying data (e.g., GRANT SELECT ON Student TO advisor;).
-- **INSERT Privilege:** Allows adding new tuples to a relation (cannot modify or delete existing rows unless separately authorized).
-- **UPDATE Privilege:** Allows modifying values of existing tuples (can be scoped to specific columns, e.g., GRANT UPDATE(grade) ON Enrollment TO faculty;).
+A **Database Failure** can stem from a transaction abort, a sudden OS/power crash losing RAM buffers, or a physical disk crash—each requiring log Undo/Redo or media backups.
 
 **📝 Example PQP Question (Dec 2025 Q4(b)):**
 
@@ -117,10 +107,9 @@ Explain the following authorisations on data items in a database system :
 
 **✅ Answer:**
 
-- **Authorisation Concept:** Security mechanism verifying which authenticated users/roles are permitted to perform specific operations on database objects (GRANT / REVOKE in SQL).
-- **READ (SELECT) Privilege:** Allows reading tuples/columns without modifying data (e.g., GRANT SELECT ON Student TO advisor;).
-- **INSERT Privilege:** Allows adding new tuples to a relation (cannot modify or delete existing rows unless separately authorized).
-- **UPDATE Privilege:** Allows modifying values of existing tuples (can be scoped to specific columns, e.g., GRANT UPDATE(grade) ON Enrollment TO faculty;).
+1. **Transaction Failure:** Logical errors (division by zero, constraint violation) or system aborts (deadlock victim) $\to$ resolved by **Undo** rollback of that transaction.
+2. **System Crash (Soft Failure):** Power loss or OS crash wiping volatile RAM buffers while disk remains intact $\to$ resolved by **Log-Based Undo/Redo** from the latest checkpoint.
+3. **Media/Disk Failure (Hard Failure):** Physical disk head crash corrupting storage $\to$ resolved by restoring the latest **archival backup** and **Forward Recovery (Redo)** of committed log records.
 
 </div>
 
@@ -134,10 +123,7 @@ Explain the following authorisations on data items in a database system :
 
 **💡 Concept in Simple Words:**
 
-- **Database Security:** Protecting databases against unauthorized disclosure, alteration, or destruction using authentication, access control, encryption, views, and audit trails.
-- **Discretionary Access Control (DAC):** Owners grant/revoke explicit privileges (GRANT ... WITH GRANT OPTION) via an access matrix mapping Subjects, Objects, and Rights.
-- **Mandatory Access Control (MAC):** Classifies data objects and user clearances into security levels (Top Secret, Confidential, Public) enforcing "no read up, no write down".
-- **Role-Based Access Control (RBAC):** Assigns permissions to organizational roles rather than individual users.
+**Database Access Control** decides *who* can read or modify *what*—via Discretionary (`GRANT`/`REVOKE`), Mandatory (security clearances), or Role-Based (RBAC) policies.
 
 **📝 Example PQP Question (Dec 2024 Q5(e)):**
 
@@ -147,10 +133,9 @@ Write short notes on any four of the following ; (e) Basic model of database acc
 
 **✅ Answer:**
 
-- **Database Security:** Protecting databases against unauthorized disclosure, alteration, or destruction using authentication, access control, encryption, views, and audit trails.
-- **Discretionary Access Control (DAC):** Owners grant/revoke explicit privileges (GRANT ... WITH GRANT OPTION) via an access matrix mapping Subjects, Objects, and Rights.
-- **Mandatory Access Control (MAC):** Classifies data objects and user clearances into security levels (Top Secret, Confidential, Public) enforcing "no read up, no write down".
-- **Role-Based Access Control (RBAC):** Assigns permissions to organizational roles rather than individual users.
+1. **Discretionary Access Control (DAC):** Owners grant/revoke privileges (`GRANT SELECT ON Emp TO U1`) to specific users.
+2. **Mandatory Access Control (MAC):** System enforces strict security clearance levels (`Top Secret > Secret > Confidential`) via Bell-LaPadula rules (no read-up, no write-down).
+3. **Role-Based Access Control (RBAC):** Privileges are assigned to **Roles** (`DBA`, `Clerk`), and users are assigned to roles—simplifying enterprise administration.
 
 </div>
 
@@ -164,9 +149,7 @@ Write short notes on any four of the following ; (e) Basic model of database acc
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** The process of restoring a database to its most recent consistent, transaction-committed state after hardware, software, or human failures—preserving Atomicity and Durability.
-- **Recovery Mechanisms:** (1) Shadow Paging (maintaining a clean shadow page table alongside current page table), (2) Log-Based Recovery (UNDO/REDO with WAL), and (3) Periodic Backups + Archival Logs for media crashes.
-- **Example:** If power fails mid-transfer after debiting Acc_A (500 → 400) before crediting Acc_B, log recovery uses <T1, Acc_A, 500, 400> to restore Acc_A = 500.
+Recovery techniques ensure atomicity and durability across crashes using **Log-Based Recovery** (Deferred vs. Immediate modification) and **Shadow Paging**.
 
 **📝 Example PQP Question (Dec 2021 Q4(a)):**
 
@@ -176,9 +159,9 @@ What is Data Recovery ? How can it be performed? Explain with the help of an exa
 
 **✅ Answer:**
 
-- **Definition:** The process of restoring a database to its most recent consistent, transaction-committed state after hardware, software, or human failures—preserving Atomicity and Durability.
-- **Recovery Mechanisms:** (1) Shadow Paging (maintaining a clean shadow page table alongside current page table), (2) Log-Based Recovery (UNDO/REDO with WAL), and (3) Periodic Backups + Archival Logs for media crashes.
-- **Example:** If power fails mid-transfer after debiting Acc_A (500 → 400) before crediting Acc_B, log recovery uses <T1, Acc_A, 500, 400> to restore Acc_A = 500.
+- **Deferred Modification:** Buffers writes until commit; recovery requires only **Redo** (`V_new`).
+- **Immediate Modification:** Writes to disk before commit; recovery requires **Undo** (`V_old`) for uncommitted and **Redo** (`V_new`) for committed transactions.
+- **Shadow Paging:** Maintains two page tables—a **Shadow Page Table** (clean state on disk) and a **Current Page Table** (modified pages). On crash, simply discard the current table; on commit, atomically switch the root pointer to the current table.
 
 </div>
 
@@ -192,7 +175,7 @@ What is Data Recovery ? How can it be performed? Explain with the help of an exa
 
 **💡 Concept in Simple Words:**
 
-- **Relationship:** Both protect the trustworthiness of data, and security acts as a prerequisite for integrity (if malicious users bypass security, integrity rules can be subverted).DimensionDatabase SecurityData IntegrityPrimary ThreatMalicious or unauthorized access, theft, or sabotageAccidental errors, invalid inputs, concurrency bugs, crashesEnforcement ToolsAuthentication, GRANT/REVOKE, encryption, firewallsPRIMARY KEY, FOREIGN KEY, CHECK, NOT NULL, ACIDCore Question"Who is allowed to access or modify this data?""Is the stored data accurate, valid, and consistent?"
+**Database Security** keeps unauthorized users and hackers out (authentication, encryption, privileges), while **Data Integrity** stops valid users or bugs from storing invalid data (`PK`, `FK`, `CHECK`).
 
 **📝 Example PQP Question (Jun 2026 Q5(c)):**
 
@@ -202,7 +185,10 @@ Write short notes on following : (c) Relationship between Database security and 
 
 **✅ Answer:**
 
-- **Relationship:** Both protect the trustworthiness of data, and security acts as a prerequisite for integrity (if malicious users bypass security, integrity rules can be subverted).DimensionDatabase SecurityData IntegrityPrimary ThreatMalicious or unauthorized access, theft, or sabotageAccidental errors, invalid inputs, concurrency bugs, crashesEnforcement ToolsAuthentication, GRANT/REVOKE, encryption, firewallsPRIMARY KEY, FOREIGN KEY, CHECK, NOT NULL, ACIDCore Question"Who is allowed to access or modify this data?""Is the stored data accurate, valid, and consistent?"
+| Feature | Database Security | Data Integrity |
+| :--- | :--- | :--- |
+| **Focus** | Protecting data from **unauthorized access, theft, or tampering**. | Ensuring stored data is **accurate, valid, and consistent**. |
+| **Mechanisms** | Authentication, encryption, DAC/MAC/RBAC, `GRANT`/`REVOKE`. | `PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `NOT NULL`, ACID. |
 
 </div>
 
@@ -216,10 +202,7 @@ Write short notes on following : (c) Relationship between Database security and 
 
 **💡 Concept in Simple Words:**
 
-- **Transaction Failure:** Logical errors (invalid input, division by zero, ROLLBACK) or system-initiated aborts (deadlock victim selection).
-- **System Crash (Volatile Memory Loss):** Power outage or OS/DBMS bug wipes RAM buffers while non-volatile disk storage survives.
-- **Disk / Media Failure:** Head crash or sector corruption destroys physical disk blocks (requires backup + archive logs).
-- **Communication / Network Failure:** Dropped packets or link partitioning in distributed transactions.
+SQL **Privileges** (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) are granted or revoked per user/role so every user gets only the minimum access needed for their job.
 
 **📝 Example PQP Question (Dec 2023 Q1(d)):**
 
@@ -229,10 +212,16 @@ Explain different kinds of failures that a transaction program encounters during
 
 **✅ Answer:**
 
-- **Transaction Failure:** Logical errors (invalid input, division by zero, ROLLBACK) or system-initiated aborts (deadlock victim selection).
-- **System Crash (Volatile Memory Loss):** Power outage or OS/DBMS bug wipes RAM buffers while non-volatile disk storage survives.
-- **Disk / Media Failure:** Head crash or sector corruption destroys physical disk blocks (requires backup + archive logs).
-- **Communication / Network Failure:** Dropped packets or link partitioning in distributed transactions.
+- **Authorization Privileges in SQL:**
+  - `SELECT` (`READ`): Permits reading tuples/columns from a table or view.
+  - `INSERT`: Permits adding new rows.
+  - `UPDATE`: Permits modifying existing attribute values.
+  - `DELETE`: Permits removing rows.
+- **SQL Example:**
+```sql
+GRANT SELECT, UPDATE (salary) ON Employee TO hr_user;
+REVOKE DELETE ON Employee FROM hr_user;
+```
 
 </div>
 

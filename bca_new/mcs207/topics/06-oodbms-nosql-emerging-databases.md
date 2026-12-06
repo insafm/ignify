@@ -13,7 +13,7 @@
 
 **💡 Concept in Simple Words:**
 
-- **Core OODBMS Features:** Supports Object Identity (OID) (immutable system-generated ID), encapsulation (data + methods bundled in classes), inheritance (subclass hierarchies), polymorphism, and complex/nested objects (eliminating object-relational impedance mismatch).FeatureRDBMSOODBMSBasic UnitTuple/row inside flat 2D tablesPersistent Object (state + behavior/methods)IdentityValue-based Primary KeysSystem-generated immutable OIDData TypesSimple atomic/scalar typesComplex nested types, multimedia, arrays, referencesRelationshipsForeign keys & runtime JOINsDirect object references/pointers (REF) & inheritanceQuery StandardStandardized SQLOQL / ODL (ODMG standard), tightly coupled to OOP
+An **RDBMS** stores flat 2D tables connected by foreign keys, whereas an **OODBMS** stores complete programming objects (data + methods + inheritance) directly with unique Object IDs (`OID`).
 
 **📝 Example PQP Question (Jun 2022 Q3(c)):**
 
@@ -23,7 +23,15 @@ Explain the features of object-oriented database management system. How is objec
 
 **✅ Answer:**
 
-- **Core OODBMS Features:** Supports Object Identity (OID) (immutable system-generated ID), encapsulation (data + methods bundled in classes), inheritance (subclass hierarchies), polymorphism, and complex/nested objects (eliminating object-relational impedance mismatch).FeatureRDBMSOODBMSBasic UnitTuple/row inside flat 2D tablesPersistent Object (state + behavior/methods)IdentityValue-based Primary KeysSystem-generated immutable OIDData TypesSimple atomic/scalar typesComplex nested types, multimedia, arrays, referencesRelationshipsForeign keys & runtime JOINsDirect object references/pointers (REF) & inheritanceQuery StandardStandardized SQLOQL / ODL (ODMG standard), tightly coupled to OOP
+1. **Key Features of OODBMS:** Encapsulates data + methods into objects, assigns system-generated immutable **OIDs**, supports **class inheritance**, polymorphism, and direct object navigation without relational joins.
+2. **OODBMS vs. RDBMS:**
+
+| Feature | RDBMS | OODBMS |
+| :--- | :--- | :--- |
+| **Data Model** | Flat 2D tables (atomic values). | Objects (attributes + methods). |
+| **Identity** | Value-based Primary Keys. | System-generated `OID`. |
+| **Inheritance** | Not natively supported. | Native class hierarchy & inheritance. |
+| **Query Language** | Declarative SQL. | OQL / ODL. |
 
 </div>
 
@@ -37,11 +45,7 @@ Explain the features of object-oriented database management system. How is objec
 
 **💡 Concept in Simple Words:**
 
-- **Purpose:** Overcomes RDBMS 1NF atomicity restrictions by allowing attributes to hold structured, nested, or collection values natively.
-- **Structured / Row Types (ROW):** Nested composite attributes (e.g., Address ROW(street VARCHAR(30), city VARCHAR(20))).
-- **Collection Types:** ARRAY (ordered fixed/bounded lists) and MULTISET (unordered bags allowing duplicates).
-- **User-Defined Types (UDTs):** Custom object types with methods (e.g., CREATE TYPE Point AS (x FLOAT, y FLOAT)).
-- **Large Objects (BLOB, CLOB):** Binary/character streams for images, audio, video, and XML/JSON documents.
+Traditional SQL only allows simple atomic values per cell; **ORDBMS** adds **complex types** like arrays, nested `ROW` structures, `SET`/`MULTISET`, and `BLOB`/`CLOB` media.
 
 **📝 Example PQP Question (Dec 2025 Q5(a)):**
 
@@ -51,11 +55,11 @@ Write short notes on the following: (a) Complex data types in the context of obj
 
 **✅ Answer:**
 
-- **Purpose:** Overcomes RDBMS 1NF atomicity restrictions by allowing attributes to hold structured, nested, or collection values natively.
-- **Structured / Row Types (ROW):** Nested composite attributes (e.g., Address ROW(street VARCHAR(30), city VARCHAR(20))).
-- **Collection Types:** ARRAY (ordered fixed/bounded lists) and MULTISET (unordered bags allowing duplicates).
-- **User-Defined Types (UDTs):** Custom object types with methods (e.g., CREATE TYPE Point AS (x FLOAT, y FLOAT)).
-- **Large Objects (BLOB, CLOB):** Binary/character streams for images, audio, video, and XML/JSON documents.
+ORDBMS extends relational tables beyond 1NF atomic domains using:
+1. **Structured / Row Types (`ROW`, `CREATE TYPE`):** Composite attributes stored in a column (e.g., `Address(street, city, pin)`).
+2. **Collection Types (`ARRAY`, `SET`, `MULTISET`, `LIST`):** Multi-valued attributes stored directly in a cell (e.g., `phones VARCHAR(15) ARRAY[3]`).
+3. **Reference Types (`REF`):** Pointers referencing tuples in typed tables via `OID`s.
+4. **Large Objects (`BLOB`, `CLOB`):** Binary and character objects for images, video, and documents.
 
 </div>
 
@@ -69,10 +73,7 @@ Write short notes on the following: (a) Complex data types in the context of obj
 
 **💡 Concept in Simple Words:**
 
-- **Need over RDBMS:** Traditional RDBMS struggles with CAD/CAM, spatial, and multimedia objects requiring nested structures and OOP alignment.
-- **Type Inheritance:** Allows a subtype (CREATE TYPE Student UNDER Person) or subtable (CREATE TABLE Students OF Student UNDER People) to inherit all attributes and methods of its supertype while adding specialized fields.
-- **Object Identity (OID):** Unique, immutable, system-assigned identifier independent of attribute values—survives state updates unlike user-defined primary keys.
-- **Reference Types (REF):** Pointers storing the OID of another object (dept REF(Department)), enabling direct path navigation (emp.dept->dname) without explicit relational joins.
+A **Distributed Database** splits and/or copies data across multiple networked sites (**Fragmentation** and **Replication**) so local queries stay fast and survive single-site failures.
 
 **📝 Example PQP Question (Dec 2023 Q4(a)):**
 
@@ -82,10 +83,12 @@ Justify the need for object oriented databases over relational databases. Explai
 
 **✅ Answer:**
 
-- **Need over RDBMS:** Traditional RDBMS struggles with CAD/CAM, spatial, and multimedia objects requiring nested structures and OOP alignment.
-- **Type Inheritance:** Allows a subtype (CREATE TYPE Student UNDER Person) or subtable (CREATE TABLE Students OF Student UNDER People) to inherit all attributes and methods of its supertype while adding specialized fields.
-- **Object Identity (OID):** Unique, immutable, system-assigned identifier independent of attribute values—survives state updates unlike user-defined primary keys.
-- **Reference Types (REF):** Pointers storing the OID of another object (dept REF(Department)), enabling direct path navigation (emp.dept->dname) without explicit relational joins.
+1. **Why OODBMS over RDBMS:** Eliminates **impedance mismatch** between OOP languages (C++/Java) and flat tables, handles complex nested engineering/CAD/multimedia data natively, and avoids costly multi-table joins.
+2. **ORDBMS Concepts:**
+   - **Complex Data Types:** `ROW`, `ARRAY`, `SET`, `MULTISET`, `BLOB`/`CLOB`.
+   - **Inheritance:** `UNDER` keyword lets sub-types/sub-tables inherit attributes and methods from super-types.
+   - **Object Identity (`OID`):** Unique, immutable system-generated identifier independent of attribute values.
+   - **Reference Types (`REF`):** Typed pointers linking rows without value-based foreign keys.
 
 </div>
 
@@ -99,7 +102,7 @@ Justify the need for object oriented databases over relational databases. Explai
 
 **💡 Concept in Simple Words:**
 
-- **NoSQL Concept:** Non-relational ("Not Only SQL"), schema-flexible distributed databases designed for horizontal scaling, high write throughput, and unstructured/semi-structured big data across four models: Key-Value, Document, Column-Family, and Graph.FeatureRDBMSNoSQLSchemaStrict predefined tabular schema (Schema-on-Write)Dynamic / schema-less (Schema-on-Read)ScalingVertical scaling (scale-up CPU/RAM)Horizontal scaling (sharding across commodity nodes)ConsistencyStrong ACID transactionsBASE (Basically Available, Soft-state, Eventual consistency)ExamplesMySQL, PostgreSQL, OracleMongoDB, Cassandra, Redis, Neo4j
+**RDBMS** enforces strict tables, joins, and ACID rules; **NoSQL** drops rigid schemas (using Document, Key-Value, Column, or Graph stores) to scale horizontally across many servers.
 
 **📝 Example PQP Question (Jun 2023 Q5(e)):**
 
@@ -109,7 +112,12 @@ Compare and contrast the features of the following with the help of an example :
 
 **✅ Answer:**
 
-- **NoSQL Concept:** Non-relational ("Not Only SQL"), schema-flexible distributed databases designed for horizontal scaling, high write throughput, and unstructured/semi-structured big data across four models: Key-Value, Document, Column-Family, and Graph.FeatureRDBMSNoSQLSchemaStrict predefined tabular schema (Schema-on-Write)Dynamic / schema-less (Schema-on-Read)ScalingVertical scaling (scale-up CPU/RAM)Horizontal scaling (sharding across commodity nodes)ConsistencyStrong ACID transactionsBASE (Basically Available, Soft-state, Eventual consistency)ExamplesMySQL, PostgreSQL, OracleMongoDB, Cassandra, Redis, Neo4j
+| Feature | NoSQL Database | RDBMS |
+| :--- | :--- | :--- |
+| **Schema** | Dynamic / schema-less (Document, Key-Value, Column, Graph). | Fixed, predefined tabular schema. |
+| **Consistency** | **BASE** (Basically Available, Soft state, Eventual consistency). | Strict **ACID** transactions. |
+| **Scaling** | Horizontal scaling (sharding across commodity nodes). | Primarily vertical scaling. |
+| **Example** | MongoDB storing flexible JSON user profiles. | PostgreSQL storing bank ledger tables. |
 
 </div>
 
@@ -123,9 +131,7 @@ Compare and contrast the features of the following with the help of an example :
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** Databases managing diverse continuous and static media types—text, high-res images, audio, video, and animations—alongside synchronization metadata.
-- **Applications:** Digital libraries, streaming/VOD platforms, medical imaging (MRI/CT archives), e-learning portals, and surveillance systems.
-- **Design Challenges:** (1) Massive storage/compression needs (BLOBs, MPEG/JPEG), (2) Real-time QoS and synchronization (lip-syncing audio/video streams without jitter), (3) Content-Based Retrieval (searching by color, shape, or audio signature rather than exact text keys), and (4) Heterogeneous indexing/versioning.
+**Multimedia Databases** store and index large, unstructured audio, video, and image objects (`BLOB`s) alongside metadata like duration, format, and content tags.
 
 **📝 Example PQP Question (Jun 2025 Q5(a)):**
 
@@ -135,9 +141,11 @@ Write short notes on any four of the following: (a) Multimedia database and chal
 
 **✅ Answer:**
 
-- **Definition:** Databases managing diverse continuous and static media types—text, high-res images, audio, video, and animations—alongside synchronization metadata.
-- **Applications:** Digital libraries, streaming/VOD platforms, medical imaging (MRI/CT archives), e-learning portals, and surveillance systems.
-- **Design Challenges:** (1) Massive storage/compression needs (BLOBs, MPEG/JPEG), (2) Real-time QoS and synchronization (lip-syncing audio/video streams without jitter), (3) Content-Based Retrieval (searching by color, shape, or audio signature rather than exact text keys), and (4) Heterogeneous indexing/versioning.
+- **Multimedia Database:** Stores, indexes, and retrieves large multimedia objects—images, audio, video, and animations—alongside descriptive metadata (format, duration, resolution).
+- **Design Challenges:**
+  1. **Huge Storage & Bandwidth:** Continuous real-time streaming requires high I/O throughput and compression (JPEG, MPEG).
+  2. **Content-Based Retrieval:** Querying by visual/audio similarity (color histograms, shape, pitch) rather than exact text keywords.
+  3. **Synchronization:** Maintaining lip-sync/temporal alignment between audio and video streams.
 
 </div>
 
@@ -151,10 +159,7 @@ Write short notes on any four of the following: (a) Multimedia database and chal
 
 **💡 Concept in Simple Words:**
 
-1NF Flat Table Restriction: Forces complex hierarchical/nested objects to be decomposed across many tables, requiring expensive runtime joins.
-- **Impedance Mismatch:** Poor mapping between imperative OOP languages (Java/C++ objects, pointers, inheritance) and declarative set-based SQL.
-- **Weak Support for Complex Data & Behavior:** Cannot natively encapsulate methods with data or efficiently manage CAD, spatial, and multimedia streams.
-- **Need for OODBMS:** Preserves complex object graphs, inheritance, and OIDs directly on disk for engineering, GIS, and multimedia applications.
+**GIS (Geographic Information Systems)** databases store spatial data—points, lines, and polygons (maps, roads, land parcels)—supporting location queries like nearest-neighbor and overlap.
 
 **📝 Example PQP Question (Jun 2024 Q1(d)):**
 
@@ -164,10 +169,11 @@ What are the limitations of Relational Databases? Explain the need for object or
 
 **✅ Answer:**
 
-1NF Flat Table Restriction: Forces complex hierarchical/nested objects to be decomposed across many tables, requiring expensive runtime joins.
-- **Impedance Mismatch:** Poor mapping between imperative OOP languages (Java/C++ objects, pointers, inheritance) and declarative set-based SQL.
-- **Weak Support for Complex Data & Behavior:** Cannot natively encapsulate methods with data or efficiently manage CAD, spatial, and multimedia streams.
-- **Need for OODBMS:** Preserves complex object graphs, inheritance, and OIDs directly on disk for engineering, GIS, and multimedia applications.
+1. **Limitations of Relational Databases:**
+   - **1NF Atomicity:** Cannot naturally store nested structures, arrays, or multimedia without artificial splitting.
+   - **Impedance Mismatch:** Mapping OOP objects in C++/Java to flat SQL rows requires complex ORM/join boilerplate.
+   - **No Inheritance:** Lacks native class hierarchies and behavioral methods.
+2. **Need for OODBMS:** Directly persists complex objects, inheritance, and `OID` references for CAD/CAM, GIS, and multimedia systems.
 
 </div>
 
@@ -181,9 +187,7 @@ What are the limitations of Relational Databases? Explain the need for object or
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** Specialized spatial databases designed to capture, store, query, analyze, and visualize geographically referenced (geospatial) data tied to Earth coordinates.
-- **Data Representation:** Vector model (points, lines/polylines, polygons for roads, rivers, parcels) and Raster model (pixel grids for satellite imagery, elevation maps), linked to non-spatial attribute tables.
-- **Spatial Indexing & Uses:** Uses R-trees/Quad-trees for proximity/overlap queries (nearest hospital, flood-zone overlap); applied in urban planning, navigation, disaster management, and agriculture.
+A **Knowledge Database (Deductive DB)** stores both facts and `IF-THEN` inference rules, allowing the system to derive new conclusions automatically.
 
 **📝 Example PQP Question (Dec 2024 Q5(c)):**
 
@@ -193,9 +197,11 @@ Write short notes on any four of the following ; (c) Geographic Information Syst
 
 **✅ Answer:**
 
-- **Definition:** Specialized spatial databases designed to capture, store, query, analyze, and visualize geographically referenced (geospatial) data tied to Earth coordinates.
-- **Data Representation:** Vector model (points, lines/polylines, polygons for roads, rivers, parcels) and Raster model (pixel grids for satellite imagery, elevation maps), linked to non-spatial attribute tables.
-- **Spatial Indexing & Uses:** Uses R-trees/Quad-trees for proximity/overlap queries (nearest hospital, flood-zone overlap); applied in urban planning, navigation, disaster management, and agriculture.
+- **Definition:** A **Geographic Information System (GIS)** is a specialized database system for capturing, storing, querying, and visualizing **spatial (geographical)** data tied to Earth coordinates.
+- **Data Types:**
+  - **Vector Data:** Points (ATMs), Lines (roads/rivers), Polygons (land parcels, city boundaries).
+  - **Raster Data:** Gridded satellite/aerial imagery.
+- **Spatial Indexing & Applications:** Uses **R-trees** / **Quad-trees** for range and nearest-neighbor queries in urban planning, navigation, and disaster management.
 
 </div>
 
@@ -209,10 +215,7 @@ Write short notes on any four of the following ; (c) Geographic Information Syst
 
 **💡 Concept in Simple Words:**
 
-- **Horizontal Fragmentation:** Splits a global relation into subsets of rows via selection ($\sigma_p(R)$, e.g., Branch = 'Delhi').
-- **Vertical Fragmentation:** Splits a global relation into subsets of columns via projection ($\pi_{cols}(R)$, always retaining the primary key for lossless reconstruction).
-- **Hybrid/Mixed Fragmentation:** Combines horizontal and vertical splits across distributed sites.
-- **Data Replication:** Stores identical copies of a relation/fragment at multiple network nodes (Full vs. Partial replication), improving read availability and fault tolerance at the expense of higher update synchronization overhead.
+**Graph NoSQL Databases** (like Neo4j) store data as **Nodes** and **Edges** with properties, making multi-hop relationship queries (like social networks or fraud rings) blazingly fast.
 
 **📝 Example PQP Question (Dec 2025 Q5(d)):**
 
@@ -222,10 +225,11 @@ Write short notes on the following: (d) Data fragmentation and replication in th
 
 **✅ Answer:**
 
-- **Horizontal Fragmentation:** Splits a global relation into subsets of rows via selection ($\sigma_p(R)$, e.g., Branch = 'Delhi').
-- **Vertical Fragmentation:** Splits a global relation into subsets of columns via projection ($\pi_{cols}(R)$, always retaining the primary key for lossless reconstruction).
-- **Hybrid/Mixed Fragmentation:** Combines horizontal and vertical splits across distributed sites.
-- **Data Replication:** Stores identical copies of a relation/fragment at multiple network nodes (Full vs. Partial replication), improving read availability and fault tolerance at the expense of higher update synchronization overhead.
+1. **Data Fragmentation:** Splitting a global relation $R$ into smaller logical fragments stored at relevant sites to improve local access:
+   - **Horizontal Fragmentation:** Subsets of **rows** via selection ($\sigma_{\text{City='Delhi'}}(\text{Emp})$).
+   - **Vertical Fragmentation:** Subsets of **columns** via projection ($\pi_{\text{ID, Name}}(\text{Emp})$), retaining the Primary Key.
+   - **Hybrid (Mixed):** Combination of horizontal and vertical.
+2. **Data Replication:** Storing multiple copies of a relation/fragment at different sites (**Full** vs. **Partial** replication) to boost **availability** and read speed, at the cost of update synchronization overhead.
 
 </div>
 
@@ -239,9 +243,7 @@ Write short notes on the following: (d) Data fragmentation and replication in th
 
 **💡 Concept in Simple Words:**
 
-- **Core Model:** Stores semi-structured records as self-describing documents (JSON, BSON, or XML) grouped into collections (analogous to tables, without rigid schemas).
-- **Key Features:** Embedded nested sub-documents and arrays (avoiding multi-table joins), unique _id identifier per document, dynamic per-document fields, secondary indexing, and native horizontal sharding.
-- **Example (MongoDB):**JSON{ "_id": "S01", "name": "Riya", "courses": ["MCS-207", "MCS-208"] }
+**Document NoSQL Databases** (like MongoDB) store self-describing **JSON/BSON documents** instead of fixed rows, allowing each record to have a flexible structure.
 
 **📝 Example PQP Question (Dec 2025 Q1(h)):**
 
@@ -251,9 +253,14 @@ What are the features of 'Document-based' NoSQL database? Explain with the help 
 
 **✅ Answer:**
 
-- **Core Model:** Stores semi-structured records as self-describing documents (JSON, BSON, or XML) grouped into collections (analogous to tables, without rigid schemas).
-- **Key Features:** Embedded nested sub-documents and arrays (avoiding multi-table joins), unique _id identifier per document, dynamic per-document fields, secondary indexing, and native horizontal sharding.
-- **Example (MongoDB):**JSON{ "_id": "S01", "name": "Riya", "courses": ["MCS-207", "MCS-208"] }
+- **Features of Document-Based NoSQL:**
+  1. Stores self-describing **JSON / BSON / XML documents** in collections instead of fixed tables.
+  2. **Schema-less:** Documents in the same collection can have different fields and nested sub-documents/arrays.
+  3. Supports rich secondary indexing, horizontal sharding, and high write throughput.
+- **Example (MongoDB):**
+```json
+{ "_id": 101, "name": "Asha", "skills": ["SQL", "Python"], "address": { "city": "Delhi" } }
+```
 
 </div>
 
@@ -267,9 +274,7 @@ What are the features of 'Document-based' NoSQL database? Explain with the help 
 
 **💡 Concept in Simple Words:**
 
-- **Core Model:** Represents entities as Nodes (Vertices) with key-value properties, and relationships as directed, typed Edges (also carrying properties).
-- **Strengths:** Index-free adjacency—traversing multi-hop connections runs in constant time per hop rather than requiring expensive recursive SQL JOINs.
-- **Use Cases & Examples:** Social networks (Friend-of-Friend), fraud ring detection, recommendation engines, and knowledge graphs; implemented in Neo4j (Cypher query language) and Amazon Neptune.
+Relational tables struggle with complex engineering/media objects because breaking nested objects into flat tables causes **impedance mismatch**—which OODBMS solves by storing objects natively.
 
 **📝 Example PQP Question (Dec 2025 Q5(c)):**
 
@@ -279,9 +284,9 @@ Write short notes on the following: (c) Graph-based NoSQL databases (5 marks)
 
 **✅ Answer:**
 
-- **Core Model:** Represents entities as Nodes (Vertices) with key-value properties, and relationships as directed, typed Edges (also carrying properties).
-- **Strengths:** Index-free adjacency—traversing multi-hop connections runs in constant time per hop rather than requiring expensive recursive SQL JOINs.
-- **Use Cases & Examples:** Social networks (Friend-of-Friend), fraud ring detection, recommendation engines, and knowledge graphs; implemented in Neo4j (Cypher query language) and Amazon Neptune.
+- **Definition:** A **Graph-Based NoSQL Database** (e.g., Neo4j) models data as **Nodes** (entities), **Directed Edges** (relationships), and **Key-Value Properties** on both.
+- **Key Advantages:** Traverses multi-hop relationships in $O(1)$ per hop (index-free adjacency) without expensive SQL self-joins.
+- **Use Cases:** Social networks (`User -[:FOLLOWS]-> User`), fraud detection rings, and recommendation engines.
 
 </div>
 
@@ -295,9 +300,7 @@ Write short notes on the following: (c) Graph-based NoSQL databases (5 marks)
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** Systems integrating traditional DBMS data management with Artificial Intelligence / Knowledge Representation (rules, facts, ontologies, and semantic networks).
-- **Architecture:** Combines an Extensional Database (stored factual tuples), an Intensional Database (deductive IF-THEN rules), and an Inference Engine capable of deriving implicit facts from stored knowledge (Deductive DBs / Datalog).
-- **Applications:** Medical expert diagnostic systems, automated legal/compliance reasoning, and semantic enterprise search.
+An **Object-Relational DBMS (ORDBMS)** bridges the gap between SQL and OOP by keeping relational tables while adding user-defined types, inheritance, and `REF` pointers.
 
 **📝 Example PQP Question (Jun 2025 Q5(b)):**
 
@@ -307,9 +310,8 @@ Write short notes on any four of the following: (b) Knowledge databases (5 marks
 
 **✅ Answer:**
 
-- **Definition:** Systems integrating traditional DBMS data management with Artificial Intelligence / Knowledge Representation (rules, facts, ontologies, and semantic networks).
-- **Architecture:** Combines an Extensional Database (stored factual tuples), an Intensional Database (deductive IF-THEN rules), and an Inference Engine capable of deriving implicit facts from stored knowledge (Deductive DBs / Datalog).
-- **Applications:** Medical expert diagnostic systems, automated legal/compliance reasoning, and semantic enterprise search.
+- **Definition:** A **Knowledge Database (Deductive Database)** combines a traditional database of **facts** (extensional DB) with logical **inference rules** (intensional DB, e.g., Datalog/Prolog) to derive new knowledge automatically.
+- **Example:** Given facts `Parent(A, B)` and `Parent(B, C)`, the rule `Grandparent(X, Z) :- Parent(X, Y), Parent(Y, Z)` infers `Grandparent(A, C)` without storing it explicitly.
 
 </div>
 
@@ -323,8 +325,7 @@ Write short notes on any four of the following: (b) Knowledge databases (5 marks
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** Hybrid DBMS extending the relational model with object-oriented capabilities (standardized in SQL:1999/SQL:2003), bridging RDBMS query power and OODBMS modeling richness.
-- **Key Features:** User-defined complex data types (ROW, ARRAY), table/type inheritance (UNDER), Object IDs and REF pointers, and stored methods/triggers—while preserving SQL querying, ACID transactions, and backward compatibility with flat tables (e.g., PostgreSQL, Oracle Object Option).
+In an OODBMS, **Type Inheritance** lets a subtype (like `Manager`) reuse attributes and methods from a supertype (`Employee`), while **OIDs** give every object a permanent, value-independent identity.
 
 **📝 Example PQP Question (Dec 2024 Q5(a)):**
 
@@ -334,8 +335,8 @@ Write short notes on any four of the following ; (a) Object-relational database 
 
 **✅ Answer:**
 
-- **Definition:** Hybrid DBMS extending the relational model with object-oriented capabilities (standardized in SQL:1999/SQL:2003), bridging RDBMS query power and OODBMS modeling richness.
-- **Key Features:** User-defined complex data types (ROW, ARRAY), table/type inheritance (UNDER), Object IDs and REF pointers, and stored methods/triggers—while preserving SQL querying, ACID transactions, and backward compatibility with flat tables (e.g., PostgreSQL, Oracle Object Option).
+- **Definition:** An **Object-Relational DBMS (ORDBMS)** extends an RDBMS with object-oriented capabilities while preserving SQL and tabular storage.
+- **Key Features:** User-defined types (`CREATE TYPE`), collection types (`ARRAY`, `MULTISET`), type/table inheritance (`UNDER`), `OID`/`REF` pointers, and stored methods—ideal when an app needs both SQL reporting and complex data types.
 
 </div>
 
@@ -349,12 +350,7 @@ Write short notes on any four of the following ; (a) Object-relational database 
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** The standardized schema-definition language (from the ODMG specification) used to define object classes, attributes, relationships, and operation signatures independently of any specific programming language.
-- **Syntax Elements:** class, extent (set of all instances), key, attribute, relationship ... inverse, and method prototypes:SQLclass Student (extent Students key roll_no) {
-    attribute string roll_no;
-    attribute string name;
-    relationship set<Course> enrolled_in inverse Course::students;
-};
+**ODL (Object Definition Language)** is the OODBMS equivalent of SQL's `CREATE TABLE`—it defines object classes, attributes, relationships, and operations.
 
 **📝 Example PQP Question (Dec 2022 Q5(a)(iii)):**
 
@@ -364,12 +360,15 @@ Explain the following in the context of object oriented and object relational da
 
 **✅ Answer:**
 
-- **Definition:** The standardized schema-definition language (from the ODMG specification) used to define object classes, attributes, relationships, and operation signatures independently of any specific programming language.
-- **Syntax Elements:** class, extent (set of all instances), key, attribute, relationship ... inverse, and method prototypes:SQLclass Student (extent Students key roll_no) {
+- **ODL (Object Definition Language):** The standardized specification language (by ODMG) used in OODBMSs to define object classes, attributes, relationships, and method signatures—analogous to SQL's `CREATE TABLE` DDL.
+- **Example:**
+```text
+class Student {
     attribute string roll_no;
     attribute string name;
-    relationship set<Course> enrolled_in inverse Course::students;
+    relationship Set<Course> enrolls_in inverse Course::enrolled_by;
 };
+```
 
 </div>
 

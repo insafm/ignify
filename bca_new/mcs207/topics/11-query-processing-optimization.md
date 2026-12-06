@@ -13,10 +13,7 @@
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** The end-to-end sequence of activities the DBMS performs to translate a high-level declarative SQL query into low-level physical data-access instructions and return results.
-- **Parsing and Translation:** Checks syntax, verifies schema/attribute names via the Data Dictionary, and translates SQL into an internal Relational Algebra expression.
-- **Optimization:** Generates equivalent algebraic execution plans, estimates I/O + CPU cost using table statistics, and selects the minimum-cost execution plan.
-- **Evaluation:** Executes the chosen physical operators (scans, joins, sorts) via the Query Evaluation Engine to produce output tuples.
+Query Processing works in three stages: **Parse & Translate** SQL into relational algebra, **Optimize** by picking the cheapest execution plan, and **Evaluate** the plan to return rows.
 
 **📝 Example PQP Question (Jun 2024 Q1(c)):**
 
@@ -26,10 +23,11 @@ What is query processing? List the basic steps in query processing. (5 marks)
 
 **✅ Answer:**
 
-- **Definition:** The end-to-end sequence of activities the DBMS performs to translate a high-level declarative SQL query into low-level physical data-access instructions and return results.
-- **Parsing and Translation:** Checks syntax, verifies schema/attribute names via the Data Dictionary, and translates SQL into an internal Relational Algebra expression.
-- **Optimization:** Generates equivalent algebraic execution plans, estimates I/O + CPU cost using table statistics, and selects the minimum-cost execution plan.
-- **Evaluation:** Executes the chosen physical operators (scans, joins, sorts) via the Query Evaluation Engine to produce output tuples.
+- **Query Processing:** Translating a high-level declarative SQL query into an efficient sequence of physical disk operations to retrieve the result.
+- **Three Basic Steps:**
+  1. **Parsing and Translation:** Checks SQL syntax/semantics against the Data Dictionary and converts it into a **Relational Algebra** expression.
+  2. **Query Optimization:** Uses algebraic equivalences and catalog statistics to choose the **lowest-cost execution plan**.
+  3. **Query Evaluation:** Executes the chosen physical operators (scans, joins, sorting) to return result tuples.
 
 </div>
 
@@ -43,7 +41,7 @@ What is query processing? List the basic steps in query processing. (5 marks)
 
 **💡 Concept in Simple Words:**
 
-- **Query Optimization:** Choosing the cheapest physical execution plan among equivalent relational algebra trees using heuristic rules (push $\sigma$ and $\pi$ before $\bowtie$) and cost-based statistics (table sizes, index selectivity).DimensionQuery OptimizationQuery EvaluationGoalPlan selection — find the lowest-cost execution strategyPlan execution — run the selected physical plan to generate rowsTimingCompile-time / pre-execution planning phaseRuntime data-retrieval phaseTechniquesEquivalence rules, heuristic pushdown, cost estimationLinear/B-tree scan algorithms, hash/sort-merge joins
+**Query Optimization** chooses *how* to run a query with minimal disk I/O; **Query Evaluation** actually executes that chosen physical plan on the data blocks.
 
 **📝 Example PQP Question (Jun 2022 Q4(a)):**
 
@@ -53,7 +51,9 @@ What is meant by the term "Query Optimisation" ? Explain with the help of an exa
 
 **✅ Answer:**
 
-- **Query Optimization:** Choosing the cheapest physical execution plan among equivalent relational algebra trees using heuristic rules (push $\sigma$ and $\pi$ before $\bowtie$) and cost-based statistics (table sizes, index selectivity).DimensionQuery OptimizationQuery EvaluationGoalPlan selection — find the lowest-cost execution strategyPlan execution — run the selected physical plan to generate rowsTimingCompile-time / pre-execution planning phaseRuntime data-retrieval phaseTechniquesEquivalence rules, heuristic pushdown, cost estimationLinear/B-tree scan algorithms, hash/sort-merge joins
+- **Query Optimization:** Selecting the most efficient physical execution plan (lowest disk I/O and CPU cost) among equivalent relational algebra trees.
+  - *Example:* Rewriting $\sigma_{\text{dept='CS'}}(E \bowtie D)$ into $(\sigma_{\text{dept='CS'}}(E)) \bowtie D$ reduces intermediate join size dramatically.
+- **Optimization vs. Evaluation:** **Optimization** *plans* the cheapest strategy before execution; **Evaluation** *executes* the chosen physical operators (hash-join, index scan) on disk blocks.
 
 </div>
 
@@ -67,8 +67,7 @@ What is meant by the term "Query Optimisation" ? Explain with the help of an exa
 
 **💡 Concept in Simple Words:**
 
-- **Measures of Query Cost:** Estimated predominantly by disk access I/O (number of block transfers $t_T$ plus number of random disk seeks $t_S$), along with CPU and network cost in distributed systems.Key Equality Selection ($\sigma_{K=v}(R)$) on Unsorted Data: Requires Linear Search; average cost is $\frac{N_b}{2}$ block transfers (stops once the unique matching record is found), and worst-case is $N_b$ block transfers, where $N_b$ is the total number of blocks in the relation.
-- **Non-Key Selection on Unsorted Data:** Always scans all $N_b$ blocks since multiple matching rows may reside anywhere.
+Scanning an unsorted file of $N_b$ blocks takes $N_b$ blocks in the worst case and $N_b / 2$ blocks on average (until the matching record is found).
 
 **📝 Example PQP Question (Jun 2023 Q4(b)):**
 
@@ -78,8 +77,10 @@ What is a measure of query cost? How can you compute the cost of the SELECTION o
 
 **✅ Answer:**
 
-- **Measures of Query Cost:** Estimated predominantly by disk access I/O (number of block transfers $t_T$ plus number of random disk seeks $t_S$), along with CPU and network cost in distributed systems.Key Equality Selection ($\sigma_{K=v}(R)$) on Unsorted Data: Requires Linear Search; average cost is $\frac{N_b}{2}$ block transfers (stops once the unique matching record is found), and worst-case is $N_b$ block transfers, where $N_b$ is the total number of blocks in the relation.
-- **Non-Key Selection on Unsorted Data:** Always scans all $N_b$ blocks since multiple matching rows may reside anywhere.
+- **Measure of Query Cost:** Total elapsed time dominated by **disk I/O**—specifically the number of **disk block transfers** ($b$) and **disk seeks** ($S$).
+- **Linear Search Selection Cost on Unsorted Data (with $N_b$ blocks):**
+  - *Equality on a key attribute:* Stops as soon as the single match is found $\implies$ **Average cost = $N_b / 2$** block transfers; **Worst case = $N_b$**.
+  - *Non-key attribute (multiple matches possible):* Must scan all blocks $\implies$ **Cost = $N_b$** block transfers.
 
 </div>
 
@@ -93,9 +94,7 @@ What is a measure of query cost? How can you compute the cost of the SELECTION o
 
 **💡 Concept in Simple Words:**
 
-- **Partitioning (Build) Phase:** Evaluates equi-joins / natural joins ($r \bowtie s$) by hashing both relations $r$ and $s$ on the join attribute via $h$ into matching disk partitions $r_0 \dots r_k$ and $s_0 \dots s_k$ (chosen so the smaller relation's partitions fit in main memory).
-- **Probing (Join) Phase:** Loads each partition of the smaller relation into an in-memory hash table and probes it with tuples from the corresponding partition of the larger relation.
-- **Simple Hash-Join Cost Formula (IGNOU Block 3 Unit 12):** Assuming no recursive partitioning is needed, partitioning reads and writes both relations ($2(b_r + b_s)$) and probing reads each partition once ($(b_r + b_s)$), giving $\text{Total Cost} = 3 \times (b_r + b_s)$ block transfers (e.g., if $b_s = 200$ and $b_r = 500$, total cost $= 3 \times 700 = 2100$ block transfers).
+A **Simple Hash-Join** (with no recursive partitioning) partitions both relations and probes them, costing $3(b_r + b_s)$ block transfers—far cheaper than nested loops.
 
 **📝 Example PQP Question (Jun 2024 Q4(c)):**
 
@@ -105,9 +104,11 @@ What is Hash-Join? Explain the cost calculation for simple Hash-Join. (7 marks)
 
 **✅ Answer:**
 
-- **Partitioning (Build) Phase:** Evaluates equi-joins / natural joins ($r \bowtie s$) by hashing both relations $r$ and $s$ on the join attribute via $h$ into matching disk partitions $r_0 \dots r_k$ and $s_0 \dots s_k$ (chosen so the smaller relation's partitions fit in main memory).
-- **Probing (Join) Phase:** Loads each partition of the smaller relation into an in-memory hash table and probes it with tuples from the corresponding partition of the larger relation.
-- **Simple Hash-Join Cost Formula (IGNOU Block 3 Unit 12):** Assuming no recursive partitioning is needed, partitioning reads and writes both relations ($2(b_r + b_s)$) and probing reads each partition once ($(b_r + b_s)$), giving $\text{Total Cost} = 3 \times (b_r + b_s)$ block transfers (e.g., if $b_s = 200$ and $b_r = 500$, total cost $= 3 \times 700 = 2100$ block transfers).
+- **Hash-Join:** A join algorithm for equi-joins ($R \bowtie_{R.A=S.B} S$) that uses a hash function $h$ to partition both relations into matching buckets, so only tuples in the same bucket need comparison.
+- **Simple Hash-Join Cost (no recursive partitioning):**
+  1. Read $R$ and $S$ and write their partitions to disk: $2(b_r + b_s)$ block transfers.
+  2. Read each partition pair back to probe/join in memory: $(b_r + b_s)$ block transfers.
+  - **Total Cost $\approx 3(b_r + b_s)$** block transfers (where $b_r, b_s$ are block counts of $R, S$).
 
 </div>
 
@@ -121,9 +122,7 @@ What is Hash-Join? Explain the cost calculation for simple Hash-Join. (7 marks)
 
 **💡 Concept in Simple Words:**
 
-Natural Join ($r \bowtie s$): Equi-join over all identically named attributes between $r$ and $s$, automatically projecting out duplicate join columns.
-- **Implementation Algorithm — Nested-Loop Join:** Outer loop scans every tuple $t_r \in r$; inner loop scans every tuple $t_s \in s$ and outputs $(t_r, t_s)$ whenever $t_r[\text{attr}] = t_s[\text{attr}]$.
-- **Cost:** Worst-case (minimal memory) $= n_r \cdot b_s + b_r$ block transfers; Block Nested-Loop Join reduces this to $b_r \cdot b_s + b_r$ (putting the smaller relation in the outer loop).
+Query cost is dominated by **disk I/O** (number of block transfers and seeks), so optimizers push filters ($\sigma$) and projections ($\pi$) down before expensive joins ($\bowtie$).
 
 **📝 Example PQP Question (Dec 2022 Q4(c)):**
 
@@ -133,9 +132,11 @@ What is a natural join operation? Explain any one algorithm that can be used to 
 
 **✅ Answer:**
 
-Natural Join ($r \bowtie s$): Equi-join over all identically named attributes between $r$ and $s$, automatically projecting out duplicate join columns.
-- **Implementation Algorithm — Nested-Loop Join:** Outer loop scans every tuple $t_r \in r$; inner loop scans every tuple $t_s \in s$ and outputs $(t_r, t_s)$ whenever $t_r[\text{attr}] = t_s[\text{attr}]$.
-- **Cost:** Worst-case (minimal memory) $= n_r \cdot b_s + b_r$ block transfers; Block Nested-Loop Join reduces this to $b_r \cdot b_s + b_r$ (putting the smaller relation in the outer loop).
+- **Natural Join ($R \bowtie S$):** Combines tuples from $R$ and $S$ that have equal values on all common attributes, eliminating duplicate join columns.
+- **Sort-Merge Join Algorithm:**
+  1. Sort $R$ and $S$ externally on the join attribute(s) (if not already sorted).
+  2. Scan both sorted relations concurrently with two pointers, outputting matching pairs in a single merge pass.
+  - *Cost:* $b_r + b_s$ transfers (if already sorted), far faster than $b_r \times b_s$ nested-loop join.
 
 </div>
 
@@ -149,8 +150,7 @@ Natural Join ($r \bowtie s$): Equi-join over all identically named attributes be
 
 **💡 Concept in Simple Words:**
 
-- **Highest-Cost Operator:** JOIN ($\bowtie$) (and its unconditioned base Cartesian Product ($\times$)).
-- **Why:** Unlike unary SELECT or PROJECT ($O(b_r)$ linear scan), a join compares combinations of tuples across two relations—producing worst-case $O(b_r \cdot b_s)$ disk I/Os in nested loops and potentially generating up to $|r| \times |s|$ intermediate tuples. Consequently, query optimizers prioritize pushing selections/projections below joins to shrink join inputs first.
+Among relational operators, **Join ($\bowtie$) and Cartesian Product ($\times$)** are the most expensive because they combine two relations (up to $b_r \times b_s$ I/Os in naive nested loops).
 
 **📝 Example PQP Question (Dec 2024 Q4(c)):**
 
@@ -160,8 +160,8 @@ Which of the relational operators has maximum query execution cost? Explain with
 
 **✅ Answer:**
 
-- **Highest-Cost Operator:** JOIN ($\bowtie$) (and its unconditioned base Cartesian Product ($\times$)).
-- **Why:** Unlike unary SELECT or PROJECT ($O(b_r)$ linear scan), a join compares combinations of tuples across two relations—producing worst-case $O(b_r \cdot b_s)$ disk I/Os in nested loops and potentially generating up to $|r| \times |s|$ intermediate tuples. Consequently, query optimizers prioritize pushing selections/projections below joins to shrink join inputs first.
+- **Highest-Cost Operators:** **Cartesian Product ($R \times S$)** and **Join ($R \bowtie S$)** have the maximum query execution cost because they combine every tuple of $R$ with tuples of $S$.
+- **Example:** Using a naive block nested-loop join on two unsorted tables with $b_r = 1{,}000$ and $b_s = 500$ blocks requires up to $b_r + b_r \times b_s = 501{,}000$ block transfers (whereas selection $\sigma$ on the same table takes at most $1{,}000$).
 
 </div>
 

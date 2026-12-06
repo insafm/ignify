@@ -13,23 +13,7 @@
 
 **💡 Concept in Simple Words:**
 
-- **Filter & Sort (WHERE, ORDER BY):** Filter rows (WHERE duration > 1, WHERE pincode = '110001') and sort output (ORDER BY name ASC or ORDER BY fee ASC).
-- **Aggregation & Grouping (COUNT, SUM, AVG, MAX):** Use SELECT COUNT(*) FROM Course; for totals or SELECT memberID, COUNT(book_id) FROM Issue GROUP BY memberID; for per-group counts.
-- **Multi-Table Joins (JOIN ... ON):** Connect foreign keys across schemas (Member JOIN Issue ON Member.memberID = Issue.memberID JOIN Library ON Issue.book_id = Library.book_id).
-- **Model Solutions for Jun 2025 Q1(b) (Member, Library, Issue):**SQL-- (i) Phone number of member(s) named 'Rakesh Jain'
-SELECT phone FROM Member WHERE name = 'Rakesh Jain';
-
--- (ii) Title of all books issued to member 'M001'
-SELECT L.Title FROM Library L
-JOIN Issue I ON L.book_id = I.book_id
-WHERE I.memberID = 'M001';
-
--- (iii) Count of books issued to each member
-SELECT memberID, COUNT(book_id) AS total_books
-FROM Issue GROUP BY memberID;
-
--- (iv) List all books in alphabetical order of book title
-SELECT * FROM Library ORDER BY Title ASC;
+Multi-table SQL queries combine `JOIN` (to link tables), `WHERE` (to filter rows), `GROUP BY` + aggregates (`COUNT`, `SUM`, `AVG`, `MAX`) to summarize groups, and `ORDER BY` to sort results.
 
 **📝 Example PQP Question (Jun 2025 Q1(b)):**
 
@@ -43,23 +27,28 @@ Consider the following relations, where key attributes are underlined : (8 marks
 
 **✅ Answer:**
 
-- **Filter & Sort (WHERE, ORDER BY):** Filter rows (WHERE duration > 1, WHERE pincode = '110001') and sort output (ORDER BY name ASC or ORDER BY fee ASC).
-- **Aggregation & Grouping (COUNT, SUM, AVG, MAX):** Use SELECT COUNT(*) FROM Course; for totals or SELECT memberID, COUNT(book_id) FROM Issue GROUP BY memberID; for per-group counts.
-- **Multi-Table Joins (JOIN ... ON):** Connect foreign keys across schemas (Member JOIN Issue ON Member.memberID = Issue.memberID JOIN Library ON Issue.book_id = Library.book_id).
-- **Model Solutions for Jun 2025 Q1(b) (Member, Library, Issue):**SQL-- (i) Phone number of member(s) named 'Rakesh Jain'
-SELECT phone FROM Member WHERE name = 'Rakesh Jain';
+```sql
+-- (i) Find the phone number of member(s) whose name is 'Rakesh Jain'
+SELECT phone
+FROM Member
+WHERE name = 'Rakesh Jain';
 
--- (ii) Title of all books issued to member 'M001'
-SELECT L.Title FROM Library L
+-- (ii) Find the title of all the books issued to a member whose ID is 'M001'
+SELECT L.Title
+FROM Library L
 JOIN Issue I ON L.book_id = I.book_id
 WHERE I.memberID = 'M001';
 
--- (iii) Count of books issued to each member
-SELECT memberID, COUNT(book_id) AS total_books
-FROM Issue GROUP BY memberID;
+-- (iii) Count the number of books issued to each member
+SELECT memberID, COUNT(book_id) AS books_issued
+FROM Issue
+GROUP BY memberID;
 
--- (iv) List all books in alphabetical order of book title
-SELECT * FROM Library ORDER BY Title ASC;
+-- (iv) List all the books in the alphabetical order of book title
+SELECT *
+FROM Library
+ORDER BY Title ASC;
+```
 
 </div>
 
@@ -73,15 +62,7 @@ SELECT * FROM Library ORDER BY Title ASC;
 
 **💡 Concept in Simple Words:**
 
-- **SQL & DDL Purpose:** Structured Query Language (SQL) is the standard declarative language for relational databases. Data Definition Language (DDL) defines, modifies, and removes database schemas and integrity constraints (CREATE, ALTER, DROP, TRUNCATE).
-- **CREATE TABLE Example:** Defines columns, data types, and PRIMARY KEY / FOREIGN KEY / CHECK constraints:SQLCREATE TABLE Student (
-    enrol_no   VARCHAR(12) PRIMARY KEY,
-    name       VARCHAR(50) NOT NULL,
-    p_code     VARCHAR(10),
-    age        INT CHECK (age >= 17),
-    FOREIGN KEY (p_code) REFERENCES Programme(p_code)
-);
-Other DDL Commands (Dec 2023 Q4(c)): ALTER TABLE Student ADD email VARCHAR(60); modifies table structure, and DROP TABLE Student; permanently removes the table structure and data.
+SQL DDL (`CREATE TABLE`, `ALTER`, `DROP`) defines the skeleton of your tables, enforcing `PRIMARY KEY` uniqueness and `FOREIGN KEY` parent-child links.
 
 **📝 Example PQP Question (Jun 2025 Q3(c)):**
 
@@ -91,15 +72,17 @@ What is SQL? List the important features of SQL. Explain the CREATE TABLE comman
 
 **✅ Answer:**
 
-- **SQL & DDL Purpose:** Structured Query Language (SQL) is the standard declarative language for relational databases. Data Definition Language (DDL) defines, modifies, and removes database schemas and integrity constraints (CREATE, ALTER, DROP, TRUNCATE).
-- **CREATE TABLE Example:** Defines columns, data types, and PRIMARY KEY / FOREIGN KEY / CHECK constraints:SQLCREATE TABLE Student (
-    enrol_no   VARCHAR(12) PRIMARY KEY,
-    name       VARCHAR(50) NOT NULL,
-    p_code     VARCHAR(10),
-    age        INT CHECK (age >= 17),
-    FOREIGN KEY (p_code) REFERENCES Programme(p_code)
+- **SQL:** Structured Query Language—the standard declarative language for defining, querying, and controlling relational databases.
+- **Important Features:** Non-procedural (specify *what*, not *how*), unified DDL/DML/DCL, rich joins & aggregates, view support, and portability across RDBMS engines.
+- **`CREATE TABLE` Example:**
+```sql
+CREATE TABLE Student (
+    roll_no INT PRIMARY KEY,
+    name    VARCHAR(50) NOT NULL,
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
 );
-Other DDL Commands (Dec 2023 Q4(c)): ALTER TABLE Student ADD email VARCHAR(60); modifies table structure, and DROP TABLE Student; permanently removes the table structure and data.
+```
 
 </div>
 
@@ -113,9 +96,7 @@ Other DDL Commands (Dec 2023 Q4(c)): ALTER TABLE Student ADD email VARCHAR(60); 
 
 **💡 Concept in Simple Words:**
 
-- **Views vs. Tables:** A table stores persistent physical rows on disk; a view (CREATE VIEW v AS SELECT ...) is a virtual table defined by a stored SQL query that dynamically fetches data from base tables without duplicating storage.
-- **DML on Views Containing GROUP BY:** No. You cannot perform INSERT, UPDATE, or DELETE on a view containing GROUP BY (or aggregates/DISTINCT/HAVING) because each view row summarizes multiple underlying base-table rows, making reverse mapping to individual base rows ambiguous.
-- **Advantages of Views:** (1) Security/Access Control (expose selected columns/rows while hiding sensitive columns like salary), (2) Logical Data Independence (shield applications from base-table splits), and (3) Query Simplification (encapsulate complex multi-table joins).
+A **Table** physically stores rows on disk, while a **View** is a saved virtual `SELECT` query that acts like a window—great for security and simplicity, though views with `GROUP BY` or `DISTINCT` cannot be updated directly.
 
 **📝 Example PQP Question (Jun 2026 Q3(a)):**
 
@@ -125,9 +106,10 @@ What are views in DBMS ? How do views differ from tables in DBMS? Can we perform
 
 **✅ Answer:**
 
-- **Views vs. Tables:** A table stores persistent physical rows on disk; a view (CREATE VIEW v AS SELECT ...) is a virtual table defined by a stored SQL query that dynamically fetches data from base tables without duplicating storage.
-- **DML on Views Containing GROUP BY:** No. You cannot perform INSERT, UPDATE, or DELETE on a view containing GROUP BY (or aggregates/DISTINCT/HAVING) because each view row summarizes multiple underlying base-table rows, making reverse mapping to individual base rows ambiguous.
-- **Advantages of Views:** (1) Security/Access Control (expose selected columns/rows while hiding sensitive columns like salary), (2) Logical Data Independence (shield applications from base-table splits), and (3) Query Simplification (encapsulate complex multi-table joins).
+1. **Views:** A **View** is a virtual table whose contents are dynamically derived from a stored `SELECT` query (`CREATE VIEW v_name AS SELECT ...`).
+2. **Views vs. Tables:** Tables physically store rows on disk; Views store only the query definition (no separate data copy).
+3. **Modifying a View with `GROUP BY`:** **No**—`INSERT`, `UPDATE`, and `DELETE` are **not allowed** on views containing `GROUP BY` (or `DISTINCT`, `HAVING`, aggregates), because each aggregated summary row corresponds to multiple base rows, making reverse mapping ambiguous.
+4. **Advantages:** Row/column-level security, logical data independence, and simplification of complex joins.
 
 </div>
 
@@ -141,17 +123,7 @@ What are views in DBMS ? How do views differ from tables in DBMS? Can we perform
 
 **💡 Concept in Simple Words:**
 
-- **DML Purpose:** Manages and manipulates records inside existing database tables (INSERT, SELECT, UPDATE, DELETE):SQL-- 1. INSERT: Add new tuple(s)
-INSERT INTO Student VALUES ('S01', 'Asha', 'MCA');
-
--- 2. SELECT: Retrieve matching tuples
-SELECT name FROM Student WHERE p_code = 'MCA';
-
--- 3. UPDATE: Modify existing attribute values
-UPDATE Account SET balance = balance + 500 WHERE acc_no = 101;
-
--- 4. DELETE: Remove specified tuples
-DELETE FROM Student WHERE enrol_no = 'S01';
+SQL DML (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) lets you read and modify table data, with `WHERE` targeting specific rows and `JOIN` combining related tables.
 
 **📝 Example PQP Question (Jun 2024 Q2(b)):**
 
@@ -161,17 +133,20 @@ Explain any FOUR (4) commands of DML with suitable example for each command. (8 
 
 **✅ Answer:**
 
-- **DML Purpose:** Manages and manipulates records inside existing database tables (INSERT, SELECT, UPDATE, DELETE):SQL-- 1. INSERT: Add new tuple(s)
-INSERT INTO Student VALUES ('S01', 'Asha', 'MCA');
+```sql
+-- 1. INSERT: Add a new row
+INSERT INTO Student (roll_no, name, branch)
+VALUES (101, 'Asha', 'BCA');
 
--- 2. SELECT: Retrieve matching tuples
-SELECT name FROM Student WHERE p_code = 'MCA';
+-- 2. SELECT: Retrieve filtered rows
+SELECT roll_no, name FROM Student WHERE branch = 'BCA';
 
--- 3. UPDATE: Modify existing attribute values
-UPDATE Account SET balance = balance + 500 WHERE acc_no = 101;
+-- 3. UPDATE: Modify existing rows
+UPDATE Student SET branch = 'MCA' WHERE roll_no = 101;
 
--- 4. DELETE: Remove specified tuples
-DELETE FROM Student WHERE enrol_no = 'S01';
+-- 4. DELETE: Remove specific rows
+DELETE FROM Student WHERE roll_no = 101;
+```
 
 </div>
 
@@ -185,9 +160,7 @@ DELETE FROM Student WHERE enrol_no = 'S01';
 
 **💡 Concept in Simple Words:**
 
-- **Definition:** A query embedded inside the WHERE, FROM, or HAVING clause of another SQL query (outer query).
-- **Types:** Non-correlated subquery (inner query runs once independently, e.g., with IN, =, ANY, ALL) and Correlated subquery (inner query references outer table columns and executes once per outer row, e.g., with EXISTS).SQLSELECT account_number FROM Account
-WHERE balance = (SELECT MAX(balance) FROM Account);
+A **Nested Query** puts one `SELECT` inside another (e.g., using `IN`, `EXISTS`, or `> ALL`) so the inner query's result feeds the outer query's filter.
 
 **📝 Example PQP Question (Jun 2025 Q5(f)):**
 
@@ -197,9 +170,14 @@ Write short notes on any four of the following: (f) Nested queries in SQL (5 mar
 
 **✅ Answer:**
 
-- **Definition:** A query embedded inside the WHERE, FROM, or HAVING clause of another SQL query (outer query).
-- **Types:** Non-correlated subquery (inner query runs once independently, e.g., with IN, =, ANY, ALL) and Correlated subquery (inner query references outer table columns and executes once per outer row, e.g., with EXISTS).SQLSELECT account_number FROM Account
-WHERE balance = (SELECT MAX(balance) FROM Account);
+- **Definition:** A **Nested Query (Subquery)** is a `SELECT` statement embedded inside the `WHERE`, `FROM`, or `HAVING` clause of an outer SQL query.
+- **Common Operators:** `IN`, `NOT IN`, `EXISTS`, `ANY`, `ALL`, and scalar comparisons (`=`, `>`).
+- **Example (Find employees earning above the company average):**
+```sql
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > (SELECT AVG(salary) FROM Employee);
+```
 
 </div>
 
@@ -213,7 +191,7 @@ WHERE balance = (SELECT MAX(balance) FROM Account);
 
 **💡 Concept in Simple Words:**
 
-DimensionStored ProcedureTriggerInvocationExplicitly invoked by user/application (CALL proc_name())Implicitly/automatically fired by DBMS on INSERT, UPDATE, or DELETE eventsParameters & ReturnAccepts IN, OUT, INOUT parameters; can return result setsTakes no parameters and returns no valuesTransaction ControlCan execute COMMIT and ROLLBACK inside bodyTypically cannot issue COMMIT/ROLLBACK directlyPrimary UseReusable business logic, batch processing, securityAuditing changes, enforcing complex integrity rules automatically
+A **Stored Procedure** is a reusable SQL function you call explicitly (`CALL`), whereas a **Trigger** is an automatic event listener that fires on its own whenever an `INSERT`, `UPDATE`, or `DELETE` happens.
 
 **📝 Example PQP Question (Jun 2026 Q3(b)(i)):**
 
@@ -223,7 +201,12 @@ Differentiate between : (i) Stored Procedures and Triggers. (4 marks)
 
 **✅ Answer:**
 
-DimensionStored ProcedureTriggerInvocationExplicitly invoked by user/application (CALL proc_name())Implicitly/automatically fired by DBMS on INSERT, UPDATE, or DELETE eventsParameters & ReturnAccepts IN, OUT, INOUT parameters; can return result setsTakes no parameters and returns no valuesTransaction ControlCan execute COMMIT and ROLLBACK inside bodyTypically cannot issue COMMIT/ROLLBACK directlyPrimary UseReusable business logic, batch processing, securityAuditing changes, enforcing complex integrity rules automatically
+| Feature | Stored Procedure | Trigger |
+| :--- | :--- | :--- |
+| **Invocation** | Called **explicitly** by user/app (`CALL proc_name()`). | Fires **automatically** on `INSERT`, `UPDATE`, or `DELETE` events. |
+| **Parameters** | Accepts `IN`, `OUT`, `INOUT` parameters. | Takes **no** direct parameters (uses `OLD` / `NEW` row aliases). |
+| **Transaction Control** | May contain `COMMIT`/`ROLLBACK`. | Cannot issue `COMMIT`/`ROLLBACK` directly in most RDBMSs. |
+| **Primary Use** | Reusable business logic & batch jobs. | Auditing, enforcing complex integrity rules, cascading checks. |
 
 </div>
 
