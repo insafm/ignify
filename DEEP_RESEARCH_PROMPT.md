@@ -6,7 +6,7 @@
 ---
 
 ```markdown
-I have uploaded multiple previous-year IGNOU **MCS-207 Database Management Systems** Term-End Examination (TEE) question papers.
+I have uploaded multiple previous-year IGNOU **MCS-208 : DATA STRUCTURES AND ALGORITHMS** Term-End Examination (TEE) question papers.
 
 Your task is to perform a deep, exhaustive exam analysis focused on maximizing marks for the upcoming exam, and output the complete report in clean **Markdown** so it can be used directly to generate the subject's learning portal (`README.md`, `analysis.md`, `comparisons.md`, `predictions.md`, `questions.md`, and `topics/*.md`).
 

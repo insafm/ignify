@@ -6,7 +6,7 @@
   * [📊 BCS-040: Statistical Techniques](/bca_new/bcs040/README.md)
   * [🗄️ MCS-207: Database Management Systems](/bca_new/mcs207/README.md)
   * [📘 BCS-131: Programming in C++](/bca_new/bcs131/README.md)
-  * [🗄️ MCS-207: Database Management Systems](/bca_new/mcs207/README.md)
+  * [🌲 MCS-208: Data Structures & Algorithms](/bca_new/mcs208/README.md)
 
 * **Community & Resources**
   * [🐙 GitHub Repository](https://github.com/insafm/ignify ':class=section-link')

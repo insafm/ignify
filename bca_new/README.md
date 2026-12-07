@@ -74,7 +74,7 @@ Based on empirical credit weighting from the official curriculum guide, individu
 | Course Code | Course Title | Credits | School | Status |
 | :---: | :--- | :---: | :---: | :---: |
 | **BCS-131** | **Programming in C++** | **4** | **SOCIS** | 🟢 **Complete** (30 PDFs / 215 Qs) → [Open Module](/bca_new/bcs131/README.md) |
-| **MCS-208** | Data Structures and Algorithms | 4 | SOCIS | 🟡 *In Pipeline* |
+| **MCS-208** | **Data Structures and Algorithms** | **4** | **SOCIS** | 🟢 **Complete** (10 PDFs / 74 Qs) → [Open Module](/bca_new/mcs208/README.md) |
 | **MCSL-209** | Data Structures and Algorithms Lab | 2 | SOCIS | ⚪ *Planned* |
 | **MCS-207** | **Database Management Systems** | **4** | **SOCIS** | 🟢 **Complete** (10 PDFs / 99 Qs) → [Open Module](/bca_new/mcs207/README.md) |
 | **BCSL-135** | DBMS and C++ Lab | 2 | SOCIS | ⚪ *Planned* |
