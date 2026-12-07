@@ -39,6 +39,9 @@ What are the characteristics of an AVL tree? How do rotations help in balancing 
 
 🟠 **High Priority** • **2x (10 marks)** • *Theory / Coding / Short Answer*
 
+**💡 Concept in Simple Words:**
+Insert the new key just like a normal BST, then walk back up to the root checking each node's balance factor (`height(left) - height(right)`). If any node tilts to `+2` or `-2`, apply the matching rotation (`LL`, `RR`, `LR`, or `RL`) to restore balance.
+
 **📝 Example PQP Question (Jun 2026 Q4(a)(i)):**
 
 What is AVL tree? Write algorithms for: (i) Insertion of a node into an AVL tree (5 marks)
@@ -47,13 +50,35 @@ What is AVL tree? Write algorithms for: (i) Insertion of a node into an AVL tree
 
 **✅ Answer:**
 
-1. **Step 1:** Perform standard recursive BST insertion (`key < node->key` go left; `key > node->key` go right).
-2. **Step 2:** Backtrack up the insertion path, updating node heights and computing balance factors (`height(left) - height(right)`).
-3. **Step 3:** If `|bf| > 1`, restore balance with the matching rotation:
-   - **LL:** `bf > 1 && key < left->key` $\rightarrow$ Right Rotate
-   - **RR:** `bf < -1 && key > right->key` $\rightarrow$ Left Rotate
-   - **LR:** `bf > 1 && key > left->key` $\rightarrow$ Left Rotate(`left`) then Right Rotate(`node`)
-   - **RL:** `bf < -1 && key < right->key` $\rightarrow$ Right Rotate(`right`) then Left Rotate(`node`)
+1. **AVL Tree:** A self-balancing Binary Search Tree where every node maintains a **balance factor** $BF = \text{height}(\text{left}) - \text{height}(\text{right}) \in \{-1, 0, +1\}$.
+2. **Insertion Algorithm:**
+```c
+struct Node* insertAVL(struct Node* node, int key) {
+    // 1. Standard BST insertion
+    if (node == NULL) return newNode(key);
+    if (key < node->key)      node->left  = insertAVL(node->left, key);
+    else if (key > node->key) node->right = insertAVL(node->right, key);
+    else return node; // Duplicate keys not allowed
+
+    // 2. Update height and compute balance factor
+    node->height = 1 + max(height(node->left), height(node->right));
+    int bf = height(node->left) - height(node->right);
+
+    // 3. Rebalance using LL, RR, LR, or RL rotation
+    if (bf > 1 && key < node->left->key)  return rightRotate(node);       // LL
+    if (bf < -1 && key > node->right->key) return leftRotate(node);       // RR
+    if (bf > 1 && key > node->left->key) {                                // LR
+        node->left = leftRotate(node->left);
+        return rightRotate(node);
+    }
+    if (bf < -1 && key < node->right->key) {                              // RL
+        node->right = rightRotate(node->right);
+        return leftRotate(node);
+    }
+    return node;
+}
+```
+3. **Complexity:** $O(\log n)$ time for search, insertion, and rebalancing.
 
 </div>
 
@@ -183,6 +208,9 @@ What is Red-Black tree ? Write its properties. (5 marks)
 
 🟡 **Medium Priority** • **1x (5 marks)** • *Coding / Short Answer*
 
+**💡 Concept in Simple Words:**
+Delete the node using standard BST deletion, then walk back up to the root updating heights and fixing any `|bf| == 2` imbalance using LL, LR, RR, or RL rotations.
+
 **📝 Example PQP Question (Jun 2026 Q4(a)(ii)):**
 
 What is AVL tree? Write algorithms for: (ii) Deletion of a node from an AVL-tree (5 marks)
@@ -191,9 +219,18 @@ What is AVL tree? Write algorithms for: (ii) Deletion of a node from an AVL-tree
 
 **✅ Answer:**
 
-1. **Step 1:** Delete the node as in a standard BST (0 children: remove; 1 child: promote child; 2 children: swap with inorder successor/predecessor and delete that node).
-2. **Step 2:** Walk back up toward the root, updating node heights along the ancestor path.
-3. **Step 3:** At every ancestor where `|bf| == 2`, perform LL, LR, RR, or RL rotations based on the taller child's balance factor (`>= 0` vs. `< 0`).
+1. **Algorithm Steps:**
+   - **Step 1 (Standard BST Deletion):**
+     - *0 children (Leaf):* Free the node and return `NULL`.
+     - *1 child:* Replace the node with its non-NULL child and free it.
+     - *2 children:* Find the **inorder successor** (smallest node in the right subtree), copy its key into the current node, and recursively delete the inorder successor.
+   - **Step 2 (Update Height & Balance Factor):** On the return path up to the root, update `height = 1 + max(h(left), h(right))` and compute `bf = h(left) - h(right)`.
+   - **Step 3 (Rebalance if `|bf| > 1`):**
+     - **LL:** `bf > 1 && getBF(root->left) >= 0` $\rightarrow$ `rightRotate(root)`
+     - **LR:** `bf > 1 && getBF(root->left) < 0` $\rightarrow$ `leftRotate(root->left)` then `rightRotate(root)`
+     - **RR:** `bf < -1 && getBF(root->right) <= 0` $\rightarrow$ `leftRotate(root)`
+     - **RL:** `bf < -1 && getBF(root->right) > 0` $\rightarrow$ `rightRotate(root->right)` then `leftRotate(root)`
+2. **Complexity:** $O(\log n)$ time (at most $O(\log n)$ rotations up the ancestor path).
 
 </div>
 

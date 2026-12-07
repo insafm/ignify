@@ -67,7 +67,11 @@ What is a circular queue ? How does it differ from a queue? Show insert and dele
 | **Full Condition** | `rear == MAX - 1` | `(rear + 1) % MAX == front` |
 | **Pointer Update** | `rear++`, `front++` | `rear = (rear + 1) % MAX`, `front = (front + 1) % MAX` |
 
-3. **Example Trace (4-slot circular array):** Insert `10, 20, 30` (`front=0, rear=2`), delete `10` (`front=1, rear=2`), then insert `40` at index `0` (`rear = (2 + 1) % 4`? For `MAX=4`, `(2+1)%4=3`, and next insert wraps to `0` since `(3+1)%4=0 != front`).
+3. **Example Trace (`MAX = 4`, initially `front = -1, rear = -1`):**
+   - `enqueue(10)` $\rightarrow$ `front = 0, rear = 0`, `cq = [10, -, -, -]`
+   - `enqueue(20), enqueue(30), enqueue(40)` $\rightarrow$ `front = 0, rear = 3`, `cq = [10, 20, 30, 40]` (Queue Full: `(3+1)%4 == 0`)
+   - `dequeue()` $\rightarrow$ removes `10`, `front = 1, rear = 3`, `cq = [-, 20, 30, 40]`
+   - `enqueue(50)` $\rightarrow$ `rear = (3 + 1) % 4 = 0`, `cq[0] = 50`, `cq = [50, 20, 30, 40]` (reuses slot `0`!).
 
 </div>
 
@@ -145,6 +149,9 @@ What is a Dequeue ? How does it differ from a Queue ? (10 marks)
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Theory / Coding / Long Answer*
 
+**💡 Concept in Simple Words:**
+Use a fixed array with `front = 0` and `rear = -1`. New items increment `rear`, and removed items increment `front`.
+
 **📝 Example PQP Question (Jun 2023 Q2(a)):**
 
 What is a queue? Write an algorithm for implementation of a queue. (10 marks)
@@ -153,8 +160,34 @@ What is a queue? Write an algorithm for implementation of a queue. (10 marks)
 
 **✅ Answer:**
 
-1. **Array Implementation:** Define `int element[MAX]`, `int front = 0`, `int rear = -1`.
-2. **Operations:** Provide `enqueue` (check `rear == MAX - 1` overflow), `dequeue` (check `front > rear` underflow), and `display` (loop `i = front` to `rear`).
+1. **Definition:** A Queue is a linear **FIFO (First-In-First-Out)** data structure where insertions (`enqueue`) occur at the `rear` end and deletions (`dequeue`) occur at the `front` end.
+2. **C-Style Array Implementation:**
+```c
+#define MAX 10
+int q[MAX], front = 0, rear = -1;
+
+void enqueue(int item) {
+    if (rear == MAX - 1) {
+        printf("Queue Overflow\n");
+        return;
+    }
+    q[++rear] = item;
+}
+
+int dequeue() {
+    if (front > rear) {
+        printf("Queue Underflow\n");
+        return -1;
+    }
+    return q[front++];
+}
+
+void display() {
+    if (front > rear) { printf("Queue is empty\n"); return; }
+    for (int i = front; i <= rear; i++) printf("%d ", q[i]);
+    printf("\n");
+}
+```
 
 </div>
 
@@ -166,6 +199,9 @@ What is a queue? Write an algorithm for implementation of a queue. (10 marks)
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Coding / Diagram / Long Answer*
 
+**💡 Concept in Simple Words:**
+Either split the array in half (`0..m/2-1` and `m/2..m-1`) or grow Queue 1 from the left end and Queue 2 from the right end toward the center so they share free space dynamically.
+
 **📝 Example PQP Question (Jun 2024 Q2(a)):**
 
 Explain the process of implementing two queues in an array. (10 marks)
@@ -174,8 +210,22 @@ Explain the process of implementing two queues in an array. (10 marks)
 
 **✅ Answer:**
 
-1. **Segmented Multi-Queue Approach (IGNOU Block-2):** Partition an `m`-element array into `Q1[0..m/2-1]` (`front[0]`, `rear[0]`) and `Q2[m/2..m-1]` (`front[1]`, `rear[1]`), checking segment boundary overflow.
-2. **Opposite-Ends Approach:** Grow `Q1` from index `0` rightward and `Q2` from index `m - 1` leftward toward the center to share remaining capacity dynamically.
+1. **Approach 1 — Segmented Multi-Queue (IGNOU Block-2):**
+   - Partition an `m`-element array `Q[0..m-1]` into two fixed halves: `Q1` uses `0..m/2-1` (`front1 = 0, rear1 = -1`) and `Q2` uses `m/2..m-1` (`front2 = m/2, rear2 = m/2 - 1`).
+   - Overflow occurs for `Q1` when `rear1 == m/2 - 1` and for `Q2` when `rear2 == m - 1`.
+2. **Approach 2 — Space-Optimal Opposite-Ends Growth:**
+   - Grow `Q1` from index `0` rightward (`rear1++`) and `Q2` from index `m - 1` leftward (`rear2--`).
+   - Overflow occurs only when `rear1 + 1 == rear2`, maximizing shared array space:
+```c
+void enqueue1(int Q[], int *rear1, int rear2, int x) {
+    if (*rear1 + 1 == rear2) { printf("Overflow\n"); return; }
+    Q[++(*rear1)] = x;
+}
+void enqueue2(int Q[], int rear1, int *rear2, int x) {
+    if (rear1 + 1 == *rear2) { printf("Overflow\n"); return; }
+    Q[--(*rear2)] = x;
+}
+```
 
 </div>
 

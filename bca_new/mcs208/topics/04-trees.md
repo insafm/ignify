@@ -123,6 +123,9 @@ struct NODE* createTree() {
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Theory / Coding / Long Answer*
 
+**💡 Concept in Simple Words:**
+Tree traversal means visiting every node in a fixed order: **Inorder** visits Left $\rightarrow$ Root $\rightarrow$ Right (sorted order on a BST), while **Preorder** visits Root $\rightarrow$ Left $\rightarrow$ Right (useful for copying a tree).
+
 **📝 Example PQP Question (Dec 2021 Q5(b)):**
 
 Explain any two types of traversals of binary trees. (10 marks)
@@ -131,7 +134,32 @@ Explain any two types of traversals of binary trees. (10 marks)
 
 **✅ Answer:**
 
-Present any two of **Preorder** (`Root -> Left -> Right`), **Inorder** (`Left -> Root -> Right`), and **Postorder** (`Left -> Right -> Root`) with recursive C steps, a 5-node example trace, and $O(n)$ time complexity.
+1. **Preorder Traversal (`Root -> Left -> Right`):**
+   - Visit the root node, recursively traverse the left subtree, then recursively traverse the right subtree.
+```c
+void preorder(struct NODE *curr) {
+    if (curr != NULL) {
+        printf("%d ", curr->value);
+        preorder(curr->left);
+        preorder(curr->right);
+    }
+}
+```
+2. **Inorder Traversal (`Left -> Root -> Right`):**
+   - Recursively traverse the left subtree, visit the root node, then recursively traverse the right subtree.
+```c
+void inorder(struct NODE *curr) {
+    if (curr != NULL) {
+        inorder(curr->left);
+        printf("%d ", curr->value);
+        inorder(curr->right);
+    }
+}
+```
+3. **Example Trace:** For a tree with root `10`, left child `5` (children `2, 7`), right child `15`:
+   - **Preorder:** `10 -> 5 -> 2 -> 7 -> 15`
+   - **Inorder:** `2 -> 5 -> 7 -> 10 -> 15`
+4. **Complexity:** Both run in $O(n)$ time and $O(h)$ recursion stack space.
 
 </div>
 
@@ -143,6 +171,9 @@ Present any two of **Preorder** (`Root -> Left -> Right`), **Inorder** (`Left ->
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Theory / Diagram / Long Answer*
 
+**💡 Concept in Simple Words:**
+Use the **Left-Child / Right-Sibling** rule: each node's `left` pointer points to its *first* child, and its `right` pointer points to its *next sibling* on the same level.
+
 **📝 Example PQP Question (Jun 2022 Q2(b)):**
 
 Explain the process of converting a Tree to a Binary Tree with an example. (10 marks)
@@ -151,9 +182,23 @@ Explain the process of converting a Tree to a Binary Tree with an example. (10 m
 
 **✅ Answer:**
 
-1. **Step 1:** Retain the general tree root as the binary tree root.
-2. **Step 2:** For every node, keep only its **leftmost child** as its `left` pointer and delete all other parent-to-child links.
-3. **Step 3:** Link each sibling horizontally from left to right via `right` pointers (`sibling1->right = sibling2`). Illustrate with a 3-level tree diagram.
+1. **Conversion Rules (Left-Child / Right-Sibling):**
+   - **Step 1:** Keep the general tree's root as the binary tree's root.
+   - **Step 2:** For every node, keep only its **leftmost child** as its `left` pointer and delete all other parent-to-child links.
+   - **Step 3:** Connect all siblings of each node horizontally from left to right using `right` pointers (`sibling1->right = sibling2`).
+2. **Example:**
+```text
+General Tree:              Converted Binary Tree:
+       A                            A
+    /  |  \                        /
+   B   C   D                      B
+  / \                            / \
+ E   F                          E   C
+                                 \   \
+                                  F   D
+```
+   - `A`'s leftmost child `B` becomes `A->left`; siblings `C` and `D` become `B->right = C` and `C->right = D`.
+   - `B`'s leftmost child `E` becomes `B->left`; sibling `F` becomes `E->right = F`.
 
 </div>
 
@@ -250,6 +295,9 @@ void preorderIterative(struct NODE *root) {
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Coding / Long Answer*
 
+**💡 Concept in Simple Words:**
+Postorder (`Left -> Right -> Root`) is the exact reverse of a modified Preorder (`Root -> Right -> Left`). Push `Root -> Right -> Left` into a second stack `S2`, then pop `S2` from top to bottom to get `Left -> Right -> Root`!
+
 **📝 Example PQP Question (Jun 2025 Q1(c)):**
 
 Write non-recursive algorithm for postorder traversal of a binary tree. Explain with the help of an example. (10 marks)
@@ -258,11 +306,27 @@ Write non-recursive algorithm for postorder traversal of a binary tree. Explain 
 
 **✅ Answer:**
 
-1. **Two-Stack Method:**
-   - Push `root` to `S1`.
-   - While `S1` is non-empty: pop `node` from `S1`, push it onto `S2`, and push `node->left` then `node->right` onto `S1`.
-   - Popping all elements from `S2` yields `Left -> Right -> Root`.
-2. **Single-Stack Alternative:** Track `curr` and `lastVisited`; descend left pushing nodes, peek top, move right if an unvisited right child exists, else pop/visit and update `lastVisited`.
+1. **C-Style Two-Stack Algorithm:**
+```c
+void postorderIterative(struct NODE *root) {
+    if (root == NULL) return;
+    pushS1(root);
+    while (!isEmptyS1()) {
+        struct NODE *curr = popS1();
+        pushS2(curr);
+        if (curr->left != NULL)  pushS1(curr->left);
+        if (curr->right != NULL) pushS1(curr->right);
+    }
+    while (!isEmptyS2()) {
+        printf("%d ", popS2()->value);
+    }
+}
+```
+2. **Example Trace:** For tree root `1`, left `2`, right `3`:
+   - Push `1` to `S1`. Pop `1` $\rightarrow$ `S2 = [1]`, push `2, 3` to `S1`.
+   - Pop `3` $\rightarrow$ `S2 = [1, 3]`. Pop `2` $\rightarrow$ `S2 = [1, 3, 2]`.
+   - Pop `S2` from top: `2 -> 3 -> 1` (`Left -> Right -> Root`).
+3. **Complexity:** $O(n)$ time and $O(n)$ stack space.
 
 </div>
 
@@ -276,15 +340,28 @@ Write non-recursive algorithm for postorder traversal of a binary tree. Explain 
 
 **📝 Example PQP Question (Dec 2025 Q1(c)):**
 
-Write preorder and postorder traversals of the following tree: (10 marks)  
-*(Diagram tokens present in text layer: `+`, `5`, `*`, `8`, `2`, `3`, `2`; graphical connecting lines are omitted in plain-text extraction.)*
+Write preorder and postorder traversals of the following tree: (10 marks)
+
+```text
+        *
+       / \
+      +   /
+     / \ / \
+    -  5 8  2
+   / \
+  3   2
+```
 
 <div class="q-example-answer">
 
 **✅ Answer:**
 
-1. **Traversal Rules:** Preorder (`Root -> Left -> Right`) gives the **Prefix** expression; Postorder (`Left -> Right -> Root`) gives the **Postfix** expression.
-2. **Exam Caveat:** Connecting branch lines in the Dec 2025 `Q1(c)` diagram are omitted in plain-text extraction. Layout inspection shows `+` as root, `*` (children `5`, `8`) as left child, and `/` (children `2`, `3`, with another `2` attached under `3`) as right child—verify exact edge links on the printed PDF sheet before finalizing the traversal strings.
+1. **Traversal Rules:**
+   - **Preorder (`Root -> Left -> Right`):** Produces the **Prefix** expression.
+   - **Postorder (`Left -> Right -> Root`):** Produces the **Postfix** expression.
+2. **Traversals for the Given Expression Tree:**
+   - **Preorder:** `* + - 3 2 5 / 8 2`
+   - **Postorder:** `3 2 - 5 + 8 2 / *`
 
 </div>
 

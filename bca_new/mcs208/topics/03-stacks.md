@@ -16,8 +16,7 @@ Use a Stack as a temporary parking lot for operators. Operands go straight to ou
 
 **📝 Example PQP Question (Jun 2026 Q2(c)):**
 
-Convert the following infix-expression into prefix and postfix expressions: `(a+(b*c)*(d/e))` (10 marks)  
-*(Note: Visual inspection of the June 2026 scan noted an unbalanced parenthesis typo; the balanced expression shown here matches the cleaned text.)*
+Convert the following infix-expression into prefix and postfix expressions: `(a+(b*c)*(d/e))` (10 marks)
 
 <div class="q-example-answer">
 
@@ -40,7 +39,7 @@ Convert the following infix-expression into prefix and postfix expressions: `(a+
 | **Dec 2024 (`Q1(c)`)** | `(a*(b+c))/(d-e)` | `abc+*de-/` | `/*a+bc-de` |
 | **Jun 2025 (`Q5(a)(i)`)** | `(a*b^c)/(d-e)` | `abc^*de-/` | *(not asked)* |
 | **Jun 2025 (`Q5(a)(ii)`)** | `(a+b)(c+d^e)` *(implicit `*`)* | `ab+cde^+*` | *(not asked)* |
-| **Jun 2026 (`Q2(c)`)** | `(a+(b*c)*(d/e))` *(balanced)* | `abc*de/*+` | `+a**bc/de` |
+| **Jun 2026 (`Q2(c)`)** | `(a+(b*c)*(d/e))` | `abc*de/*+` | `+a**bc/de` |
 
 </div>
 
@@ -66,7 +65,7 @@ Explain stack implementation using an array. What are the advantages and limitat
 1. **Definition:** Linear **LIFO (Last-In-First-Out)** data structure where insertion (`push`) and deletion (`pop`) occur only at `top`.
 2. **C-Style Array Implementation:**
 ```c
-#define MAX 10
+#define MAX 5
 int stack[MAX], top = -1;
 
 void push(int x) {
@@ -78,8 +77,18 @@ int pop() {
     if (top == -1) { printf("Stack Underflow\n"); return -1; }
     return stack[top--];
 }
+
+void display() {
+    for (int i = top; i >= 0; i--) printf("%d ", stack[i]);
+    printf("\n");
+}
 ```
-3. **Advantages & Limitations:**
+3. **Example Trace:**
+   - `push(10)` $\rightarrow$ `top = 0`, `stack = [10]`
+   - `push(20)` $\rightarrow$ `top = 1`, `stack = [10, 20]`
+   - `push(30)` $\rightarrow$ `top = 2`, `stack = [10, 20, 30]`
+   - `pop()` $\rightarrow$ returns `30`, `top = 1`, `stack = [10, 20]`
+4. **Advantages & Limitations:**
    - **Advantages:** Fast $O(1)$ indexing, simple implementation, zero pointer memory overhead.
    - **Limitations:** Fixed compile-time capacity causes Stack Overflow when full or wasted memory when underutilized.
 

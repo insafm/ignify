@@ -90,6 +90,9 @@ void insertAtEndCLL(struct node **head, int val) {
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Coding / Long Answer*
 
+**💡 Concept in Simple Words:**
+Insertion in a linked list never shifts elements—you just allocate a new node and rewire at most two `next` pointers.
+
 **📝 Example PQP Question (Dec 2021 Q2(a)):**
 
 Write an algorithm to insert an element into a singly linked list. Make necessary assumptions. (10 marks)
@@ -98,9 +101,39 @@ Write an algorithm to insert an element into a singly linked list. Make necessar
 
 **✅ Answer:**
 
-1. **At Beginning / Empty List:** Allocate `newNode`, set `newNode->next = head; head = newNode;`.
-2. **After a Key / Middle Position:** Locate predecessor node `p`, then set `newNode->next = p->next; p->next = newNode;`.
-3. **At End:** Traverse to last node `p` (`p->next == NULL`), then set `p->next = newNode; newNode->next = NULL;`.
+```c
+struct node { int data; struct node *next; };
+
+// 1. Insert at Beginning ($O(1)$)
+void insertAtBeginning(struct node **head, int val) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->data = val;
+    newNode->next = *head;
+    *head = newNode;
+}
+
+// 2. Insert at End ($O(n)$)
+void insertAtEnd(struct node **head, int val) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->data = val;
+    newNode->next = NULL;
+    if (*head == NULL) { *head = newNode; return; }
+    struct node *temp = *head;
+    while (temp->next != NULL) temp = temp->next;
+    temp->next = newNode;
+}
+
+// 3. Insert After a Given Node Key
+void insertAfter(struct node *head, int key, int val) {
+    struct node *temp = head;
+    while (temp != NULL && temp->data != key) temp = temp->next;
+    if (temp == NULL) { printf("Key not found\n"); return; }
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->data = val;
+    newNode->next = temp->next;
+    temp->next = newNode;
+}
+```
 
 </div>
 
@@ -198,17 +231,39 @@ int countItems(struct node *head) {
 
 🟡 **Medium Priority** • **1x (10 marks)** • *Theory / Coding / Long Answer*
 
+**💡 Concept in Simple Words:**
+A Linked List is a chain of dynamically allocated nodes where each node points to the next—allowing $O(1)$ insertion and deletion once the position is known, without shifting elements in memory.
+
 **📝 Example PQP Question (Dec 2025 Q1(d)):**
 
-What is Link List ? Write algorithms for inserting and deleting element in link list. (10 marks)  
-*(Note: `"Link List"` is a printing typo in Dec 2025 Q1(d) for `"Linked List"`.)*
+What is Link List ? Write algorithms for inserting and deleting element in link list. (10 marks)
 
 <div class="q-example-answer">
 
 **✅ Answer:**
 
-1. **Definition:** Dynamic linear data structure composed of pointer-linked nodes allocated at runtime, avoiding contiguous array shifting.
-2. **Algorithms:** Provide concise insertion (`head` / middle / `end`) and deletion (`empty` / `head` / middle-end) procedures as shown in `Q055` and `Q056`.
+1. **Definition:** A **Linked List** is a dynamic linear data structure composed of pointer-linked nodes allocated at runtime (`malloc`), where each node stores `data` and a `next` pointer to the subsequent node.
+2. **Insertion Algorithm (at Beginning / End):**
+```c
+void insertAtHead(struct node **head, int val) {
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->data = val;
+    newNode->next = *head;
+    *head = newNode;
+}
+```
+3. **Deletion Algorithm (by Key):**
+```c
+void deleteByKey(struct node **head, int key) {
+    if (*head == NULL) { printf("Underflow\n"); return; }
+    struct node *curr = *head, *prev = NULL;
+    if (curr->data == key) { *head = curr->next; free(curr); return; }
+    while (curr != NULL && curr->data != key) { prev = curr; curr = curr->next; }
+    if (curr == NULL) { printf("Not found\n"); return; }
+    prev->next = curr->next;
+    free(curr);
+}
+```
 
 </div>
 

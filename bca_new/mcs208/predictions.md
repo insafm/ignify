@@ -45,9 +45,8 @@ With Dec 2025 (14 items) and Jun 2026 (17 items) normalizing 5-mark splits and B
 
 ---
 
-## ⚠️ Exam Trap & Paper Anomaly Alerts
+## ⚠️ Exam Trap Alerts
 
-1. **Implicit `*` & Unbalanced Parentheses in Infix (`Q017`):** Jun 2023 `(a-b)(c+d)` and Jun 2025 `(a+b)(c+d^e)` omit `*` between parentheses; Jun 2026 had an unbalanced `(`. Always insert implicit `*`, treat `^` as right-associative, and note any parenthesis balancing explicitly.
-2. **Jun 2024 `Q1(c)` Typo:** `"Write an association for implementation of Quick Sort"` means **algorithm**—write the standard C-like recursive Quick Sort.
-3. **Dec 2025 Diagram Omissions (`Q1(c)` & `Q4(b)`):** Plain-text extraction drops connecting edges in the expression tree and 7-node graph (`A–G`); always inspect the original PDF page.
-4. **Dijkstra Negative-Edge Trap (`Q003`):** Never claim Dijkstra handles negative edges—explicitly state that greedy vertex finalization breaks on negative weights and cycles, and prove it with a 3-node counterexample.
+1. **Implicit `*` in Infix Expressions (`Q017`):** Jun 2023 `(a-b)(c+d)` and Jun 2025 `(a+b)(c+d^e)` omit `*` between parentheses. Always insert implicit `*` before converting, and treat `^` as right-associative.
+2. **Dijkstra Negative-Edge Trap (`Q003`):** Never claim Dijkstra handles negative edges—explicitly state that greedy vertex finalization breaks on negative weights and cycles, and prove it with a 3-node counterexample.
+3. **1-Indexed vs. 0-Indexed Stack `top` (`Q022`):** IGNOU Block-2 uses 1-indexed arrays (`top == 0` for empty), whereas standard C uses 0-indexed arrays (`top == -1`). State your indexing convention clearly.

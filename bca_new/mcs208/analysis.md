@@ -67,12 +67,3 @@ All 127 raw question appearances are consolidated into **12 syllabus modules** m
 ### 2. Compulsory `Q1` vs. Optional `Q2–Q5` Placement Divide
 - **Compulsory `Q1` (41 raw items):** Dominated by **Stacks** (`10` compulsory items, led by Infix conversion & Array Stack), **Searching & Sorting** (`6`), **Analysis of Algorithms** (`6`), **Arrays/Matrices/Strings** (`6`), and **Trees** (`5`).
 - **Optional `Q2–Q5` (86 raw items):** **Graphs** (`20` items, `0` compulsory) appears exclusively in `Q2–Q5` across all 10 papers, while **Advanced Trees** (`10` optional vs. `1` compulsory), **Linked Lists** (`9` vs. `1`), and **Queues** (`8` vs. `3`) sit overwhelmingly in the optional pool.
-
-### 3. Documented Printing & Extraction Anomalies
-- **Dec 2021 (Page 1):** Text extraction starts out of sequence at `[2]` and `Q1(c)` before the cover header and `Q1(a)`.
-- **Jun 2022 (`Q1(d)`) & Dec 2022 (`Q1(d)`):** Page footer numeral `1` appears adjacent to the `10`-mark allocation; mark value remains `10`.
-- **Dec 2023 (Header):** Cover title truncated as `"MCS-208: DATA STRUCTURES AND"`.
-- **Jun 2024 (`Q1(c)`):** Prints `"Write an association for implementation of Quick Sort."` (printing typo for `"algorithm"`).
-- **Dec 2024 & Jun 2025:** `Weightage: 70%` omitted from header; Jun 2025 `Q5(a)` splits `(i)` and `(ii)` across pages with one 10-mark total; Jun 2025 Page 5 contains only footer codes.
-- **Dec 2025 (`Q1(c)`, `Q1(d)`, `Q4(b)`):** `"Linked List"` printed as `"Link List"` twice in `Q1(d)`; graphical edges in `Q1(c)` expression tree and `Q4(b)` graph (`A–G`) are omitted in plain-text extraction—read edges directly from the PDF sheet.
-- **Jun 2026 (`Q2(c)`):** Original scan shows an unbalanced parenthesis (`4` opening vs. `3` closing); cleaned expression is `(a+(b*c)*(d/e))`.

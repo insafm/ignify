@@ -240,10 +240,18 @@ What is meant by Minimum Cost Spanning Tree (MCST)? How can you find it ? (10 ma
 
 **✅ Answer:**
 
-1. **MCST Definition:** A spanning tree of a connected, weighted undirected graph whose sum of edge weights is minimum among all possible spanning trees (containing $|V|$ vertices and $|V| - 1$ edges).
+1. **MCST Definition:** A **Spanning Tree** of a connected, undirected graph $G = (V, E)$ is a connected, acyclic subgraph containing all $|V|$ vertices and exactly $|V| - 1$ edges. A **Minimum Cost Spanning Tree (MCST)** is a spanning tree whose sum of edge weights is the smallest among all possible spanning trees of $G$.
 2. **Methods to Find MCST:**
-   - **Kruskal's Algorithm:** Sorts all edges globally by weight and greedily adds the cheapest non-cycle edge ($O(E \log E)$).
-   - **Prim's Algorithm:** Grows a single tree vertex-by-vertex from a root by choosing the cheapest cut edge ($O(E \log V)$).
+   - **Kruskal's Algorithm ($O(E \log E)$):**
+     1. Sort all edges in non-decreasing order of weight.
+     2. Initialize each vertex as its own disjoint component.
+     3. Pick the cheapest edge $(u, v)$; if $u$ and $v$ belong to different components (no cycle formed), add $(u, v)$ to the MCST and merge their components.
+     4. Repeat until $|V| - 1$ edges are selected.
+   - **Prim's Algorithm ($O(V^2)$ or $O(E \log V)$):**
+     1. Start with an arbitrary root vertex in tree set $T$.
+     2. Repeatedly select the minimum-weight edge connecting a vertex in $T$ to a vertex in $V - T$.
+     3. Add the chosen vertex and edge to $T$ until all $|V|$ vertices are included.
+3. **Example:** For a 4-vertex graph with edges `(A,B)=1`, `(B,C)=2`, `(C,D)=3`, `(A,D)=4`, `(A,C)=5`, both algorithms select `(A,B)=1`, `(B,C)=2`, `(C,D)=3`, giving a minimum total cost of $1 + 2 + 3 = 6$.
 
 </div>
 
@@ -266,8 +274,8 @@ What is Breadth-First Search ? Explain it with an example. (10 marks)
 
 **✅ Answer:**
 
-1. **Strategy:** Marks start vertex $s$ visited and enqueues it. While the queue is non-empty, dequeues vertex $u$ and visits/enqueues every unvisited neighbor of $u$.
-2. **Algorithm & Complexity:**
+1. **Definition:** Breadth-First Search (BFS) is a level-order graph traversal algorithm that visits all immediate neighbors of a starting vertex before moving to nodes two edges away, using a **Queue (FIFO)**.
+2. **C-Style Algorithm:**
 ```c
 void BFS(int start, int n, int adj[MAX][MAX]) {
     int visited[MAX] = {0}, q[MAX], front = 0, rear = -1;
@@ -285,7 +293,14 @@ void BFS(int start, int n, int adj[MAX][MAX]) {
     }
 }
 ```
-3. **Complexity:** $O(V + E)$ (adjacency list) or $O(V^2)$ (adjacency matrix).
+3. **Step-by-Step Example:** Consider undirected graph with edges `0-1`, `0-2`, `1-3`, `1-4`, `2-4` starting at `0`:
+   - **Init:** Visit `0`, Queue = `[0]`.
+   - **Dequeue `0`:** Visit unvisited neighbors `1, 2` $\rightarrow$ Queue = `[1, 2]`.
+   - **Dequeue `1`:** Visit unvisited neighbors `3, 4` $\rightarrow$ Queue = `[2, 3, 4]`.
+   - **Dequeue `2`:** Neighbor `4` already visited $\rightarrow$ Queue = `[3, 4]`.
+   - **Dequeue `3`, `4`:** No unvisited neighbors $\rightarrow$ Queue empty, stop.
+   - **Final BFS Order:** `0 -> 1 -> 2 -> 3 -> 4`.
+4. **Complexity:** $O(V + E)$ (adjacency list) or $O(V^2)$ (adjacency matrix).
 
 </div>
 
@@ -341,15 +356,25 @@ An adjacency matrix is an $n \times n$ grid where cell $(i, j)$ is `1` if there 
 **📝 Example PQP Question (Dec 2025 Q4(b)):**
 
 What is graph? Write adjacency matrix representation of the following graph: (5 marks)  
-*(Vertices printed in diagram: A, B, C, D, E, F, G; connecting edge lines are not visible in plain-text extraction—inspect the PDF sheet directly.)*
+*(Undirected graph with vertices `A, B, C, D, E, F, G` and edges `A–B`, `A–D`, `B–E`, `D–E`, `E–C`, `C–F`, `C–G`, `F–G`.)*
 
 <div class="q-example-answer">
 
 **✅ Answer:**
 
 1. **Graph Definition:** $G = (V, E)$ consisting of a finite set of vertices $V$ and edges $E \subseteq V \times V$.
-2. **Adjacency Matrix:** An $n \times n$ matrix $A$ where $A[i][j] = 1$ (or edge weight) if $(i, j) \in E$, and $0$ otherwise; symmetric ($A = A^T$) for undirected graphs. Space complexity is $O(V^2)$.
-3. **Exam Caveat:** Connecting edge lines between vertices `A–G` in the extracted Dec 2025 `Q4(b)` text layer are stripped; read the edges directly from the printed PDF diagram to populate the $7 \times 7$ matrix.
+2. **Adjacency Matrix:** An $n \times n$ matrix $M$ where $M[i][j] = 1$ if $(i, j) \in E$, and $0$ otherwise; symmetric ($M = M^T$) for undirected graphs. Space complexity is $O(V^2)$.
+3. **7 × 7 Adjacency Matrix for the Given Graph:**
+
+| | **A** | **B** | **C** | **D** | **E** | **F** | **G** |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A** | 0 | 1 | 0 | 1 | 0 | 0 | 0 |
+| **B** | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| **C** | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
+| **D** | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| **E** | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| **F** | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| **G** | 0 | 0 | 1 | 0 | 0 | 1 | 0 |
 
 </div>
 

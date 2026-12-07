@@ -22,11 +22,21 @@ What are Tries? List the main characteristics of tries. (10 marks)
 
 **✅ Answer:**
 
-1. **Definition:** Tree-based prefix retrieval structure used for fast searching of string keys (or bit keys in binary tries).
+1. **Definition:** A **Trie** (derived from *reTRIEval*) is a multi-way tree-based prefix retrieval data structure used for fast storage and searching of string keys (or bit keys in binary tries).
 2. **Main Characteristics:**
-   - **Characteristic 1:** Child nodes of any node share a **common prefix**.
-   - **Characteristic 2:** Edges represent individual characters/bits and the node position encodes the key.
-   - **Characteristic 3:** String search uses depth-first traversal along character edges, achieving $O(n)$ average complexity in key length $n$.
+   - **Common Prefix Sharing:** All descendants of a node share a common prefix corresponding to the path from the root to that node.
+   - **Edge-Labeled Characters:** Edges represent individual characters (or bits), and a node's position in the tree encodes the key rather than storing the full key inside the node.
+   - **Fast Prefix & String Search:** Lookup uses depth-first traversal along character edges, achieving $O(L)$ time where $L$ is the length of the key—independent of the total number of stored words $N$.
+3. **Example (`{"car", "cat", "dog"}`):**
+```text
+        (root)
+        /    \
+       c      d
+      /        \
+     a          o
+    / \          \
+   r*  t*         g*   (* = end-of-word marker)
+```
 
 </div>
 

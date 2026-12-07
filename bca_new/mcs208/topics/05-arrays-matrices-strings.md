@@ -120,11 +120,22 @@ What is sparse matrix ? Explain how sparse matrix can be stored in memory for ef
 
 **✅ Answer:**
 
-1. **Sparse Matrix:** A matrix dominated by zero entries (e.g., upper/lower triangular and tridiagonal matrices).
+1. **Sparse Matrix:** A matrix in which the vast majority of elements are `0` (e.g., diagonal, triangular, and tridiagonal matrices). Storing all zeros wastes memory and CPU cycles.
 2. **3-Tuple (Triplet) Storage:** Stores only non-zero entries in a $(k+1) \times 3$ table:
    - **Row 0:** `(Total Rows, Total Columns, k non-zero count)`
    - **Rows 1 to $k$:** `(Row Index, Column Index, Value)`
-3. **Example:** A `4 × 5` matrix with 4 non-zero elements uses $5 \times 3 = 15$ integers in 3-tuple form instead of $4 \times 5 = 20$ integers normally, saving massive memory at scale.
+3. **Concrete Example (`4 × 5` Sparse Matrix with `k = 4` non-zero values):**
+
+```text
+Matrix A (4 x 5):              3-Tuple Table (5 x 3):
+  0  0  3  0  4                | Row | Col | Val |
+  0  0  5  7  0                |  4  |  5  |  4  |  <- Header (4 rows, 5 cols, 4 non-zeros)
+  0  0  0  0  0                |  0  |  2  |  3  |
+  0  2  6  0  0  (if 2->0)     |  0  |  4  |  4  |
+                               |  1  |  2  |  5  |
+                               |  1  |  3  |  7  |
+```
+   - Instead of storing $4 \times 5 = 20$ integers (or $100 \times 100 = 10,000$ at scale), the 3-tuple table stores only $(4 + 1) \times 3 = 15$ integers.
 
 </div>
 
