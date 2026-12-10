@@ -2,6 +2,7 @@
 
 * **Academic Programmes**
   * [💻 BCA_NEW Programme Hub](/bca_new/README.md)
+  * [✍️ FEG-02: Foundation Course in English-2](/bca_new/feg02/README.md)
   * [🖥️ MCS-203: Operating Systems](/bca_new/mcs203/README.md)
   * [📊 BCS-040: Statistical Techniques](/bca_new/bcs040/README.md)
   * [🗄️ MCS-207: Database Management Systems](/bca_new/mcs207/README.md)

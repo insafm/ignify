@@ -62,7 +62,7 @@ Based on empirical credit weighting from the official curriculum guide, individu
 
 | Course Code | Course Title | Credits | School | Status |
 | :---: | :--- | :---: | :---: | :---: |
-| **FEG-02** | Foundation Course in English-2 | 4 | SOH | ⚪ *Planned* |
+| **FEG-02** | **Foundation Course in English-2** | **4** | **SOH** | 🟢 **Complete** (30 PDFs / 107 Qs) → [Open Module](/bca_new/feg02/README.md) |
 | **MCS-202** | Computer Organisation | 4 | SOCIS | ⚪ *Planned* |
 | **MCS-203** | **Operating Systems** | **4** | **SOCIS** | 🟢 **Complete** (10 PDFs / 80 Qs) → [Open Module](/bca_new/mcs203/README.md) |
 | **MCSL-204** | WINDOWS and LINUX Lab | 2 | SOCIS | ⚪ *Planned* |
